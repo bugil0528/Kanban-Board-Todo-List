@@ -213,478 +213,460 @@ body main {
 .taskboard-todolist-one {
   background-color: #fbfaf6;
 }
+
+.taskboard-todolist-one > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.taskboard-todolist-one > div:first-child > div {
+  position: relative;
+  padding-left: 16px;
+}
+
+.taskboard-todolist-one > div:first-child > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #9cb383;
+}
+
+.taskboard-todolist-one > div:first-child p {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8b9187;
+  text-transform: uppercase;
+}
+
+.taskboard-todolist-one > div:first-child h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1e221e;
+}
+
+/* 진행 예정 개수 뱃지 */
+.taskboard-todolist-one > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background-color: #e6ece0;
+  color: #4f6344;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-item {
+  margin: 0;
+  padding: 0;
+}
+
+/* 할 일 카드 */
+.task-card {
+  background-color: #ffffff;
+  border: 1px solid #eceae2;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(38, 44, 34, 0.04);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  border-color: #dfe3d7;
+  box-shadow: 0 8px 22px rgba(38, 44, 34, 0.07);
+}
+
+/* 카드 상단 (체크박스 + 우선순위 / 우측 액션 아이콘) */
+.task-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.task-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 커스텀 체크박스 */
+.task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #9ab082;
+  border-radius: 5px;
+  background-color: #ffffff;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.task-checkbox:checked {
+  background-color: #6f8d5b;
+  border-color: #6f8d5b;
+}
+
+.task-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(42deg);
+}
+
+.task-checkbox:focus-visible {
+  outline: 2px solid #88a474;
+  outline-offset: 2px;
+}
+
+/* 우선순위 뱃지 */
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.priority-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.priority-badge--high {
+  background-color: #f9e6df;
+  color: #c86446;
+}
+
+.priority-badge--high::before {
+  background-color: #c86446;
+}
+
+.priority-badge--medium {
+  background-color: #f0edd1;
+  color: #6f6c35;
+}
+
+.priority-badge--medium::before {
+  background-color: #6f6c35;
+}
+
+.priority-badge--low {
+  background-color: #e1eee1;
+  color: #446f55;
+}
+
+.priority-badge--low::before {
+  background-color: #446f55;
+}
+
+/* 우측 액션 버튼 그룹 */
+.task-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-btn {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.action-btn:hover {
+  background-color: #f3f2ec;
+}
+
+.action-btn:focus-visible {
+  outline: 2px solid #88a474;
+  outline-offset: 1px;
+}
+
+.action-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  background-color: #b5b9b2;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: background-color 0.15s ease;
+}
+
+.action-btn:hover::before {
+  background-color: #6b7068;
+}
+
+/* 상태 이동 (6점 드래그 핸들 아이콘) */
+.action-btn--move::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor'%3E%3Ccircle cx='5.5' cy='4' r='1.1'/%3E%3Ccircle cx='10.5' cy='4' r='1.1'/%3E%3Ccircle cx='5.5' cy='8' r='1.1'/%3E%3Ccircle cx='10.5' cy='8' r='1.1'/%3E%3Ccircle cx='5.5' cy='12' r='1.1'/%3E%3Ccircle cx='10.5' cy='12' r='1.1'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor'%3E%3Ccircle cx='5.5' cy='4' r='1.1'/%3E%3Ccircle cx='10.5' cy='4' r='1.1'/%3E%3Ccircle cx='5.5' cy='8' r='1.1'/%3E%3Ccircle cx='10.5' cy='8' r='1.1'/%3E%3Ccircle cx='5.5' cy='12' r='1.1'/%3E%3Ccircle cx='10.5' cy='12' r='1.1'/%3E%3C/svg%3E");
+}
+
+/* 수정 (연필 아이콘) */
+.action-btn--edit::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.3 2.7a1.5 1.5 0 0 1 2.1 2.1L5.5 12.7 2.5 13.5l.8-3 8-7.8Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.3 2.7a1.5 1.5 0 0 1 2.1 2.1L5.5 12.7 2.5 13.5l.8-3 8-7.8Z'/%3E%3C/svg%3E");
+}
+
+/* 삭제 (휴지통 아이콘) */
+.action-btn--delete::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5h11M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5h11M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5'/%3E%3C/svg%3E");
+}
+
+.action-btn--delete:hover::before {
+  background-color: #c85a43;
+}
+
+/* 할 일 제목 & 설명 */
+.task-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1c201c;
+}
+
+.task-desc {
+  margin: 0 0 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0eee7;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #7c817a;
+}
+
+/* 카드 푸터 (카테고리, 마감일, 상태 이동 버튼) */
+.task-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background-color: #f1f0ea;
+  color: #5b6058;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #8b9088;
+  font-variant-numeric: tabular-nums;
+}
+
+.due-date::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background-color: #9aa097;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10' rx='2'/%3E%3Cpath d='M5.5 2v3M10.5 2v3M2.5 6.8h11'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10' rx='2'/%3E%3Cpath d='M5.5 2v3M10.5 2v3M2.5 6.8h11'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* 하단 상태 버튼 ('진행 예정 >') */
+.status-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #f0efe8;
+  border-radius: 12px;
+  background-color: #f7f6f1;
+  color: #3a3f38;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.status-btn:hover {
+  background-color: #eef0e7;
+  border-color: #dfe3d5;
+}
+
+.status-btn::after {
+  content: "›";
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  color: #4f544d;
+}
+
 .taskboard-todolist-two {
   background-color: #e2e7d9;
 }
+
+.taskboard-todolist-two > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.taskboard-todolist-two > div:first-child > div {
+  position: relative;
+  padding-left: 16px;
+}
+
+/* 좌측 연두/올리브 도트 */
+.taskboard-todolist-two > div:first-child > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #9cb383;
+}
+
+.taskboard-todolist-two > div:first-child p {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8b9187;
+  text-transform: uppercase;
+}
+
+.taskboard-todolist-two > div:first-child h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1e221e;
+}
+
 .taskboard-todolist-three {
   background-color: #dce5db;
 }
 
-/* 대쉬보드 하단 영역 시작 */
-.main-content {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  width: 100%;
-  margin-left: 52.2px;
+.taskboard-todolist-three > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
 }
-.journey,
-.calendar,
-.today-todo {
-  min-width: 0;
-  border: 20px;
-  overflow: hidden;
-}
-/* 오늘의 여정 */
-.journey {
+
+.taskboard-todolist-three > div:first-child > div {
   position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 14px;
+  padding-left: 16px;
 }
-.sunlit-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.sole-img {
+
+/* 좌측 연두/올리브 도트 */
+.taskboard-todolist-three > div:first-child > div::before {
+  content: "";
   position: absolute;
+  left: 0;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100px;
-  height: 100px;
-  display: none;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #9cb383;
 }
-.starlit-img {
-  display: none;
-}
-.journey-info {
-  position: absolute;
-  top: 30px;
-  left: 30px;
-  color: white;
-}
-.journey-floor {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  position: absolute;
-  bottom: 30px;
-  left: 30px;
-  color: white;
-  gap: 9px;
-}
-/* 캘린더 */
 
-/* 지금 할 일 */
-/*taskboard text*/
-.taskboard-header-title p:first-child {
-  color: #628a61;
-  font-size: 10px;
-  font-weight: 800;
-}
-.taskboard-header-title h2 {
-  color: #1f3027;
-  font-size: 30px;
-  font-weight: 700;
-}
-.taskboard-header-title p:last-child {
-  color: var(--text-color);
-  font-size: 12px;
-  font-weight: 400;
-}
-.progress-label {
-  color: var(--text-color);
-  font-size: 9px;
-  font-weight: 400;
-}
-.taskboard-status-content div h3 {
-  color: var(--text-color);
-  font-size: 10px;
-  font-weight: 700;
-}
-.taskboard-status-content div p {
-  color: var(--text-color);
-  font-size: 8px;
-  font-weight: 400;
-}
-.taskboard-status-content span {
-  color: #70472f;
-  font-size: 24px;
-  font-weight: 700;
-}
-.taskboard-status-content-last h3 {
-  color: var(--text-color);
-  font-size: 10px;
-  font-weight: 700;
-}
-.taskboard-status-content-last span {
-  color: #70472f;
-  font-size: 24px;
-  font-weight: 700;
-}
-.taskboard-toolbar-search input::placeholder {
-  color: rgba(31, 48, 39, 0.5);
-  font-size: 13px;
-  font-weight: 400;
-}
-.taskboard-toolbar-button span {
-  color: var(--text-color);
-  font-size: 12px;
-  font-weight: 700;
-}
-.taskboard-selected p {
-  color: var(--text-color);
+.taskboard-todolist-three > div:first-child p {
+  margin: 0 0 2px;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8b9187;
+  text-transform: uppercase;
 }
-.taskboard-selected-button span {
-  color: var(--white);
-  font-size: 14px;
+
+.taskboard-todolist-three > div:first-child h4 {
+  margin: 0;
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.3;
+  color: #1e221e;
 }
-
-/* ==================================================
-   대시보드 상단 영역
-   ================================================== */
-/* ===== 임시 공통 레이아웃 (팀에서 정하면 그걸로 바꾸기) ===== */
-body {
-  background-color: #f8f6f1;
-}
-
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-/* 대시보드 전체 */
-.dashboard {
-  margin-bottom: 16px;
-}
-
-/* ---------- 제목 영역 ---------- */
-.dashboard-title-area {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.dashboard-subtitle {
-  font-family: "Inter", sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 15px;
-  letter-spacing: 1.82px;
-  color: #628a61;
-}
-
-.dashboard-title {
-  margin-top: 4px;
-  font-family: Georgia, serif;
-  font-size: 30.72px;
-  font-weight: 700;
-  line-height: 33.79px;
-  letter-spacing: -1.23px;
-  color: #1f3027;
-}
-
-/* 위젯 편집 버튼 */
-.widget-edit-btn {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 38px;
-  padding: 0 13px;
-  border: 1px solid #dfe3d8;
-  border-radius: 9px;
-  background-color: #ffffff;
-  font-family: "Inter", sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 16.5px;
-  letter-spacing: 0.06px;
-  color: #6e776f;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.widget-edit-btn:hover {
-  background-color: #f6f7f3;
-}
-
-.widget-edit-icon {
-  width: 14px;
-  height: 14px;
-}
-
-/* ---------- 응원 카드 + 통계 카드 ---------- */
-.dashboard-widgets {
-  display: grid;
-  grid-template-columns: 1fr; /* 모바일: 한 줄에 하나씩 */
-  gap: 16px;
-}
-
-/* 두 카드 공통 */
-.cheer-card,
-.stats-card {
-  border: 1px solid #dfe3d8;
-  border-radius: 16px;
-  box-shadow: 0 12px 35px rgba(52, 79, 66, 0.067);
-}
-
-/* ---------- 응원 메시지 카드 ---------- */
-.cheer-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 280px;
-  padding: 30px;
-  background:
-    radial-gradient(
-      circle at top right,
-      rgba(223, 183, 143, 0.28),
-      rgba(223, 183, 143, 0) 45%
-    ),
-    #ffffff;
-}
-
-.cheer-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-.cheer-card-title {
-  font-family: "Inter", sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 15px;
-  letter-spacing: 1.82px;
-  color: #628a61;
-}
-
-/* 새로고침 버튼 */
-.cheer-refresh-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid #dfe3d8;
-  border-radius: 15px;
-  background-color: rgba(255, 255, 255, 0.75);
-  cursor: pointer;
-}
-.cheer-refresh-btn img {
-  width: 24px;
-  height: 24px;
-}
-
-.cheer-refresh-btn:hover {
-  background-color: #ffffff;
-}
-
-.cheer-refresh-btn img {
-  width: 14px;
-  height: 14px;
-}
-
-/* 응원 메시지 배지 */
-.cheer-badge {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 4px 8px;
-  border-radius: 20px;
-  background-color: rgba(223, 183, 143, 0.22);
-  font-family: "Inter", sans-serif;
-  font-size: 8px;
-  font-weight: 800;
-  line-height: 12px;
-  letter-spacing: 0.53px;
-  color: #70472f;
-}
-
-/* 명언 */
-.cheer-quote {
-  margin-top: 12px;
-}
-
-.cheer-quote-text {
-  font-family: Georgia, serif;
-  font-size: 26.62px;
-  font-weight: 700;
-  line-height: 35.94px;
-  letter-spacing: -0.93px;
-  color: #1f3027;
-  overflow-wrap: break-word;
-}
-
-.cheer-quote-author {
-  margin-top: 10px;
-  font-family: "Inter", sans-serif;
-  font-size: 9px;
-  font-weight: 400;
-  line-height: 13.5px;
-  letter-spacing: 0.17px;
-  color: #6e776f;
-}
-
-/* 오늘의 할 일 보기 버튼 */
-.cheer-link-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding: 20px 0 0;
-  border: none;
-  background: none;
-  font-family: "Inter", sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 18px;
-  color: #9c6746;
-  cursor: pointer;
-}
-
-.cheer-link-btn:hover {
-  text-decoration: underline;
-}
-
-.cheer-link-icon {
-  width: 12px;
-  height: 12px;
-}
-
-/* ---------- 통계 카드 ---------- */
-.stats-card {
-  overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.72);
-}
-
-.stats-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* 2칸 x 2줄 */
-  height: 100%;
-}
-
-.stats-item {
-  display: flex;
-  flex-direction: column;
-  min-height: 140px;
-  padding: 24px;
-  border-right: 1px solid #dfe3d8;
-  border-bottom: 1px solid #dfe3d8;
-}
-
-/* 오른쪽 칸은 오른쪽 선 없애기 */
-.stats-item:nth-child(2n) {
-  border-right: none;
-}
-
-/* 아래 줄은 아래 선 없애기 */
-.stats-item:nth-child(n + 3) {
-  border-bottom: none;
-}
-
-.stats-label {
-  font-family: "Inter", sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-  color: #6e776f;
-}
-
-.stats-number {
-  margin-top: 12px;
-  font-family: Georgia, serif;
-  font-size: 29px;
-  font-weight: 700;
-  line-height: 31.9px;
-  color: #344f42;
-}
-
-.stats-desc {
-  margin-top: auto;
-  padding-top: 12px;
-  font-family: "Inter", sans-serif;
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 15px;
-  letter-spacing: 0.12px;
-  color: #8d948e;
-}
-
-/* 프로그레스바 */
-.progress-bar {
-  height: 5px;
-  margin-top: auto;
-  border-radius: 10px;
-  background-color: #e4e8df;
-  overflow: hidden;
-}
-
-.progress-fill {
-  width: 33%;
-  height: 100%;
-  border-radius: 10px;
-  background-color: #395f42;
-}
-
-/* ---------- 키보드 포커스 표시 ---------- */
-.widget-edit-btn:focus-visible,
-.cheer-refresh-btn:focus-visible,
-.cheer-link-btn:focus-visible {
-  outline: 2px solid #395f42;
-  outline-offset: 2px;
-}
-
-/* ---------- 모바일에서 조금 줄이기 ---------- */
-@media (max-width: 767px) {
-  .cheer-card {
-    min-height: auto;
-    padding: 24px;
-  }
-
-  .cheer-quote-text {
-    font-size: 22px;
-    line-height: 30px;
-  }
-
-  .stats-item {
-    min-height: 120px;
-    padding: 20px;
-  }
-}
-
-/* ---------- 태블릿 (768px ~ 1023px)---------- */
-@media (min-width: 768px) {
-  .dashboard-widgets {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .cheer-quote-text {
-    font-size: 22px;
-    line-height: 30px;
-  }
-}
-
-/* ---------- 데스크톱 (1024px 이상) ---------- */
-@media (min-width: 1024px) {
-  .dashboard-widgets {
-    grid-template-columns: 5fr 7fr; /* 5칸 : 7칸 */
-  }
-
-  .cheer-quote-text {
-    font-size: 26.62px;
-    line-height: 35.94px;
-  }
-}
-/* ==================================================
-   대시보드 상단 영역 끝
-   ================================================== */
