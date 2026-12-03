@@ -1,13 +1,87 @@
 body {
-  background-color: #dfe3d8;
+  background-color: #fbfaf6eb;
 }
 /*header*/
+header {
+  border-bottom: 1px solid #dfe3d8;
+  width: 1024px;
+  height: 72px;
+}
 .header-title {
   color: #344f42;
   font-size: 20px;
   font-weight: 700;
   font-family: Georgia;
   padding: 10px;
+}
+.main-button {
+  width: 217;
+  height: 44;
+  opacity: 1;
+  gap: 3px;
+  top: 13.5px;
+  left: 287.8px;
+  border-radius: 11px;
+  border-width: 1px;
+  padding: 4px;
+  background: #f2f0e8;
+  border-top: 1px solid #dfe3d8;
+}
+
+.header-clock {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end; /* 우측 정렬 (중앙 정렬을 원하면 center로 변경) */
+  justify-content: center;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+  line-height: 1.2;
+  user-select: none;
+}
+
+/* 시간 표시 (시:분:초) */
+.clock-time {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+  letter-spacing: 0.5px;
+  /* 숫자가 바뀔 때 너비가 흔들리지 않도록 고정폭 숫자 적용 */
+  font-variant-numeric: tabular-nums;
+}
+
+/* 날짜 및 요일 표시 */
+.clock-date {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888888;
+  margin-top: 2px;
+}
+.date {
+  position: relative;
+  display: inline-block;
+}
+
+/* input을 화면에서 완전히 투명하게 숨김 */
+.date input[type="date"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* SVG 아이콘 버튼 스타일 */
+.calendar-icon-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*header-end*/
 :root {
   --main-background: #f2f0e8;
   --border-outline: #dfe3d8;
@@ -44,7 +118,7 @@ body main {
   border-radius: 14px;
   display: flex;
   flex-direction: row;
-  aign-items: center;
+  align-items: center;
   justify-content: space-between;
 }
 .taskboard-status-content {
