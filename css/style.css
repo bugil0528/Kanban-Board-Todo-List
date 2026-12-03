@@ -1,5 +1,5 @@
 body {
-  background-color: #dfe3d8;
+  background-color: #fbfaf6eb;
 }
 /*header*/
 .header-title {
@@ -9,11 +9,56 @@ body {
   font-family: Georgia;
   padding: 10px;
 }
+.main-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 217px;
+  height: 44px;
+  opacity: 1;
+  gap: 3px;
+  top: 13.5px;
+  left: 287.8px;
+  border-radius: 11px;
+  border-width: 1px;
+  padding: 4px;
+  background: #f2f0e8;
+  border-top: 1px solid #dfe3d8;
+}
+.header-clock {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end; /* 우측 정렬 (중앙 정렬을 원하면 center로 변경) */
+  justify-content: center;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+  line-height: 1.2;
+  user-select: none;
+}
+
+/* 시간 표시 (시:분:초) */
+.clock-time {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+  letter-spacing: 0.5px;
+  /* 숫자가 바뀔 때 너비가 흔들리지 않도록 고정폭 숫자 적용 */
+  font-variant-numeric: tabular-nums;
+}
+
+/* 날짜 및 요일 표시 */
+.clock-date {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888888;
+  margin-top: 2px;
+}
 :root {
   --main-background: #f2f0e8;
   --border-outline: #dfe3d8;
   --white: #fff;
   --green-button: #344f42;
+  --text-color: #6e776f;
 }
 body main {
   background-color: var(--main-background);
@@ -37,7 +82,12 @@ body main {
 .taskboard-header-done {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+}
+.taskboard-header-done-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .taskboard-status {
   background-color: var(--white);
@@ -56,6 +106,28 @@ body main {
   justify-content: space-between;
   padding: 16px 18px;
 }
+.taskboard-status-content-last {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 18px;
+  gap: 13px;
+}
+.taskboard-status-content-achievement {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.taskboard-status-content-achievement-bar {
+  width: 100%;
+  height: 5px;
+  background-color: #e4e8df;
+  border-radius: 10px;
+}
 .taskboard-toolbar {
   display: flex;
   justify-content: space-between;
@@ -73,9 +145,8 @@ body main {
 }
 .taskboard-toolbar-search input {
   width: 100%;
-  height: 100%;
+  height: 20px;
   border: none;
-  outline: none;
 }
 .taskboard-toolbar-buttons {
   display: flex;
@@ -91,6 +162,13 @@ body main {
   border-radius: 9px;
   gap: 8px;
   padding: 0 12px;
+}
+.taskboard-toolbar-button-check {
+  width: 17px;
+  height: 17px;
+  background-color: #fbfaf6;
+  border: 2px solid var(--border-outline);
+  border-radius: 4px;
 }
 .taskboard-selected {
   background-color: var(--white);
@@ -196,3 +274,408 @@ body main {
 /* 캘린더 */
 
 /* 지금 할 일 */
+/*taskboard text*/
+.taskboard-header-title p:first-child {
+  color: #628a61;
+  font-size: 10px;
+  font-weight: 800;
+}
+.taskboard-header-title h2 {
+  color: #1f3027;
+  font-size: 30px;
+  font-weight: 700;
+}
+.taskboard-header-title p:last-child {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 400;
+}
+.progress-label {
+  color: var(--text-color);
+  font-size: 9px;
+  font-weight: 400;
+}
+.taskboard-status-content div h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+.taskboard-status-content div p {
+  color: var(--text-color);
+  font-size: 8px;
+  font-weight: 400;
+}
+.taskboard-status-content span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+.taskboard-status-content-last h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+.taskboard-status-content-last span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+.taskboard-toolbar-search input::placeholder {
+  color: rgba(31, 48, 39, 0.5);
+  font-size: 13px;
+  font-weight: 400;
+}
+.taskboard-toolbar-button span {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+.taskboard-selected p {
+  color: var(--text-color);
+  font-size: 11px;
+  font-weight: 700;
+}
+.taskboard-selected-button span {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ==================================================
+   대시보드 상단 영역
+   ================================================== */
+/* ===== 임시 공통 레이아웃 (팀에서 정하면 그걸로 바꾸기) ===== */
+body {
+  background-color: #f8f6f1;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+   /* 대시보드 전체 */
+.dashboard {
+  margin-bottom: 16px;
+}
+
+/* ---------- 제목 영역 ---------- */
+.dashboard-title-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 1.82px;
+  color: #628a61;
+}
+
+.dashboard-title {
+  margin-top: 4px;
+  font-family: Georgia, serif;
+  font-size: 30.72px;
+  font-weight: 700;
+  line-height: 33.79px;
+  letter-spacing: -1.23px;
+  color: #1f3027;
+}
+
+/* 위젯 편집 버튼 */
+.widget-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid #dfe3d8;
+  border-radius: 9px;
+  background-color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16.5px;
+  letter-spacing: 0.06px;
+  color: #6e776f;
+  cursor: pointer;
+  flex-shrink: 0; 
+}
+
+.widget-edit-btn:hover {
+  background-color: #f6f7f3;
+}
+
+.widget-edit-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- 응원 카드 + 통계 카드 ---------- */
+.dashboard-widgets {
+  display: grid;
+  grid-template-columns: 1fr; /* 모바일: 한 줄에 하나씩 */
+  gap: 16px;
+}
+
+/* 두 카드 공통 */
+.cheer-card,
+.stats-card {
+  border: 1px solid #dfe3d8;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(52, 79, 66, 0.067);
+}
+
+/* ---------- 응원 메시지 카드 ---------- */
+.cheer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 280px;
+  padding: 30px;
+  background:
+    radial-gradient(circle at top right, rgba(223, 183, 143, 0.28), rgba(223, 183, 143, 0) 45%),
+    #ffffff;
+}
+
+.cheer-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.cheer-card-title {
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 1.82px;
+  color: #628a61;
+}
+
+/* 새로고침 버튼 */
+.cheer-refresh-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #dfe3d8;
+  border-radius: 15px;
+  background-color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+}
+.cheer-refresh-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+.cheer-refresh-btn:hover {
+  background-color: #ffffff;
+}
+
+.cheer-refresh-btn img {
+  width: 14px;
+  height: 14px;
+}
+
+/* 응원 메시지 배지 */
+.cheer-badge {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background-color: rgba(223, 183, 143, 0.22);
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 12px;
+  letter-spacing: 0.53px;
+  color: #70472f;
+}
+
+/* 명언 */
+.cheer-quote {
+  margin-top: 12px;
+}
+
+.cheer-quote-text {
+  font-family: Georgia, serif;
+  font-size: 26.62px;
+  font-weight: 700;
+  line-height: 35.94px;
+  letter-spacing: -0.93px;
+  color: #1f3027;
+  overflow-wrap: break-word;
+}
+
+.cheer-quote-author {
+  margin-top: 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 13.5px;
+  letter-spacing: 0.17px;
+  color: #6e776f;
+}
+
+/* 오늘의 할 일 보기 버튼 */
+.cheer-link-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto; 
+  padding: 20px 0 0;
+  border: none;
+  background: none;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 18px;
+  color: #9c6746;
+  cursor: pointer;
+}
+
+.cheer-link-btn:hover {
+  text-decoration: underline;
+}
+
+.cheer-link-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- 통계 카드 ---------- */
+.stats-card {
+  overflow: hidden; 
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.stats-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2칸 x 2줄 */
+  height: 100%;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  padding: 24px;
+  border-right: 1px solid #dfe3d8;
+  border-bottom: 1px solid #dfe3d8;
+}
+
+/* 오른쪽 칸은 오른쪽 선 없애기 */
+.stats-item:nth-child(2n) {
+  border-right: none;
+}
+
+/* 아래 줄은 아래 선 없애기 */
+.stats-item:nth-child(n + 3) {
+  border-bottom: none;
+}
+
+.stats-label {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #6e776f;
+}
+
+.stats-number {
+  margin-top: 12px;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 31.9px;
+  color: #344f42;
+}
+
+.stats-desc {
+  margin-top: auto; 
+  padding-top: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: 0.12px;
+  color: #8d948e;
+}
+
+/* 프로그레스바 */
+.progress-bar {
+  height: 5px;
+  margin-top: auto;
+  border-radius: 10px;
+  background-color: #e4e8df;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 33%;
+  height: 100%;
+  border-radius: 10px;
+  background-color: #395f42;
+}
+
+/* ---------- 키보드 포커스 표시 ---------- */
+.widget-edit-btn:focus-visible,
+.cheer-refresh-btn:focus-visible,
+.cheer-link-btn:focus-visible {
+  outline: 2px solid #395f42;
+  outline-offset: 2px;
+}
+
+/* ---------- 모바일에서 조금 줄이기 ---------- */
+@media (max-width: 767px) {
+  .cheer-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .cheer-quote-text {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .stats-item {
+    min-height: 120px;
+    padding: 20px;
+  }
+}
+
+/* ---------- 태블릿 (768px ~ 1023px)---------- */
+@media (min-width: 768px) {
+  .dashboard-widgets {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cheer-quote-text {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+/* ---------- 데스크톱 (1024px 이상) ---------- */
+@media (min-width: 1024px) {
+  .dashboard-widgets {
+    grid-template-columns: 5fr 7fr; /* 5칸 : 7칸 */
+  }
+
+  .cheer-quote-text {
+    font-size: 26.62px;
+    line-height: 35.94px;
+  }
+}
+/* ==================================================
+   대시보드 상단 영역 끝
+   ================================================== */
