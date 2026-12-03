@@ -8,6 +8,7 @@ body {
   font-weight: 700;
   font-family: Georgia;
   padding: 10px;
+}
 :root {
   --main-background: #f2f0e8;
   --border-outline: #dfe3d8;
@@ -44,7 +45,7 @@ body main {
   border-radius: 14px;
   display: flex;
   flex-direction: row;
-  aign-items: center;
+  align-items: center;
   justify-content: space-between;
 }
 .taskboard-status-content {
@@ -135,3 +136,63 @@ body main {
 .taskboard-todolist-three {
   background-color: #dce5db;
 }
+
+/* 대쉬보드 하단 영역 시작 */
+.main-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin-left: 52.2px;
+}
+.journey,
+.calendar,
+.today-todo {
+  min-width: 0;
+  border: 20px;
+  overflow: hidden;
+}
+/* 오늘의 여정 */
+.journey {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.sunlit-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sole-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  display: none;
+}
+.starlit-img {
+  display: none;
+}
+.journey-info {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  color: white;
+}
+.journey-floor {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: white;
+  gap: 9px;
+}
+/* 캘린더 */
+
+/* 지금 할 일 */
