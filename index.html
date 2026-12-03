@@ -11,6 +11,100 @@
   <body>
     <header></header>
     <main>
+      <!-- ========== 대시보드 상단 영역 시작 ========== -->
+      <section class="dashboard" aria-labelledby="dashboard-title">
+        <!-- 대시보드 제목 영역 -->
+        <div class="dashboard-title-area">
+          <div class="dashboard-title-group">
+            <p class="dashboard-subtitle">MY DASHBOARD</p>
+            <h2 class="dashboard-title" id="dashboard-title">대시보드</h2>
+          </div>
+
+          <button type="button" class="widget-edit-btn" id="widget-edit-btn">
+            <img src="image/icon-edit.svg" alt="" class="widget-edit-icon" />
+            위젯 편집
+          </button>
+        </div>
+
+        <div class="dashboard-widgets">
+          <!-- 응원 메시지 카드 -->
+          <article class="cheer-card" aria-labelledby="cheer-card-title">
+            <div class="cheer-card-top">
+              <h3 class="cheer-card-title" id="cheer-card-title">
+                오늘도 수고했어요
+              </h3>
+
+              <button
+                type="button"
+                class="cheer-refresh-btn"
+                id="cheer-refresh-btn"
+                aria-label="다른 응원 메시지 보기"
+              >
+                <img src="image/icon-refresh.svg" alt="" />
+              </button>
+            </div>
+
+            <span class="cheer-badge">응원 메시지</span>
+
+            <!-- 명언 -->
+            <figure class="cheer-quote">
+              <blockquote class="cheer-quote-text" id="cheer-quote-text">
+                <p>“오늘의 작은 한 걸음이 내일의 큰 변화를 만들어요.”</p>
+              </blockquote>
+              <figcaption class="cheer-quote-author" id="cheer-quote-author">
+                — greenroom
+              </figcaption>
+            </figure>
+
+            <!-- 할 일 목록 화면으로 이동하는 버튼 -->
+            <button type="button" class="cheer-link-btn" id="go-todo-btn">
+              오늘의 할 일 보기
+              <img
+                src="image/icon-arrow-right.svg"
+                alt=""
+                class="cheer-link-icon"
+              />
+            </button>
+          </article>
+
+          <!-- 통계 카드 -->
+          <section class="stats-card" aria-labelledby="stats-card-title">
+            <h3 class="sr-only" id="stats-card-title">할 일 통계</h3>
+
+            <ul class="stats-list">
+              <li class="stats-item">
+                <p class="stats-label">전체</p>
+                <p class="stats-number" id="stat-total">3</p>
+                <p class="stats-desc">개의 할 일</p>
+              </li>
+
+              <li class="stats-item">
+                <p class="stats-label">진행 중</p>
+                <p class="stats-number" id="stat-progress">1</p>
+                <p class="stats-desc">집중하고 있어요</p>
+              </li>
+
+              <li class="stats-item">
+                <p class="stats-label">완료</p>
+                <p class="stats-number" id="stat-done">1</p>
+                <p class="stats-desc">해냈어요</p>
+              </li>
+
+              <li class="stats-item">
+                <p class="stats-label">달성률</p>
+                <p class="stats-number" id="stat-rate">33%</p>
+
+                <!-- 프로그레스바 -->
+                <div class="progress-bar" aria-hidden="true">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </section>
+      <!-- ========== 대시보드 상단 영역 끝 ========== -->
+
       <section>
         <!--오늘의 여정-->
         <div>
