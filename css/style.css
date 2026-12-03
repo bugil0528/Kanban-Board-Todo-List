@@ -14,6 +14,7 @@ body {
   --border-outline: #dfe3d8;
   --white: #fff;
   --green-button: #344f42;
+  --text-color: #6e776f;
 }
 body main {
   background-color: var(--main-background);
@@ -37,7 +38,12 @@ body main {
 .taskboard-header-done {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+}
+.taskboard-header-done-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .taskboard-status {
   background-color: var(--white);
@@ -56,6 +62,28 @@ body main {
   justify-content: space-between;
   padding: 16px 18px;
 }
+.taskboard-status-content-last {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 18px;
+  gap: 13px;
+}
+.taskboard-status-content-achievement {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.taskboard-status-content-achievement-bar {
+  width: 100%;
+  height: 5px;
+  background-color: #e4e8df;
+  border-radius: 10px;
+}
 .taskboard-toolbar {
   display: flex;
   justify-content: space-between;
@@ -73,9 +101,8 @@ body main {
 }
 .taskboard-toolbar-search input {
   width: 100%;
-  height: 100%;
+  height: 20px;
   border: none;
-  outline: none;
 }
 .taskboard-toolbar-buttons {
   display: flex;
@@ -91,6 +118,13 @@ body main {
   border-radius: 9px;
   gap: 8px;
   padding: 0 12px;
+}
+.taskboard-toolbar-button-check {
+  width: 17px;
+  height: 17px;
+  background-color: #fbfaf6;
+  border: 2px solid var(--border-outline);
+  border-radius: 4px;
 }
 .taskboard-selected {
   background-color: var(--white);
@@ -135,4 +169,70 @@ body main {
 }
 .taskboard-todolist-three {
   background-color: #dce5db;
+}
+/*taskboard text*/
+.taskboard-header-title p:first-child {
+  color: #628a61;
+  font-size: 10px;
+  font-weight: 800;
+}
+.taskboard-header-title h2 {
+  color: #1f3027;
+  font-size: 30px;
+  font-weight: 700;
+}
+.taskboard-header-title p:last-child {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 400;
+}
+.progress-label {
+  color: var(--text-color);
+  font-size: 9px;
+  font-weight: 400;
+}
+.taskboard-status-content div h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+.taskboard-status-content div p {
+  color: var(--text-color);
+  font-size: 8px;
+  font-weight: 400;
+}
+.taskboard-status-content span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+.taskboard-status-content-last h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+.taskboard-status-content-last span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+.taskboard-toolbar-search input::placeholder {
+  color: rgba(31, 48, 39, 0.5);
+  font-size: 13px;
+  font-weight: 400;
+}
+.taskboard-toolbar-button span {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+.taskboard-selected p {
+  color: var(--text-color);
+  font-size: 11px;
+  font-weight: 700;
+}
+.taskboard-selected-button span {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
 }
