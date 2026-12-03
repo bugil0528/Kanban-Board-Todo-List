@@ -240,7 +240,7 @@ body main {
 /* ==================================================
    대시보드 상단 영역
    ================================================== */
-/* ===== 공통 레이아웃 (임시: 팀에서 정하면 그걸로 바꾸기) ===== */
+/* ===== 임시 공통 레이아웃 (팀에서 정하면 그걸로 바꾸기) ===== */
 body {
   background-color: #f8f6f1;
 }
@@ -368,6 +368,10 @@ main {
   background-color: rgba(255, 255, 255, 0.75);
   cursor: pointer;
 }
+.cheer-refresh-btn img {
+  width: 24px;
+  height: 24px;
+}
 
 .cheer-refresh-btn:hover {
   background-color: #ffffff;
@@ -405,7 +409,7 @@ main {
   line-height: 35.94px;
   letter-spacing: -0.93px;
   color: #1f3027;
-  overflow-wrap: break-word; /* 긴 글자가 카드 밖으로 넘치지 않게 */
+  overflow-wrap: break-word;
 }
 
 .cheer-quote-author {
@@ -423,7 +427,7 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: auto; /* 카드 맨 아래로 밀기 */
+  margin-top: auto; 
   padding: 20px 0 0;
   border: none;
   background: none;
@@ -444,9 +448,9 @@ main {
   height: 12px;
 }
 
-/* ---------- 3. 통계 카드 ---------- */
+/* ---------- 통계 카드 ---------- */
 .stats-card {
-  overflow: hidden; /* 안쪽 칸이 둥근 모서리 밖으로 나가지 않게 */
+  overflow: hidden; 
   background-color: rgba(255, 255, 255, 0.72);
 }
 
@@ -513,13 +517,13 @@ main {
 }
 
 .progress-fill {
-  width: 33%; /* 나중에 JS가 달성률에 맞게 바꿔 줌 */
+  width: 33%;
   height: 100%;
   border-radius: 10px;
   background-color: #395f42;
 }
 
-/* ---------- 키보드 포커스 표시 (요구사항 11번) ---------- */
+/* ---------- 키보드 포커스 표시 ---------- */
 .widget-edit-btn:focus-visible,
 .cheer-refresh-btn:focus-visible,
 .cheer-link-btn:focus-visible {
@@ -545,7 +549,7 @@ main {
   }
 }
 
-/* ---------- 태블릿 (768px ~ 1023px): 두 카드를 반반으로 ---------- */
+/* ---------- 태블릿 (768px ~ 1023px)---------- */
 @media (min-width: 768px) {
   .dashboard-widgets {
     grid-template-columns: 1fr 1fr;
@@ -557,10 +561,10 @@ main {
   }
 }
 
-/* ---------- 데스크톱 (1024px 이상): 5칸 : 7칸 ---------- */
+/* ---------- 데스크톱 (1024px 이상) ---------- */
 @media (min-width: 1024px) {
   .dashboard-widgets {
-    grid-template-columns: 5fr 7fr; /* 피그마 12칸 중 5칸 : 7칸 */
+    grid-template-columns: 5fr 7fr; /* 5칸 : 7칸 */
   }
 
   .cheer-quote-text {
