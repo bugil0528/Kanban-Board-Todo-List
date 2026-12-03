@@ -8,6 +8,7 @@ body {
   font-weight: 700;
   font-family: Georgia;
   padding: 10px;
+}
 :root {
   --main-background: #f2f0e8;
   --border-outline: #dfe3d8;
@@ -44,7 +45,7 @@ body main {
   border-radius: 14px;
   display: flex;
   flex-direction: row;
-  aign-items: center;
+  align-items: center;
   justify-content: space-between;
 }
 .taskboard-status-content {
