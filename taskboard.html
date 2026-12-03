@@ -4,98 +4,239 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task board</title>
-    <link rel="stylesheet" href="reset.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="variables.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <header></header>
-    <main class="task-main">
-      <section class="taskboard-hero">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">TASK BOARD</p>
-          <h1 class="hero-title">할 일 목록</h1>
-          <p class="hero-desc">
-            해야 할 일을 찾고, 상태별로 차근차근 관리해 보세요.
-          </p>
+    <main class="taskboard">
+      <section class="taskboard-header">
+        <div class="taskboard-header-title">
+          <p>TASK BOARD</p>
+          <h2>할 일 목록</h2>
+          <p>해야 할 일을 찾고, 상태별로 차근차근 관리해 보세요.</p>
         </div>
-        <div class="progress-summary">
+        <div class="taskboard-header-done">
           <p class="progress-ratio">1</p>
           <span class="ratio-sep">/</span>
           <span class="total-count">3</span>
           <p class="progress-lable">완료한 할 일</p>
         </div>
       </section>
-      <section class="task-stats-grid">
-        <article class="task-stats-card">
-          <div class="task-stat-card-body">
-            <h2 class="task-stat-label">전체</h2>
-            <strong class="task-stat-vlaue">3</strong>
-            <p class="task-stat-desc">개의 할 일</p>
+      <section class="taskboard-status">
+        <article class="taskboard-status-content">
+          <div>
+            <h3>전체</h3>
+            <p>개의 할 일</p>
+          </div>
+          <div>
+            <span>3<!--전체 갯수 넣을곳--></span>
           </div>
         </article>
-        <article class="task-stats-card">
-          <div class="task-stat-card-body">
-            <h2 class="task-stat-label">진행 중</h2>
-            <strong class="task-stat-vlaue">1</strong>
-            <p class="task-stat-desc">집중하고 있어요</p>
+        <article class="taskboard-status-content">
+          <div>
+            <h3>진행중</h3>
+            <p>집중하고 있어요</p>
+          </div>
+          <div>
+            <span>1<!--진행중 갯수 넣을곳--></span>
           </div>
         </article>
-        <article class="task-stats-card">
-          <div class="task-stat-card-body">
-            <h2 class="task-stat-label">완료</h2>
-            <strong class="task-stat-vlaue">1</strong>
-            <p class="task-stat-desc">해냈어요</p>
+        <article class="taskboard-status-content">
+          <div>
+            <h3>완료</h3>
+            <p>해냈어요</p>
+          </div>
+          <div>
+            <span>1<!--완료 갯수 넣을곳--></span>
           </div>
         </article>
-        <article class="task-stats-card">
-          <div class="task-stat-card-body">
-            <h2 class="task-stat-label">달성률</h2>
-            <strong class="task-stat-vlaue">33%</strong>
+        <article class="taskboard-status-content">
+          <div>
+            <h3>달성률</h3>
+            <span>33%<!--달성률 퍼센트 넣을곳--></span>
+          </div>
+          <div>
+            <div></div>
           </div>
         </article>
       </section>
-
-      <section class="task-toolbar">
-        <div class="search-field">
-          <p class="search-placeholder">제목 또는 상세 내용 검색</p>
+      <div class="taskboard-toolbar">
+        <div class="taskboard-toolbar-search">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M13.5 8.25C13.5 11.1495 11.1495 13.5 8.25 13.5C5.35051 13.5 3 11.1495 3 8.25C3 5.35051 5.35051 3 8.25 3C11.1495 3 13.5 5.35051 13.5 8.25Z"
+              stroke-width="1.35"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#8A938B"
+            />
+            <path
+              d="M15 15L12 12"
+              stroke-width="1.35"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#8A938B"
+            />
+          </svg>
+          <input
+            type="search"
+            placeholder="제목 또는 상세 내용 검색"
+            class="taskboard-toolbar-search-input"
+          />
         </div>
-
-        <div class="toolbar-controls">
-          <div class="toolbar-item">
-            <button type="button" class="toolbar-btn">
-              <p class="toolbar-btn-label">전체 선택</p>
-            </button>
-          </div>
-
-          <div class="toolbar-item">
-            <button type="button" class="toolbar-btn">
-              <p class="toolbar-btn-label">필터</p>
-            </button>
-          </div>
-
-          <div class="toolbar-item">
-            <button type="button" class="toolbar-btn">
-              <p class="toolbar-btn-label">등록일</p>
-            </button>
-          </div>
-
-          <div class="toolbar-item">
-            <button type="button" class="toolbar-btn toolbar-btn--sort-dir">
-              <p class="toolbar-btn-label">정렬 방향</p>
-            </button>
-          </div>
+        <div class="taskboard-toolbar-buttons">
+          <button class="taskboard-toolbar-button">
+            <span>전체 선택</span>
+          </button>
+          <button class="taskboard-toolbar-button">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 17 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2.83325 4.95837H14.1666M2.83325 12.0417H14.1666"
+                stroke-width="1.275"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+              <path
+                d="M6.375 7.08337C7.5486 7.08337 8.5 6.13198 8.5 4.95837C8.5 3.78477 7.5486 2.83337 6.375 2.83337C5.20139 2.83337 4.25 3.78477 4.25 4.95837C4.25 6.13198 5.20139 7.08337 6.375 7.08337Z"
+                fill="white"
+                stroke-width="1.275"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+              <path
+                d="M10.625 14.1666C11.7986 14.1666 12.75 13.2152 12.75 12.0416C12.75 10.868 11.7986 9.91663 10.625 9.91663C9.45139 9.91663 8.5 10.868 8.5 12.0416C8.5 13.2152 9.45139 14.1666 10.625 14.1666Z"
+                fill="white"
+                stroke-width="1.275"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+            </svg>
+            <span>필터</span>
+            <svg
+              width="8"
+              height="5"
+              viewBox="0 0 8 5"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.48706 0.487549L3.73706 3.73755L6.98706 0.487549"
+                stroke-width="0.975"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+            </svg>
+          </button>
+          <button class="taskboard-toolbar-button">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 4.5H15M6 9H12M6 13.5H9"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+              <path
+                d="M3 3V15M4.5 13.5L3 15L1.5 13.5"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+            </svg>
+            <span>정렬</span>
+            <svg
+              width="8"
+              height="5"
+              viewBox="0 0 8 5"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.48706 0.487549L3.73706 3.73755L6.98706 0.487549"
+                stroke-width="0.975"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+            </svg>
+          </button>
+          <button class="taskboard-toolbar-button">
+            <svg
+              width="12"
+              height="13"
+              viewBox="0 0 12 13"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6.83789 0V8.92969L10.1777 5.58984L11.6191 6.99609L5.80078 12.7969L0 6.99609L1.42383 5.58984L4.76367 8.92969V0H6.83789Z"
+                fill="#6E776F"
+              />
+            </svg>
+          </button>
         </div>
-      </section>
-
-      <section class="kanban-board">
-        <!-- 1. 진행 예정 (TO DO) -->
-        <section class="board-column board-column--todo">
-          <p class="column-eyebrow">TO DO</p>
-          <h2 class="column-title">
-            진행 예정<span class="column-count">1</span>
-          </h2>
-
+      </div>
+      <div class="taskboard-selected">
+        <p>2개 선택됨</p>
+        <button class="taskboard-selected-button">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M3.33325 14V2.66663"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="white"
+            />
+            <path
+              d="M3.33325 3.33337H10.6666L9.33325 6.00004L10.6666 8.66671H3.33325"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="white"
+            />
+          </svg>
+          <span>선택 항목 완료</span>
+        </button>
+      </div>
+      <div class="taskboard-todolists">
+        <article class="taskboard-todolist-one">
+          <div>
+            <div>
+              <p>TO DO</p>
+              <h4>진행 예정</h4>
+            </div>
+            <span><!--진행 예정 숫자--></span>
+          </div>
           <ul class="task-list">
             <li class="task-item">
               <article class="task-card">
@@ -135,15 +276,15 @@
               </article>
             </li>
           </ul>
-        </section>
-
-        <!-- 2. 진행 중 (IN PROGRESS) -->
-        <section class="board-column board-column--progress">
-          <p class="column-eyebrow">IN PROGRESS</p>
-          <h2 class="column-title">
-            진행 중<span class="column-count">1</span>
-          </h2>
-
+        </article>
+        <article class="taskboard-todolist-two">
+          <div>
+            <div>
+              <p>IN PROGRESS</p>
+              <h4>진행 중</h4>
+            </div>
+            <span><!--진행 중 숫자--></span>
+          </div>
           <ul class="task-list">
             <li class="task-item">
               <article class="task-card">
@@ -183,13 +324,15 @@
               </article>
             </li>
           </ul>
-        </section>
-
-        <!-- 3. 완료 (DONE) -->
-        <section class="board-column board-column--done">
-          <p class="column-eyebrow">DONE</p>
-          <h2 class="column-title">완료<span class="column-count">1</span></h2>
-
+        </article>
+        <article class="taskboard-todolist-three">
+          <div>
+            <div>
+              <p>DONE</p>
+              <h4>완료</h4>
+            </div>
+            <span><!--완료 숫자--></span>
+          </div>
           <ul class="task-list">
             <li class="task-item">
               <article class="task-card task-card--done">
@@ -227,8 +370,8 @@
               </article>
             </li>
           </ul>
-        </section>
-      </section>
+        </article>
+      </div>
     </main>
   </body>
 </html>
