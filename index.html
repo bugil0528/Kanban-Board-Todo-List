@@ -82,58 +82,60 @@
       <!--header-menu-start-->
       <div class="main-button">
         <div class="header-menu">모아보기</div>
-        <div class="header-menu">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 15 15"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M3.125 2.5H11.875C12.5654 2.5 13.125 3.05964 13.125 3.75V11.25C13.125 11.9404 12.5654 12.5 11.875 12.5H3.125C2.43464 12.5 1.875 11.9404 1.875 11.25V3.75C1.875 3.05964 2.43464 2.5 3.125 2.5Z"
-              stroke-width="1.125"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke="#6E776F"
-            />
-            <path
-              d="M5.625 2.5V12.5M9.375 2.5V12.5"
-              stroke-width="1.125"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke="#6E776F"
-            />
-          </svg>
-          할 일 목록
-        </div>
-      </div>
-      <!--header-menu-end-->
-
-      <!--header-clock-and-date-start-->
-      <div class="clock">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8Z"
-            stroke-width="1.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke="#6E776F"
-          />
-          <path
-            d="M8 4.66669V8.00002L10 9.33335"
-            stroke-width="1.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke="#6E776F"
-          />
-        </svg>
+    <div class="header-menu">
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 15 15"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M3.125 2.5H11.875C12.5654 2.5 13.125 3.05964 13.125 3.75V11.25C13.125 11.9404 12.5654 12.5 11.875 12.5H3.125C2.43464 12.5 1.875 11.9404 1.875 11.25V3.75C1.875 3.05964 2.43464 2.5 3.125 2.5Z"
+          stroke-width="1.125"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke="#6E776F"
+        />
+        <path
+          d="M5.625 2.5V12.5M9.375 2.5V12.5"
+          stroke-width="1.125"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke="#6E776F"
+        />
+      </svg>
+      할 일 목록
+    </div>
+    </div>
+    <!--header-menu-end-->
+    <!--header-clock-and-date-start-->
+    <div class="clock">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8Z"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke="#6E776F"
+        />
+        <path
+          d="M8 4.66669V8.00002L10 9.33335"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke="#6E776F"
+        />
+      </svg>
+      
+</head>
+<body>
 
         <!-- 공통 헤더에 들어갈 시계 마크업 -->
         <div class="header-clock" id="realtime-clock">
@@ -142,106 +144,53 @@
         </div>
       </div>
 
-      <div class="date">
-        <svg
-          width="17"
-          height="17"
-          viewBox="0 0 17 17"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M3.54167 3.54169H13.4583C14.2407 3.54169 14.875 4.17595 14.875 4.95835V13.4584C14.875 14.2408 14.2407 14.875 13.4583 14.875H3.54167C2.75926 14.875 2.125 14.2408 2.125 13.4584V4.95835C2.125 4.17595 2.75926 3.54169 3.54167 3.54169Z"
-            stroke-width="1.275"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke="#6E776F"
-          />
-          <path
-            d="M11.3333 2.125V4.95833M5.66667 2.125V4.95833M2.125 7.08333H14.875"
-            stroke-width="1.275"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke="#6E776F"
-          />
-        </svg>
-        2024-06-01
-      </div>
-      <!--header-clock-and-date-end-->
+    <div class="date">
+  <button type="button" class="calendar-icon-btn" id="calendar-btn" aria-label="달력 열기">
+    <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3.54167 3.54169H13.4583C14.2407 3.54169 14.875 4.17595 14.875 4.95835V13.4584C14.875 14.2408 14.2407 14.875 13.4583 14.875H3.54167C2.75926 14.875 2.125 14.2408 2.125 13.4584V4.95835C2.125 4.17595 2.75926 3.54169 3.54167 3.54169Z" stroke-width="1.275" stroke-linecap="round" stroke-linejoin="round" stroke="#6E776F"/>
+      <path d="M11.3333 2.125V4.95833M5.66667 2.125V4.95833M2.125 7.08333H14.875" stroke-width="1.275" stroke-linecap="round" stroke-linejoin="round" stroke="#6E776F"/>
+    </svg>
+  </button>
 
-      <!--Theme-change-start-->
-      <div class="sun">
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 15 15"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <g clip-path="url(#clip0_1_358)">
-            <path
-              d="M10 7.5C10 8.88071 8.88071 10 7.5 10C6.11929 10 5 8.88071 5 7.5C5 6.11929 6.11929 5 7.5 5C8.88071 5 10 6.11929 10 7.5Z"
-              stroke-width="1.125"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke="#70472F"
-            />
-            <path
-              d="M7.5 1.25V2.5M7.5 12.5V13.75M3.08125 3.08125L3.96875 3.96875M11.0375 11.0375L11.9187 11.9187M1.25 7.5H2.5M12.5 7.5H13.75M3.08125 11.9187L3.96875 11.0312M11.0375 3.9625L11.9187 3.08125"
-              stroke-width="1.125"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke="#70472F"
-            />
-          </g>
-          <defs>
-            <clipPath id="clip0_1_358">
-              <rect width="15" height="15" fill="white" />
-            </clipPath>
-          </defs>
-        </svg>
-        햇살
-      </div>
-      <div class="moon">
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M11.9583 8.28335C11.0897 8.56373 10.1605 8.59889 9.2731 8.38494C8.38574 8.17099 7.57466 7.71624 6.92921 7.0708C6.28377 6.42536 5.82903 5.61428 5.61508 4.72691C5.40113 3.83955 5.43628 2.91035 5.71666 2.04169C4.90853 2.30253 4.18093 2.76655 3.6036 3.38929C3.02626 4.01202 2.61854 4.7726 2.4195 5.59813C2.22046 6.42366 2.23677 7.28647 2.46688 8.10388C2.69698 8.9213 3.13317 9.66592 3.73363 10.2664C4.3341 10.8668 5.07872 11.303 5.89613 11.5331C6.71355 11.7632 7.57636 11.7796 8.40189 11.5805C9.22742 11.3815 9.98799 10.9738 10.6107 10.3964C11.2335 9.81908 11.6975 9.09148 11.9583 8.28335Z"
-            stroke-width="1.05"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke="#6E776F"
-          />
-        </svg>
-        별빛
-      </div>
-      <!--Theme-change-end-->
+  <input type="date" id="calendar" value="2026-12-03" min="2001-01-01" max="2150-12-31">
+</div>
+<script>
+  const calendarInput = document.getElementById('calendar');
+  const calendarBtn = document.getElementById('calendar-btn');
 
-      <div class="new-task">
-        <svg
-          width="17"
-          height="17"
-          viewBox="0 0 17 17"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M8.49996 3.54169V13.4584M3.54163 8.50002H13.4583"
-            stroke-width="1.275"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke="white"
-          />
-        </svg>
-        새 할일
-      </div>
+  calendarBtn.addEventListener('click', () => {
+    calendarInput.showPicker();
+  });
+</script>
+    <!--header-clock-and-date-end-->
+    <!--Theme-change-start-->
+    <div class="sun">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_358)">
+<path d="M10 7.5C10 8.88071 8.88071 10 7.5 10C6.11929 10 5 8.88071 5 7.5C5 6.11929 6.11929 5 7.5 5C8.88071 5 10 6.11929 10 7.5Z" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="#70472F"/>
+<path d="M7.5 1.25V2.5M7.5 12.5V13.75M3.08125 3.08125L3.96875 3.96875M11.0375 11.0375L11.9187 11.9187M1.25 7.5H2.5M12.5 7.5H13.75M3.08125 11.9187L3.96875 11.0312M11.0375 3.9625L11.9187 3.08125" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="#70472F"/>
+</g>
+<defs>
+<clipPath id="clip0_1_358">
+<rect width="15" height="15" fill="white"/>
+</clipPath>
+</defs>
+</svg>햇살</div>
+    <div class="moon">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9583 8.28335C11.0897 8.56373 10.1605 8.59889 9.2731 8.38494C8.38574 8.17099 7.57466 7.71624 6.92921 7.0708C6.28377 6.42536 5.82903 5.61428 5.61508 4.72691C5.40113 3.83955 5.43628 2.91035 5.71666 2.04169C4.90853 2.30253 4.18093 2.76655 3.6036 3.38929C3.02626 4.01202 2.61854 4.7726 2.4195 5.59813C2.22046 6.42366 2.23677 7.28647 2.46688 8.10388C2.69698 8.9213 3.13317 9.66592 3.73363 10.2664C4.3341 10.8668 5.07872 11.303 5.89613 11.5331C6.71355 11.7632 7.57636 11.7796 8.40189 11.5805C9.22742 11.3815 9.98799 10.9738 10.6107 10.3964C11.2335 9.81908 11.6975 9.09148 11.9583 8.28335Z" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" stroke="#6E776F"/>
+</svg>별빛</div>
+<!--Theme-change-end-->
+    <div class="new-task">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.49996 3.54169V13.4584M3.54163 8.50002H13.4583" stroke-width="1.275" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</svg>새 할일</div>
     </header>
-
+  </body>
+</html>
+<!--header-end-->
+  <body>
+    <header></header>
     <main>
       <!-- ========== 대시보드 상단 영역 시작 ========== -->
       <section class="dashboard" aria-labelledby="dashboard-title">
@@ -257,6 +206,72 @@
             위젯 편집
           </button>
         </div>
+
+        <!-- 위젯 편집 모달 -->
+<dialog class="widget-modal" id="widget-modal" aria-labelledby="widget-modal-title" open>
+  <div class="widget-modal-info">
+    <h3 class="widget-modal-title" id="widget-modal-title">대시보드 구성</h3>
+    <p class="widget-modal-desc">표시할 위젯과 순서를 선택하세요.</p>
+  </div>
+
+  <ul class="widget-chip-list">
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        오늘의 인사
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="오늘의 인사 위로 이동" disabled>↑</button>
+        <button type="button" class="widget-chip-move" aria-label="오늘의 인사 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        할 일 통계
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="할 일 통계 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="할 일 통계 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        오늘의 여정
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="오늘의 여정 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="오늘의 여정 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        월간 캘린더
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="월간 캘린더 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="월간 캘린더 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        지금 할 일
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="지금 할 일 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="지금 할 일 아래로 이동" disabled>↓</button>
+      </div>
+    </li>
+  </ul>
+
+  <div class="widget-modal-actions">
+    <button type="button" class="widget-reset-btn" id="widget-reset-btn">기본 구성으로 초기화</button>
+    <button type="button" class="widget-close-btn" id="widget-close-btn" aria-label="위젯 편집 닫기">×</button>
+  </div>
+</dialog>
 
         <div class="dashboard-widgets">
           <!-- 응원 메시지 카드 -->
@@ -364,6 +379,7 @@
             </div>
           </div>
           <div class="journey-floor">
+            <img class="ball-img" src="./image/nigiball.png" alt="#" />
             <p>발자국 3/10</p>
             <p>완료 1/3</p>
             <p>10%마다 한 걸음</p>
@@ -371,9 +387,11 @@
         </section>
         <section class="calendar">
          <!--캘린더-->
-          <div>
+          <div class="calendar-title">
            <p>MONTHLY VIEW</p>
            <h3>월간 캘린더</h3>
+          </div>
+          <div class="calendar-today">
            <button type="button" aria-label="이전 달">&lt;</button>
            <button type="button" aria-label="오늘">오늘</button>
            <button type="button" aria-label="다음 달">&gt;</button>
@@ -390,6 +408,7 @@
           </div>
         </section>
       </section>
+      <!-- ========== 대시보드 하단 영역 끝 ========== -->
     </main>
     <footer>
 
