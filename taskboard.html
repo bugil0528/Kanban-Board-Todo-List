@@ -327,55 +327,192 @@
             <div class="taskboard-toolbar-button-check"></div>
             <span>전체 선택</span>
           </button>
-          <button class="taskboard-toolbar-button">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 17 17"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+          <div class="taskboard-toolbar-button-filter-container">
+            <button class="taskboard-toolbar-button" id="filter-button">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 17 17"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.83325 4.95837H14.1666M2.83325 12.0417H14.1666"
+                  stroke-width="1.275"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+                <path
+                  d="M6.375 7.08337C7.5486 7.08337 8.5 6.13198 8.5 4.95837C8.5 3.78477 7.5486 2.83337 6.375 2.83337C5.20139 2.83337 4.25 3.78477 4.25 4.95837C4.25 6.13198 5.20139 7.08337 6.375 7.08337Z"
+                  fill="white"
+                  stroke-width="1.275"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+                <path
+                  d="M10.625 14.1666C11.7986 14.1666 12.75 13.2152 12.75 12.0416C12.75 10.868 11.7986 9.91663 10.625 9.91663C9.45139 9.91663 8.5 10.868 8.5 12.0416C8.5 13.2152 9.45139 14.1666 10.625 14.1666Z"
+                  fill="white"
+                  stroke-width="1.275"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+              </svg>
+              <span>필터</span>
+              <svg
+                width="8"
+                height="5"
+                viewBox="0 0 8 5"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M0.48706 0.487549L3.73706 3.73755L6.98706 0.487549"
+                  stroke-width="0.975"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+              </svg>
+            </button>
+            <form
+              class="taskboard-filter-popup"
+              id="taskboard-filter-popup"
+              hidden
             >
-              <path
-                d="M2.83325 4.95837H14.1666M2.83325 12.0417H14.1666"
-                stroke-width="1.275"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke="#6E776F"
-              />
-              <path
-                d="M6.375 7.08337C7.5486 7.08337 8.5 6.13198 8.5 4.95837C8.5 3.78477 7.5486 2.83337 6.375 2.83337C5.20139 2.83337 4.25 3.78477 4.25 4.95837C4.25 6.13198 5.20139 7.08337 6.375 7.08337Z"
-                fill="white"
-                stroke-width="1.275"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke="#6E776F"
-              />
-              <path
-                d="M10.625 14.1666C11.7986 14.1666 12.75 13.2152 12.75 12.0416C12.75 10.868 11.7986 9.91663 10.625 9.91663C9.45139 9.91663 8.5 10.868 8.5 12.0416C8.5 13.2152 9.45139 14.1666 10.625 14.1666Z"
-                fill="white"
-                stroke-width="1.275"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke="#6E776F"
-              />
-            </svg>
-            <span>필터</span>
-            <svg
-              width="8"
-              height="5"
-              viewBox="0 0 8 5"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.48706 0.487549L3.73706 3.73755L6.98706 0.487549"
-                stroke-width="0.975"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke="#6E776F"
-              />
-            </svg>
-          </button>
+              <div class="taskboard-filter-popup-header">
+                <h4>필터 설정</h4>
+                <button type="reset">초기화</button>
+              </div>
+              <div class="taskboard-filter-priority-container">
+                <div class="taskboard-filter-laber">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M2.91663 12.25V2.33337"
+                      stroke-width="1.05"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="#6E776F"
+                    />
+                    <path
+                      d="M2.91663 2.91663H9.33329L8.16663 5.24996L9.33329 7.58329H2.91663"
+                      stroke-width="1.05"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="#6E776F"
+                    />
+                  </svg>
+                  <span>우선순위</span>
+                </div>
+                <select
+                  name="filter-priority"
+                  id="filter-priority"
+                  class="filter-box"
+                >
+                  <option value="all">모든 우선순위</option>
+                  <option value="high">높음</option>
+                  <option value="medium">보통</option>
+                  <option value="low">낮음</option>
+                </select>
+              </div>
+              <div class="taskboard-filter-category-container">
+                <div class="taskboard-filter-laber">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M11.6667 7.58337L7.58337 11.6667L2.33337 6.41671V2.33337H6.41671L11.6667 7.58337Z"
+                      stroke-width="1.05"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="#6E776F"
+                    />
+                    <path
+                      d="M5.54167 4.95833C5.54167 5.2805 5.2805 5.54167 4.95833 5.54167C4.63617 5.54167 4.375 5.2805 4.375 4.95833C4.375 4.63617 4.63617 4.375 4.95833 4.375C5.2805 4.375 5.54167 4.63617 5.54167 4.95833Z"
+                      stroke-width="1.05"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="#6E776F"
+                    />
+                  </svg>
+                  <span>카테고리</span>
+                </div>
+                <select
+                  name="filter-category"
+                  id="filter-category"
+                  class="filter-box"
+                >
+                  <option value="all">모든 카테고리</option>
+                  <option value="personal">개인</option>
+                  <option value="design">디자인</option>
+                  <option value="project">프로젝트</option>
+                </select>
+              </div>
+              <div class="taskboard-filter-status-container">
+                <div class="taskboard-filter-laber">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M2.91667 2.33337H11.0833C11.7277 2.33337 12.25 2.85571 12.25 3.50004V10.5C12.25 11.1444 11.7277 11.6667 11.0833 11.6667H2.91667C2.27233 11.6667 1.75 11.1444 1.75 10.5V3.50004C1.75 2.85571 2.27233 2.33337 2.91667 2.33337Z"
+                      stroke-width="1.05"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="#6E776F"
+                    />
+                    <path
+                      d="M5.25 2.33337V11.6667M8.75 2.33337V11.6667"
+                      stroke-width="1.05"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke="#6E776F"
+                    />
+                  </svg>
+                  <span>상태</span>
+                </div>
+                <select
+                  name="filter-status"
+                  id="filter-status"
+                  class="filter-box"
+                >
+                  <option value="all">모든 상태</option>
+                  <option value="todo">진행 예정</option>
+                  <option value="in-progress">진행중</option>
+                  <option value="done">완료</option>
+                </select>
+              </div>
+              <div class="taskboard-filter-popup-footer">
+                <p>3개의 할 일</p>
+                <button type="submit">완료</button>
+              </div>
+            </form>
+          </div>
+          <script>
+            const filterButton = document.querySelector("#filter-button");
+            const filterPopup = document.querySelector(
+              "#taskboard-filter-popup",
+            );
+
+            filterButton.addEventListener("click", () => {
+              filterPopup.hidden = !filterPopup.hidden;
+            });
+          </script>
           <button class="taskboard-toolbar-button">
             <svg
               width="18"
