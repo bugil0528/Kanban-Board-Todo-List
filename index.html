@@ -7,38 +7,6 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <style>
-      /* 헤더 내 시계 컨테이너 */
-      .header-clock {
-        display: inline-flex;
-        flex-direction: column;
-        align-items: flex-end; /* 우측 정렬 (중앙 정렬을 원하면 center로 변경) */
-        justify-content: center;
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic",
-          sans-serif;
-        line-height: 1.2;
-        user-select: none;
-      }
-
-      /* 시간 표시 (시:분:초) */
-      .clock-time {
-        font-size: 16px;
-        font-weight: 700;
-        color: #222222;
-        letter-spacing: 0.5px;
-        /* 숫자가 바뀔 때 너비가 흔들리지 않도록 고정폭 숫자 적용 */
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* 날짜 및 요일 표시 */
-      .clock-date {
-        font-size: 11px;
-        font-weight: 500;
-        color: #888888;
-        margin-top: 2px;
-      }
-    </style>
   </head>
   <body>
     <!--header-start-->
@@ -110,7 +78,8 @@
     </div>
     <!--header-menu-end-->
     <!--header-clock-and-date-start-->
-    <div class="clock">
+    <div class="container">
+      <div class="clock">
       <svg
         width="16"
         height="16"
@@ -136,11 +105,34 @@
       
 </head>
 <body>
-
-        <!-- 공통 헤더에 들어갈 시계 마크업 -->
         <div class="header-clock" id="realtime-clock">
           <div class="clock-time" id="clock-time">00:00:00</div>
-          <div class="clock-date" id="clock-date">00월 00일 요일</div>
+          <div class="clock-date" id="clock-date">00월 00일 요일
+            <script>function updateClock() {
+  const now = new Date();
+
+  // 시간 포맷 (24시간제, 두 자리 맞춤)
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const seconds = String(now.getSeconds()).padStart(2, "0");
+
+  // 날짜 포맷 (예: 12월 2일 화요일)
+  const month = now.getMonth() + 1;
+  const date = now.getDate();
+  const days = ["(일)", "(월)", "(화)", "(수)", "(목)", "(금)", "(토)"];
+  const dayName = days[now.getDay()];
+
+  // DOM 업데이트
+  document.getElementById("clock-time").textContent =
+    `${hours}:${minutes}:${seconds}`;
+  document.getElementById("clock-date").textContent =
+    `${month}월 ${date}일 ${dayName}`;
+}
+
+// 페이지 로드 즉시 실행 후 1초마다 갱신
+updateClock();
+setInterval(updateClock, 1000);</script>
+          </div>
         </div>
       </div>
 
@@ -164,7 +156,8 @@
 </script>
     <!--header-clock-and-date-end-->
     <!--Theme-change-start-->
-    <div class="sun">
+    <div class="theme-change">
+      <div class="sun">
         <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_1_358)">
 <path d="M10 7.5C10 8.88071 8.88071 10 7.5 10C6.11929 10 5 8.88071 5 7.5C5 6.11929 6.11929 5 7.5 5C8.88071 5 10 6.11929 10 7.5Z" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="#70472F"/>
@@ -181,10 +174,11 @@
 <path d="M11.9583 8.28335C11.0897 8.56373 10.1605 8.59889 9.2731 8.38494C8.38574 8.17099 7.57466 7.71624 6.92921 7.0708C6.28377 6.42536 5.82903 5.61428 5.61508 4.72691C5.40113 3.83955 5.43628 2.91035 5.71666 2.04169C4.90853 2.30253 4.18093 2.76655 3.6036 3.38929C3.02626 4.01202 2.61854 4.7726 2.4195 5.59813C2.22046 6.42366 2.23677 7.28647 2.46688 8.10388C2.69698 8.9213 3.13317 9.66592 3.73363 10.2664C4.3341 10.8668 5.07872 11.303 5.89613 11.5331C6.71355 11.7632 7.57636 11.7796 8.40189 11.5805C9.22742 11.3815 9.98799 10.9738 10.6107 10.3964C11.2335 9.81908 11.6975 9.09148 11.9583 8.28335Z" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" stroke="#6E776F"/>
 </svg>별빛</div>
 <!--Theme-change-end-->
+    </div>
     <div class="new-task">
         <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M8.49996 3.54169V13.4584M3.54163 8.50002H13.4583" stroke-width="1.275" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-</svg>새 할일</div>
+</svg>새 할 일</div>
     </header>
   </body>
 </html>
@@ -338,40 +332,5 @@
     </main>
 
     <footer></footer>
-
-    <script>
-      function updateClock() {
-        const now = new Date();
-
-        // 시간 포맷 (24시간제, 두 자리 맞춤)
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        const seconds = String(now.getSeconds()).padStart(2, "0");
-
-        // 날짜 포맷 (예: 12월 2일 화요일)
-        const month = now.getMonth() + 1;
-        const date = now.getDate();
-        const days = [
-          "일요일",
-          "월요일",
-          "화요일",
-          "수요일",
-          "목요일",
-          "금요일",
-          "토요일",
-        ];
-        const dayName = days[now.getDay()];
-
-        // DOM 업데이트
-        document.getElementById("clock-time").textContent =
-          `${hours}:${minutes}:${seconds}`;
-        document.getElementById("clock-date").textContent =
-          `${month}월 ${date}일 ${dayName}`;
-      }
-
-      // 페이지 로드 즉시 실행 후 1초마다 갱신
-      updateClock();
-      setInterval(updateClock, 1000);
-    </script>
   </body>
 </html>
