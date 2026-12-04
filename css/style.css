@@ -715,6 +715,154 @@ header {
   background-color: #395f42;
 }
 
+/* ---------- 위젯 편집 모달 ---------- */
+.widget-modal {
+  width: min(921px, calc(100% - 40px));
+  margin: 120px auto auto;
+  padding: 16px 18px;
+  border: 1px solid #dfe3d8;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 25px rgba(48, 58, 48, 0.06);
+}
+
+.widget-modal::backdrop {
+  background-color: rgba(31, 48, 39, 0.25);
+}
+
+.widget-modal[open] {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.widget-modal-info {
+  flex-shrink: 0;
+}
+
+.widget-modal-title {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #1f3027;
+}
+
+.widget-modal-desc {
+  margin-top: 4px;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  line-height: 13.5px;
+  color: #6e776f;
+}
+
+/* 위젯 칩 목록 */
+.widget-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.widget-chip {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  border: 1px solid #dfe3d8;
+  border-radius: 7px;
+  background-color: #ffffff;
+}
+
+.widget-chip-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 12px 0 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #1f3027;
+  cursor: pointer;
+}
+
+.widget-chip-check {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border-radius: 4px;
+  accent-color: #628a61; 
+  cursor: pointer;
+}
+
+/* 화살표 버튼 묶음 */
+.widget-chip-moves {
+  display: flex;
+  height: 100%;
+  border-left: 1px solid #dfe3d8;
+}
+
+.widget-chip-move {
+  width: 26px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.12px;
+  color: #6e776f;
+  cursor: pointer;
+}
+
+.widget-chip-move:disabled {
+  color: #dfe3d8; 
+  cursor: default;
+}
+
+
+.widget-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.widget-reset-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  line-height: 13.5px;
+  letter-spacing: 0.17px;
+  color: #6e776f;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.widget-close-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #dfe3d8;
+  border-radius: 12px;
+  background-color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  color: #6e776f;
+  cursor: pointer;
+}
+
+.widget-chip-move:focus-visible,
+.widget-reset-btn:focus-visible,
+.widget-close-btn:focus-visible,
+.widget-chip-check:focus-visible {
+  outline: 2px solid #395f42;
+  outline-offset: 2px;
+}
+
 /* ==================================================
    태스크보드 영역
    ================================================== */
