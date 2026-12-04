@@ -354,7 +354,7 @@ main {
   margin: 0 auto;
   padding: 40px 20px;
 }
-   /* 대시보드 전체 */
+/* 대시보드 전체 */
 .dashboard {
   margin-bottom: 16px;
 }
@@ -404,7 +404,7 @@ main {
   letter-spacing: 0.06px;
   color: #6e776f;
   cursor: pointer;
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
 .widget-edit-btn:hover {
@@ -439,7 +439,11 @@ main {
   min-height: 280px;
   padding: 30px;
   background:
-    radial-gradient(circle at top right, rgba(223, 183, 143, 0.28), rgba(223, 183, 143, 0) 45%),
+    radial-gradient(
+      circle at top right,
+      rgba(223, 183, 143, 0.28),
+      rgba(223, 183, 143, 0) 45%
+    ),
     #ffffff;
 }
 
@@ -531,7 +535,7 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: auto; 
+  margin-top: auto;
   padding: 20px 0 0;
   border: none;
   background: none;
@@ -554,7 +558,7 @@ main {
 
 /* ---------- 통계 카드 ---------- */
 .stats-card {
-  overflow: hidden; 
+  overflow: hidden;
   background-color: rgba(255, 255, 255, 0.72);
 }
 
@@ -601,7 +605,7 @@ main {
 }
 
 .stats-desc {
-  margin-top: auto; 
+  margin-top: auto;
   padding-top: 12px;
   font-family: "Inter", sans-serif;
   font-size: 10px;
@@ -628,6 +632,731 @@ main {
 }
 
 /* ---------- 키보드 포커스 표시 ---------- */
+/* ==================================================
+   태스크보드 영역
+   ================================================== */
+.taskboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 52px 40px;
+}
+
+.taskboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.taskboard-header-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.taskboard-header-title p:first-child {
+  color: #628a61;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.taskboard-header-title h2 {
+  color: #1f3027;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.taskboard-header-title p:last-child {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.taskboard-header-done {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.taskboard-header-done-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.taskboard-status {
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.taskboard-status-content {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+
+.taskboard-status-content div h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.taskboard-status-content div p {
+  color: var(--text-color);
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.taskboard-status-content span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.taskboard-status-content-last {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 18px;
+  gap: 13px;
+}
+
+.taskboard-status-content-last h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.taskboard-status-content-last span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.taskboard-status-content-achievement {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.taskboard-status-content-achievement-bar {
+  width: 100%;
+  height: 5px;
+  background-color: #e4e8df;
+  border-radius: 10px;
+}
+
+.progress-label {
+  color: var(--text-color);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.taskboard-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.taskboard-toolbar-search {
+  width: 320px;
+  height: 40px;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+
+.taskboard-toolbar-search input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+}
+
+.taskboard-toolbar-search input::placeholder {
+  color: rgba(31, 48, 39, 0.5);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.taskboard-toolbar-buttons {
+  display: flex;
+  gap: 7px;
+}
+
+.taskboard-toolbar-button {
+  height: 40px;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.taskboard-toolbar-button span {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.taskboard-toolbar-button-check {
+  width: 17px;
+  height: 17px;
+  background-color: #fbfaf6;
+  border: 2px solid var(--border-outline);
+  border-radius: 4px;
+}
+
+.taskboard-selected {
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  border-radius: 8px;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+}
+
+.taskboard-selected p {
+  color: var(--text-color);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.taskboard-selected-button {
+  height: 38px;
+  background-color: var(--green-button);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  gap: 7px;
+  padding: 0 15px;
+}
+
+.taskboard-selected-button span {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.taskboard-todolists {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.taskboard-todolist-one,
+.taskboard-todolist-two,
+.taskboard-todolist-three {
+  width: 100%;
+  border: 1px solid var(--border-outline);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 17px;
+}
+
+.taskboard-todolist-one {
+  background-color: #fbfaf6;
+}
+
+.taskboard-todolist-two {
+  background-color: #e2e7d9;
+}
+
+.taskboard-todolist-three {
+  background-color: #dce5db;
+}
+
+.taskboard-todolist-one > div:first-child,
+.taskboard-todolist-two > div:first-child,
+.taskboard-todolist-three > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.taskboard-todolist-one > div:first-child > div,
+.taskboard-todolist-two > div:first-child > div,
+.taskboard-todolist-three > div:first-child > div {
+  position: relative;
+  padding-left: 16px;
+}
+
+.taskboard-todolist-one > div:first-child > div::before,
+.taskboard-todolist-two > div:first-child > div::before,
+.taskboard-todolist-three > div:first-child > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #9cb383;
+}
+
+.taskboard-todolist-one > div:first-child p,
+.taskboard-todolist-two > div:first-child p,
+.taskboard-todolist-three > div:first-child p {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8b9187;
+  text-transform: uppercase;
+}
+
+.taskboard-todolist-one > div:first-child h4,
+.taskboard-todolist-two > div:first-child h4,
+.taskboard-todolist-three > div:first-child h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1e221e;
+}
+
+.taskboard-todolist-one > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background-color: #e6ece0;
+  color: #4f6344;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================================================
+   태스크 카드 목록
+   ================================================== */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-item {
+  margin: 0;
+  padding: 0;
+}
+
+.task-card {
+  background-color: #ffffff;
+  border: 1px solid #eceae2;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(38, 44, 34, 0.04);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  border-color: #dfe3d7;
+  box-shadow: 0 8px 22px rgba(38, 44, 34, 0.07);
+}
+
+.task-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.task-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #9ab082;
+  border-radius: 5px;
+  background-color: #ffffff;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.task-checkbox:checked {
+  background-color: #6f8d5b;
+  border-color: #6f8d5b;
+}
+
+.task-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(42deg);
+}
+
+.task-checkbox:focus-visible {
+  outline: 2px solid #88a474;
+  outline-offset: 2px;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.priority-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.priority-badge--high {
+  background-color: #f9e6df;
+  color: #c86446;
+}
+
+.priority-badge--high::before {
+  background-color: #c86446;
+}
+
+.priority-badge--medium {
+  background-color: #f0edd1;
+  color: #6f6c35;
+}
+
+.priority-badge--medium::before {
+  background-color: #6f6c35;
+}
+
+.priority-badge--low {
+  background-color: #e1eee1;
+  color: #446f55;
+}
+
+.priority-badge--low::before {
+  background-color: #446f55;
+}
+
+.task-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-btn {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.action-btn:hover {
+  background-color: #f3f2ec;
+}
+
+.action-btn:focus-visible {
+  outline: 2px solid #88a474;
+  outline-offset: 1px;
+}
+
+.action-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  background-color: #b5b9b2;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: background-color 0.15s ease;
+}
+
+.action-btn:hover::before {
+  background-color: #6b7068;
+}
+
+.action-btn--move::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor'%3E%3Ccircle cx='5.5' cy='4' r='1.1'/%3E%3Ccircle cx='10.5' cy='4' r='1.1'/%3E%3Ccircle cx='5.5' cy='8' r='1.1'/%3E%3Ccircle cx='10.5' cy='8' r='1.1'/%3E%3Ccircle cx='5.5' cy='12' r='1.1'/%3E%3Ccircle cx='10.5' cy='12' r='1.1'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='currentColor'%3E%3Ccircle cx='5.5' cy='4' r='1.1'/%3E%3Ccircle cx='10.5' cy='4' r='1.1'/%3E%3Ccircle cx='5.5' cy='8' r='1.1'/%3E%3Ccircle cx='10.5' cy='8' r='1.1'/%3E%3Ccircle cx='5.5' cy='12' r='1.1'/%3E%3Ccircle cx='10.5' cy='12' r='1.1'/%3E%3C/svg%3E");
+}
+
+.action-btn--edit::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.3 2.7a1.5 1.5 0 0 1 2.1 2.1L5.5 12.7 2.5 13.5l.8-3 8-7.8Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.3 2.7a1.5 1.5 0 0 1 2.1 2.1L5.5 12.7 2.5 13.5l.8-3 8-7.8Z'/%3E%3C/svg%3E");
+}
+
+.action-btn--delete::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5h11M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5h11M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5'/%3E%3C/svg%3E");
+}
+
+.action-btn--delete:hover::before {
+  background-color: #c85a43;
+}
+
+.task-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1c201c;
+}
+
+.task-desc {
+  margin: 0 0 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0eee7;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #7c817a;
+}
+
+.task-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background-color: #f1f0ea;
+  color: #5b6058;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #8b9088;
+  font-variant-numeric: tabular-nums;
+}
+
+.due-date::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background-color: #9aa097;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10' rx='2'/%3E%3Cpath d='M5.5 2v3M10.5 2v3M2.5 6.8h11'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10' rx='2'/%3E%3Cpath d='M5.5 2v3M10.5 2v3M2.5 6.8h11'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+.status-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #f0efe8;
+  border-radius: 12px;
+  background-color: #f7f6f1;
+  color: #3a3f38;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.status-btn:hover {
+  background-color: #eef0e7;
+  border-color: #dfe3d5;
+}
+
+.status-btn::after {
+  content: "›";
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  color: #4f544d;
+}
+
+/* ==================================================
+   대시보드 하단 영역 (오늘의 여정 등)
+   ================================================== */
+.main-content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.journey,
+.calendar,
+.today-todo {
+  min-width: 0;
+  border: 0px;
+  overflow: hidden;
+}
+/* 오늘의 여정 */
+.journey {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.journey-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.journey-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sole-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  display: none;
+}
+
+.starlit-img {
+  display: none;
+}
+/* 제목 */
+.journey-top {
+  position: absolute;
+  color: white;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+}
+.journey-info {
+  position: absolute;
+  top: 18px;
+  left: 30px;
+  color: white;
+}
+.journey-info > p {
+  font-size: 10px;
+  font-family: "Inter";
+}
+.journey-info h3 {
+  font-size: 18px;
+  font-family: Georgia;
+}
+.journey-rate {
+  position: absolute;
+  top: 18px;
+  right: 30px;
+  color: white;
+  font-size: 25px;
+  font-family: Georgia;
+}
+.journey-rate p:last-child {
+  font-size: 8px;
+  font-family: "Inter";
+  color: white;
+}
+
+.journey-floor {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: white;
+  gap: 9px;
+  font-size: 8px;
+  font-family: "Inter", sans-serif;
+}
+
+/* ==================================================
+   키보드 포커스 & 반응형
+   ================================================== */
 .widget-edit-btn:focus-visible,
 .cheer-refresh-btn:focus-visible,
 .cheer-link-btn:focus-visible {

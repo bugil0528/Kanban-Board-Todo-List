@@ -339,7 +339,7 @@
        <section class="main-content">
         <section class="journey">
           <!--오늘의 여정-->
-          <div>
+          <div class="journey-image">
             <img class="sunlit-img"
             src="./image/sunlit-trail.jpg"
             alt="오늘의 여정 배경 햇살이미지"
@@ -353,11 +353,15 @@
             alt="오늘의 여정 발자국 아이콘"
             />
           </div>
-          <div class="journey-info">
-            <p>TODAY'S JOURNEY</p>
-            <h3>나의 오늘, 한 걸음씩</h3>
-            <p>33%</p>
-            <p>이상 완료</p>
+          <div class="journey-top">
+            <div class="journey-info">
+              <p>TODAY'S JOURNEY</p>
+              <h3>나의 오늘, 한 걸음씩</h3>
+            </div>
+            <div class="journey-rate">
+              <p>33%</p>
+              <p>여정 완료</p>
+            </div>
           </div>
           <div class="journey-floor">
             <p>발자국 3/10</p>
@@ -387,8 +391,9 @@
         </section>
       </section>
     </main>
+    <footer>
 
-    <footer></footer>
+    </footer>
 
     <script>
       function updateClock() {
