@@ -362,6 +362,7 @@
               </svg>
               <span>필터</span>
               <svg
+                class="filter-arrow"
                 width="8"
                 height="5"
                 viewBox="0 0 8 5"
@@ -511,6 +512,8 @@
 
             filterButton.addEventListener("click", () => {
               filterPopup.hidden = !filterPopup.hidden;
+
+              filterButton.classList.toggle("active", !filterPopup.hidden);
             });
           </script>
           <button class="taskboard-toolbar-button">
