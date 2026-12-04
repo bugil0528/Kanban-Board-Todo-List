@@ -503,62 +503,6 @@ body.dark-mode .new-task svg path {
 
 /*=====header-end======*/
 
-/* 대쉬보드 하단 영역 시작 */
-.main-content {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  width: 100%;
-  margin-left: 52.2px;
-}
-.journey,
-.calendar,
-.today-todo {
-  min-width: 0;
-  border: 20px;
-  overflow: hidden;
-}
-/* 오늘의 여정 */
-.journey {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 14px;
-}
-.sunlit-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.sole-img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100px;
-  height: 100px;
-  display: none;
-}
-.starlit-img {
-  display: none;
-}
-.journey-info {
-  position: absolute;
-  top: 30px;
-  left: 30px;
-  color: white;
-}
-.journey-floor {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  position: absolute;
-  bottom: 30px;
-  left: 30px;
-  color: white;
-  gap: 9px;
-}
 .priority-badge--high {
   color: var(--badge-high);
   font-size: 10px;
@@ -574,13 +518,21 @@ body.dark-mode .new-task svg path {
   font-size: 10px;
   font-weight: 700;
 }
-/* 캘린더 */
-
-/* 지금 할 일 */
 
 /* ==================================================
    대시보드 상단 영역
    ================================================== */
+/* ===== 임시 공통 레이아웃 (팀에서 정하면 그걸로 바꾸기) ===== */
+body {
+  background-color: #f8f6f1;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+/* 대시보드 전체 */
 .dashboard {
   margin-bottom: 16px;
 }
@@ -1787,39 +1739,54 @@ body.dark-mode .new-task svg path {
 }
 
 /* ==================================================
-   대시보드 하단 영역 (오늘의 여정 등)
+                   대시보드 하단 영역 
    ================================================== */
+/* 대시보드 하단 영역 시작 */
 .main-content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   width: 100%;
-  margin-left: 52.2px;
 }
 
 .journey,
 .calendar,
 .today-todo {
   min-width: 0;
+  height: 100%;
   border: 20px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
+/* 오늘의 여정 */
 .journey {
   position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 14px;
+  width: 296.5px;
+  height: 350px;
 }
 
-.sunlit-img img {
+/* 배경이미지 */
+.journey-image {
+  position: absolute;
+  inset: 0;
+}
+.journey-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 18px;
+}
+
+.journey-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 18px;
 }
 
-.sole-img {
+.journey-image .sole-img {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -1829,27 +1796,104 @@ body.dark-mode .new-task svg path {
   display: none;
 }
 
-.starlit-img {
+.journey-image .starlit-img {
   display: none;
 }
 
-.journey-info {
+/* 오늘의 여정 상단 글씨 */
+.journey-top {
   position: absolute;
-  top: 30px;
-  left: 30px;
+  z-index: 1;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   color: white;
 }
 
-.journey-floor {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  position: absolute;
-  bottom: 30px;
-  left: 30px;
-  color: white;
-  gap: 9px;
+/* 제목 */
+.journey-info > p {
+  font-size: 10px;
+  font-family: "Inter";
+  color: #f2d6ad;
 }
+
+.journey-info h3 {
+  font-size: 18px;
+  font-family: Georgia;
+  margin: 0;
+}
+
+/* 진행률 */
+.journey-rate {
+  text-align: right;
+}
+
+.journey-rate p {
+  font-size: 25px;
+  font-family: Georgia, serif;
+  margin: 0;
+}
+
+.journey-rate p:last-child {
+  font-size: 10px;
+  font-family: "Inter", sans-serif;
+  color: white;
+}
+/* 오늘의 여정 하단 글씨 */
+
+.journey-floor {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+
+  background: rgba(30, 30, 30, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+
+  color: white;
+  font-size: 8px;
+  font-family: "Inter", sans-serif;
+}
+.ball-img {
+  width: 12px;
+  height: 12px;
+}
+/* 캘린더 */
+.calendar {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  box-sizing: border-box;
+  box-shadow: 0px 12px 35px rgba(52, 79, 66, 0.067);
+  padding: 22px;
+}
+.calender-title {
+  font-size: 18px;
+  font-family: Georgia, serif;
+  margin: 0;
+}
+/* 지금 할 일 */
+.today-todo {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  box-sizing: border-box;
+  box-shadow: 0px 12px 35px rgba(52, 79, 66, 0.067);
+  padding: 22px;
+}
+/* 대시보드 하단 영역 끝 */
 
 /* ==================================================
    키보드 포커스 & 반응형
