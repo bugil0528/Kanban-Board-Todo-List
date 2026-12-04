@@ -1083,11 +1083,27 @@ body.dark-mode .new-task svg path {
   border-radius: 9px;
   gap: 8px;
   padding: 0 12px;
+  transition: color 0.3s ease;
+}
+.taskboard-toolbar-button:hover {
+  border: 1px solid #9c6746;
+}
+.taskboard-toolbar-button:hover span {
+  color: #9c6746;
+}
+.taskboard-toolbar-button:hover svg path {
+  stroke: #9c6746;
 }
 
 /* 태스크보드 필터 팝업 */
 .taskboard-toolbar-button-filter-container {
   position: relative;
+}
+.filter-arrow {
+  transition: transform 0.3s ease;
+}
+#filter-button.active .filter-arrow {
+  transform: rotate(180deg);
 }
 .taskboard-filter-popup {
   padding: 18px;
