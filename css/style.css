@@ -20,6 +20,18 @@ body {
   padding: 0;
   background-color: #fbfaf6;
 }
+
+body main {
+  background-color: var(--main-background);
+}
+
+main {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
 /*header*/
 header {
   position: relative;
