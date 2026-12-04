@@ -67,17 +67,18 @@ header {
 .main-button {
   width: 217px;
   height: 44px;
-  opacity: 1;
-  top: 13.5px;
-  left: 287.8px;
   gap: 3px;
   border-radius: 11px;
-  border-width: 1px;
   padding: 4px;
   background: #f2f0e8;
   border: 1px solid #dfe3d8;
   display: flex;
+  align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 .header-menu {
   width: 44px;
@@ -122,6 +123,8 @@ header {
   align-items: center;
   justify-content: center;
   white-space: nowrap;
+  background: transparent;
+  box-shadow: none;
 
   width: 102px;
   height: 34px;
@@ -137,6 +140,22 @@ header {
   width: 15px;
   height: 15px;
   opacity: 1;
+}
+body.task-view .header-menu {
+  color: #6e776f;
+  background: transparent;
+  box-shadow: none;
+}
+body.task-view .header-menu svg path {
+  fill: #6e776f;
+}
+body.task-view .header-menu-task {
+  color: #70472f;
+  background: #ffffff;
+  box-shadow: 0px 3px 10px 0px #31392f1a;
+}
+body.task-view .header-menu-task svg path {
+  stroke: #70472f;
 }
 .container {
   display: flex;
@@ -405,11 +424,28 @@ body.dark-mode .header-menu {
 body.dark-mode .header-menu svg path {
   fill: #edc69e;
 }
+body.dark-mode.task-view .header-menu svg path {
+  fill: #a9b3aa;
+}
 body.dark-mode .header-menu-task {
   color: #a9b3aa;
 }
 body.dark-mode .header-menu-task svg path {
   stroke: #a9b3aa;
+}
+body.dark-mode.task-view .header-menu-task svg path {
+  stroke: #edc69e;
+}
+body.dark-mode.task-view .header-menu {
+  color: #a9b3aa;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.dark-mode.task-view .header-menu-task {
+  color: #edc69e;
+  background: #1b2926;
+  box-shadow: 0px 3px 10px 0px rgba(0, 0, 0, 0.35);
 }
 /* 시계 및 달력 버튼 */
 body.dark-mode .clock-time {
@@ -463,6 +499,7 @@ body.dark-mode .new-task {
 body.dark-mode .new-task svg path {
   stroke: #ffffff;
 }
+
 /*=====header-end======*/
 
 /* 대쉬보드 하단 영역 시작 */
@@ -878,7 +915,7 @@ body.dark-mode .new-task svg path {
   height: 14px;
   margin: 0;
   border-radius: 4px;
-  accent-color: #628a61; 
+  accent-color: #628a61;
   cursor: pointer;
 }
 
@@ -904,10 +941,9 @@ body.dark-mode .new-task svg path {
 }
 
 .widget-chip-move:disabled {
-  color: #dfe3d8; 
+  color: #dfe3d8;
   cursor: default;
 }
-
 
 .widget-modal-actions {
   display: flex;
@@ -1704,6 +1740,125 @@ body.dark-mode .new-task svg path {
   outline: 2px solid #395f42;
   outline-offset: 2px;
 }
+/*==========
+헤더 반응형 시작
+=========*/
+@media (max-width: 767px) {
+  header {
+    height: 60px;
+    flex-wrap: nowrap;
+    padding: 0 16px;
+    gap: 8px;
+  }
+
+  .header-title {
+    font-size: 0;
+    padding: 0;
+    width: auto;
+    height: auto;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .header-title svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .main-button {
+    width: auto;
+    height: 38px;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 10px;
+    margin-left: 4px;
+    margin-right: auto;
+  }
+
+  .header-menu,
+  .header-menu-task,
+  .tab-btn {
+    width: 32px;
+    min-width: 32px;
+    height: 30px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+    border-radius: 7px;
+  }
+
+  .header-menu svg,
+  .header-menu-task svg,
+  .tab-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .clock {
+    display: none !important;
+  }
+
+  .container {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .date,
+  .calendar-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .theme-change {
+    width: auto;
+    height: 36px;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 18px;
+  }
+
+  .sun,
+  .moon {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+    border-radius: 50%;
+  }
+
+  .sun svg,
+  .moon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .new-task {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+    border-radius: 9px;
+  }
+
+  .new-task svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* 데스크톱 및 태블릿 (768px 이상) - 기존 표시 복원*/
+@media (min-width: 768px) {
+  .clock {
+    display: inline-flex;
+  }
+}
+/*==========
+헤더 반응형 끝
+=========*/
 
 @media (max-width: 767px) {
   .cheer-card {

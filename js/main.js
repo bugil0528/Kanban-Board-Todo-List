@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  /* 1. 시계 업데이트 */
+  /* 시계 업데이트 */
   function updateClock() {
     const now = new Date();
     const hours = String(now.getHours()).padStart(2, "0");
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateClock();
   setInterval(updateClock, 1000);
 
-  /* 2. 캘린더 버튼 */
+  /* 캘린더 버튼 */
   const calendarInput = document.getElementById("calendar");
   const calendarBtn = document.getElementById("calendar-btn");
 
@@ -69,3 +69,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("theme") || "light";
   applyHeaderTheme(savedTheme);
 });
+
+const menuOverview = document.querySelector(".header-menu");
+const menuTask = document.querySelector(".header-menu-task");
+
+if (menuOverview && menuTask) {
+  // '모아 보기' 클릭 시
+  menuOverview.addEventListener("click", () => {
+    document.body.classList.remove("task-view");
+  });
+
+  // '할 일 목록' 클릭 시
+  menuTask.addEventListener("click", () => {
+    document.body.classList.add("task-view");
+  });
+}
