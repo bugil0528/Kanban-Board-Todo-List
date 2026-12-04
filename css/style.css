@@ -14,17 +14,18 @@
   --badge-medium-background: #f0edd1;
   --badge-low-background: #e1eee1;
 }
-
+/* ==================================================
+   헤더 햇살모드
+   ================================================== */
 body {
   margin: 0;
   padding: 0;
   background-color: #fbfaf6;
 }
-/*header*/
 header {
   position: relative;
   width: 100%;
-  height: 70px;
+  height: 72px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,6 +34,7 @@ header {
   max-width: 1120px;
   box-sizing: border-box;
   background-color: transparent;
+  border-bottom: 1px solid #dfe3d8;
 }
 .header-title {
   color: #344f42;
@@ -72,7 +74,6 @@ header {
   font-weight: 700;
   font-style: Bold;
   font-size: 11px;
-  leading-trim: NONE;
   line-height: 16.5px;
   letter-spacing: 0.06px;
   text-align: center;
@@ -100,7 +101,6 @@ header {
   font-weight: 700;
   font-style: Bold;
   font-size: 11px;
-  leading-trim: NONE;
   line-height: 16.5px;
   letter-spacing: 0.06px;
   text-align: center;
@@ -175,15 +175,6 @@ header {
   align-items: center;
   justify-content: center;
 }
-/* ==================================================
-   헤더
-   ================================================== */
-header {
-  border-bottom: 1px solid #dfe3d8;
-  width: 1024px;
-  height: 72px;
-}
-
 .header-clock {
   display: inline-flex;
   flex-direction: column;
@@ -236,7 +227,6 @@ header {
   height: 36px;
   border-radius: 9px;
   border-width: 1px;
-  rows: 1;
   columns: 1;
   opacity: 1;
   background: var(--Schemes-On-Error, #ffffff);
@@ -249,7 +239,7 @@ header {
   width: 100%;
   height: 100%;
   opacity: 0;
-  pointer-events: none; /* 클릭 방해 방지 */
+  pointer-events: none;
 }
 .calendar-icon-btn {
   position: relative;
@@ -261,7 +251,6 @@ header {
   height: 100%;
   border-radius: 9px;
   border-width: 1px;
-  rows: 1;
   columns: 1;
   opacity: 1;
   background: var(--Schemes-On-Error, #ffffff);
@@ -289,7 +278,6 @@ header {
   font-weight: 700;
   font-style: Bold;
   font-size: 10px;
-  leading-trim: NONE;
   line-height: 15px;
   letter-spacing: 0.12px;
   text-align: center;
@@ -304,7 +292,6 @@ header {
   width: 57px;
   height: 28px;
   border-radius: 16px;
-  angle: 0 deg;
   opacity: 1;
   gap: 5px;
   padding-right: 9px;
@@ -318,7 +305,6 @@ header {
   font-weight: 700;
   font-style: Bold;
   font-size: 10px;
-  leading-trim: NONE;
   line-height: 15px;
   letter-spacing: 0.12px;
   text-align: center;
@@ -359,7 +345,6 @@ header {
   font-weight: 700;
   font-style: Bold;
   font-size: 13px;
-  leading-trim: NONE;
   line-height: 21px;
   letter-spacing: -0.15px;
   text-align: center;
@@ -370,7 +355,6 @@ header {
   width: 9.916666030883789;
   height: 9.916666030883789;
   border-width: 1.27px;
-  angle: 0 deg;
   opacity: 1;
   top: 3.54px;
   left: 3.54px;
@@ -378,6 +362,96 @@ header {
   letter-spacing: 0.5px;
   font-variant-numeric: tabular-nums;
 }
+/* ==================================================
+   헤더 햇살모드 끝 / 별빛모드 시작
+   ================================================== */
+
+/* 헤더 배경 및 하단 한 줄 경계선 */
+body.dark-mode {
+  background-color: #14201ee6;
+}
+body.dark-mode header {
+  background-color: transparent;
+}
+body.dark-mode header::after {
+  background-color: #34443e;
+}
+/* 로고 (GroveBoard) */
+body.dark-mode .header-title {
+  color: #d9e5ce;
+}
+body.dark-mode .main-button {
+  background: #0d1716;
+  border: 1px solid #34443e;
+}
+body.dark-mode .header-menu {
+  background: #1b2926;
+  color: #edc69e;
+  box-shadow: 0px 3px 10px 0px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .header-menu svg path {
+  fill: #edc69e;
+}
+body.dark-mode .header-menu-task {
+  color: #a9b3aa;
+}
+body.dark-mode .header-menu-task svg path {
+  stroke: #a9b3aa;
+}
+/* 시계 및 달력 버튼 */
+body.dark-mode .clock-time {
+  color: #d9e5ce;
+}
+body.dark-mode .clock-date {
+  color: #a9b3aa;
+}
+body.dark-mode .clock svg,
+body.dark-mode .clock svg path {
+  color: #a9b3aa;
+  stroke: #a9b3aa;
+}
+body.dark-mode .date,
+body.dark-mode .calendar-icon-btn {
+  background: #1b2926;
+  border-color: #34443e;
+}
+body.dark-mode .calendar-icon-btn {
+  border: none;
+}
+body.dark-mode .calendar-icon-btn svg path {
+  stroke: #a9b3aa;
+}
+/* 5. 테마 전환 토글 (햇살 / 별빛) */
+body.dark-mode .theme-change {
+  background: #0d1716;
+  border: 1px solid #34443e;
+}
+body.dark-mode .sun {
+  background: transparent;
+  color: #a9b3aa;
+  box-shadow: none;
+}
+body.dark-mode .sun svg path {
+  stroke: #a9b3aa;
+}
+body.dark-mode .moon {
+  background: #1b2926;
+  color: #e0b78d;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .moon svg path {
+  stroke: #e0b78d;
+}
+/* 새 할일 버튼 */
+body.dark-mode .new-task {
+  background: #9c6746;
+  color: #ffffff;
+}
+body.dark-mode .new-task svg path {
+  stroke: #ffffff;
+}
+/*=====header-end======*/
+
 /* 대쉬보드 하단 영역 시작 */
 .main-content {
   display: grid;
