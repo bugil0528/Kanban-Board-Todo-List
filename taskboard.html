@@ -462,12 +462,15 @@
       </div>
       <div class="taskboard-todolists">
         <article class="taskboard-todolist-one">
-          <div>
-            <div>
-              <p>TO DO</p>
-              <h4>진행 예정</h4>
+          <div class="taskboard-todolist-header">
+            <div class="taskboard-todolist-title">
+              <div class="taskboard-todolist-one-title-art"></div>
+              <div>
+                <p>TO DO</p>
+                <h4>진행 예정</h4>
+              </div>
             </div>
-            <span><!--진행 예정 숫자--></span>
+            <span class="taskboard-todolist-count">1<!--진행 예정 숫자--></span>
           </div>
           <ul class="task-list">
             <li class="task-item">
@@ -481,41 +484,124 @@
                   </label>
 
                   <div class="task-actions">
-                    <button type="button" class="action-btn action-btn--move">
-                      상태 이동
-                    </button>
                     <button type="button" class="action-btn action-btn--edit">
-                      수정
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M8 13.3334H14"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                        <path
+                          d="M11.0001 2.33337L13.6667 5.00004L6.00008 12.6667L2.66675 13.3334L3.33341 10L11.0001 2.33337Z"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                      </svg>
                     </button>
                     <button type="button" class="action-btn action-btn--delete">
-                      삭제
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M2.66675 4.66663H13.3334M6.00008 4.66663V2.66663H10.0001V4.66663M12.0001 4.66663L11.3334 13.3333H4.66675L4.00008 4.66663"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                        <path
+                          d="M6.66675 7.33337V10.6667M9.33341 7.33337V10.6667"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                      </svg>
                     </button>
                   </div>
                 </header>
-
-                <h3 class="task-title">분기별 프로젝트 계획 정리</h3>
-                <p class="task-desc">
-                  팀 미팅 전에 목표와 주요 마일스톤을 정리합니다.
-                </p>
-
-                <footer class="task-card-footer">
-                  <p class="task-meta">
-                    <span class="category-badge">프로젝트</span>
-                    <time class="due-date">2026년 3월 16일</time>
+                <div class="task-card-body">
+                  <h5 class="task-title">분기별 프로젝트 계획 정리</h5>
+                  <p class="task-desc">
+                    팀 미팅 전에 목표와 주요 마일스톤을 정리합니다.
                   </p>
-                  <button type="button" class="status-btn">진행 예정</button>
+                </div>
+                <footer class="task-card-footer">
+                  <div class="task-meta">
+                    <span class="category-badge">프로젝트</span>
+                    <div class="due-date-container">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M2.91667 2.91663H11.0833C11.7277 2.91663 12.25 3.43896 12.25 4.08329V11.0833C12.25 11.7276 11.7277 12.25 11.0833 12.25H2.91667C2.27233 12.25 1.75 11.7276 1.75 11.0833V4.08329C1.75 3.43896 2.27233 2.91663 2.91667 2.91663Z"
+                          stroke-width="1.05"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#8A918B"
+                        />
+                        <path
+                          d="M9.33333 1.75V4.08333M4.66667 1.75V4.08333M1.75 5.83333H12.25"
+                          stroke-width="1.05"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#8A918B"
+                        />
+                      </svg>
+                      <time class="due-date"> 2026년 3월 16일 </time>
+                    </div>
+                  </div>
+                  <button type="button" class="status-btn">
+                    <span>진행 예정</span>
+                    <svg
+                      width="5"
+                      height="9"
+                      viewBox="0 0 5 9"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M0.5625 8.0625L4.3125 4.3125L0.5625 0.5625"
+                        stroke-width="1.125"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#344F42"
+                      />
+                    </svg>
+                  </button>
                 </footer>
               </article>
             </li>
           </ul>
         </article>
         <article class="taskboard-todolist-two">
-          <div>
-            <div>
-              <p>IN PROGRESS</p>
-              <h4>진행 중</h4>
+          <div class="taskboard-todolist-header">
+            <div class="taskboard-todolist-title">
+              <div class="taskboard-todolist-two-title-art"></div>
+              <div>
+                <p>IN PROGRESS</p>
+                <h4>진행 중</h4>
+              </div>
             </div>
-            <span><!--진행 중 숫자--></span>
+            <span class="taskboard-todolist-count">1<!--진행 중 숫자--></span>
           </div>
           <ul class="task-list">
             <li class="task-item">
@@ -529,41 +615,124 @@
                   </label>
 
                   <div class="task-actions">
-                    <button type="button" class="action-btn action-btn--move">
-                      상태 이동
-                    </button>
                     <button type="button" class="action-btn action-btn--edit">
-                      수정
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M8 13.3334H14"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                        <path
+                          d="M11.0001 2.33337L13.6667 5.00004L6.00008 12.6667L2.66675 13.3334L3.33341 10L11.0001 2.33337Z"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                      </svg>
                     </button>
                     <button type="button" class="action-btn action-btn--delete">
-                      삭제
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M2.66675 4.66663H13.3334M6.00008 4.66663V2.66663H10.0001V4.66663M12.0001 4.66663L11.3334 13.3333H4.66675L4.00008 4.66663"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                        <path
+                          d="M6.66675 7.33337V10.6667M9.33341 7.33337V10.6667"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                      </svg>
                     </button>
                   </div>
                 </header>
-
-                <h3 class="task-title">모바일 화면 UI 검토</h3>
-                <p class="task-desc">
-                  주요 화면의 간격과 터치 영역을 점검합니다.
-                </p>
-
-                <footer class="task-card-footer">
-                  <p class="task-meta">
-                    <span class="category-badge">디자인</span>
-                    <time class="due-date">2026년 3월 15일</time>
+                <div class="task-card-body">
+                  <h5 class="task-title">모바일 화면 UI 검토</h5>
+                  <p class="task-desc">
+                    주요 화면의 간격과 터치 영역을 점검합니다.
                   </p>
-                  <button type="button" class="status-btn">진행 중</button>
+                </div>
+                <footer class="task-card-footer">
+                  <div class="task-meta">
+                    <span class="category-badge">디자인</span>
+                    <div class="due-date-container">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M2.91667 2.91663H11.0833C11.7277 2.91663 12.25 3.43896 12.25 4.08329V11.0833C12.25 11.7276 11.7277 12.25 11.0833 12.25H2.91667C2.27233 12.25 1.75 11.7276 1.75 11.0833V4.08329C1.75 3.43896 2.27233 2.91663 2.91667 2.91663Z"
+                          stroke-width="1.05"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#8A918B"
+                        />
+                        <path
+                          d="M9.33333 1.75V4.08333M4.66667 1.75V4.08333M1.75 5.83333H12.25"
+                          stroke-width="1.05"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#8A918B"
+                        />
+                      </svg>
+                      <time class="due-date">2026년 3월 15일</time>
+                    </div>
+                  </div>
+                  <button type="button" class="status-btn">
+                    <span>진행 중</span>
+                    <svg
+                      width="5"
+                      height="9"
+                      viewBox="0 0 5 9"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M0.5625 8.0625L4.3125 4.3125L0.5625 0.5625"
+                        stroke-width="1.125"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#344F42"
+                      />
+                    </svg>
+                  </button>
                 </footer>
               </article>
             </li>
           </ul>
         </article>
         <article class="taskboard-todolist-three">
-          <div>
-            <div>
-              <p>DONE</p>
-              <h4>완료</h4>
+          <div class="taskboard-todolist-header">
+            <div class="taskboard-todolist-title">
+              <div class="taskboard-todolist-three-title-art"></div>
+              <div>
+                <p>DONE</p>
+                <h4>완료</h4>
+              </div>
             </div>
-            <span><!--완료 숫자--></span>
+            <span class="taskboard-todolist-count">1<!--완료 숫자--></span>
           </div>
           <ul class="task-list">
             <li class="task-item">
@@ -575,29 +744,111 @@
                   </label>
 
                   <div class="task-actions">
-                    <button type="button" class="action-btn action-btn--move">
-                      상태 이동
-                    </button>
                     <button type="button" class="action-btn action-btn--edit">
-                      수정
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M8 13.3334H14"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                        <path
+                          d="M11.0001 2.33337L13.6667 5.00004L6.00008 12.6667L2.66675 13.3334L3.33341 10L11.0001 2.33337Z"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                      </svg>
                     </button>
                     <button type="button" class="action-btn action-btn--delete">
-                      삭제
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M2.66675 4.66663H13.3334M6.00008 4.66663V2.66663H10.0001V4.66663M12.0001 4.66663L11.3334 13.3333H4.66675L4.00008 4.66663"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                        <path
+                          d="M6.66675 7.33337V10.6667M9.33341 7.33337V10.6667"
+                          stroke-width="1.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#6E776F"
+                        />
+                      </svg>
                     </button>
                   </div>
                 </header>
 
-                <h3 class="task-title">주간 회고 작성</h3>
-                <p class="task-desc">
-                  이번 주에 배운 점과 다음 주 개선한 점을 기록했습니다.
-                </p>
+                <div class="task-card-body">
+                  <h5 class="task-title">주간 회고 작성</h5>
+                  <p class="task-desc">
+                    이번 주에 배운 점과 다음 주 개선한 점을 기록했습니다.
+                  </p>
+                </div>
 
                 <footer class="task-card-footer">
-                  <p class="task-meta">
+                  <div class="task-meta">
                     <span class="category-badge">개인</span>
-                    <time class="due-date">2026년 3월 14일</time>
-                  </p>
-                  <button type="button" class="status-btn">완료</button>
+                    <div class="due-date-container">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M2.91667 2.91663H11.0833C11.7277 2.91663 12.25 3.43896 12.25 4.08329V11.0833C12.25 11.7276 11.7277 12.25 11.0833 12.25H2.91667C2.27233 12.25 1.75 11.7276 1.75 11.0833V4.08329C1.75 3.43896 2.27233 2.91663 2.91667 2.91663Z"
+                          stroke-width="1.05"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#8A918B"
+                        />
+                        <path
+                          d="M9.33333 1.75V4.08333M4.66667 1.75V4.08333M1.75 5.83333H12.25"
+                          stroke-width="1.05"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke="#8A918B"
+                        />
+                      </svg>
+                      <time class="due-date">2026년 3월 14일</time>
+                    </div>
+                  </div>
+                  <button type="button" class="status-btn">
+                    <span>완료</span>
+                    <svg
+                      width="5"
+                      height="9"
+                      viewBox="0 0 5 9"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M0.5625 8.0625L4.3125 4.3125L0.5625 0.5625"
+                        stroke-width="1.125"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="#344F42"
+                      />
+                    </svg>
+                  </button>
                 </footer>
               </article>
             </li>

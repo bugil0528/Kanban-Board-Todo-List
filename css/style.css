@@ -7,6 +7,12 @@
   --white: #fff;
   --green-button: #344f42;
   --text-color: #6e776f;
+  --badge-high: #9c4938;
+  --badge-medium: #6f6c35;
+  --badge-low: #446f55;
+  --badge-high-background: #fae7df;
+  --badge-medium-background: #f0edd1;
+  --badge-low-background: #e1eee1;
 }
 
 body {
@@ -22,24 +28,6 @@ main {
   margin: 0 auto;
   padding: 40px 20px;
 }
-
-/* ==================================================
-   헤더
-   ================================================== */
-header {
-  border-bottom: 1px solid #dfe3d8;
-  width: 1024px;
-  height: 72px;
-}
-
-.header-title {
-  color: #344f42;
-  font-size: 20px;
-  font-weight: 700;
-  font-family: Georgia;
-  padding: 10px;
-}
-
 .main-button {
   display: flex;
   align-items: center;
@@ -56,26 +44,6 @@ header {
   background: #f2f0e8;
   border-top: 1px solid #dfe3d8;
 }
-
-.header-clock {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
-  line-height: 1.2;
-  user-select: none;
-}
-
-.clock-time {
-  font-size: 16px;
-  font-weight: 700;
-  color: #222222;
-  letter-spacing: 0.5px;
-  font-variant-numeric: tabular-nums;
-}
-
 .clock-date {
   font-size: 11px;
   font-weight: 500;
@@ -105,6 +73,475 @@ header {
   align-items: center;
   justify-content: center;
 }
+/* ==================================================
+   헤더
+   ================================================== */
+header {
+  border-bottom: 1px solid #dfe3d8;
+  width: 1024px;
+  height: 72px;
+}
+.taskboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.taskboard-header-title {
+  display: flex;
+  flex-direction: column;
+}
+.taskboard-header-done {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.taskboard-header-done-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.taskboard-status {
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.taskboard-status-content {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+.taskboard-status-content-last {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 18px;
+  gap: 13px;
+}
+.taskboard-status-content-achievement {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.taskboard-status-content-achievement-bar {
+  width: 100%;
+  height: 5px;
+  background-color: #e4e8df;
+  border-radius: 10px;
+}
+
+.header-title {
+  color: #344f42;
+  font-size: 20px;
+  font-weight: 700;
+  font-family: Georgia;
+  padding: 10px;
+}
+.taskboard-toolbar-search input {
+  width: 100%;
+  height: 24px;
+  border: none;
+}
+.taskboard-toolbar-buttons {
+  display: flex;
+  gap: 7px;
+}
+.taskboard-toolbar-button {
+  height: 40px;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  gap: 8px;
+  padding: 0 12px;
+}
+.taskboard-toolbar-button-check {
+  width: 17px;
+  height: 17px;
+  background-color: #fbfaf6;
+  border: 2px solid var(--border-outline);
+  border-radius: 4px;
+}
+.taskboard-selected {
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  border-radius: 8px;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+}
+
+.header-clock {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+  line-height: 1.2;
+  user-select: none;
+}
+
+.clock-time {
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+.taskboard-todolist-three {
+  background-color: #dce5db;
+}
+.taskboard-todolist-header {
+  width: 100%;
+  height: 51px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #dfe3d8;
+}
+.taskboard-todolist-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.taskboard-todolist-one-title-art {
+  width: 9px;
+  height: 9px;
+  background-color: #a6b68f;
+  border-radius: 50%;
+  box-shadow: 0 0px 4px rgba(166, 182, 143, 0.5);
+}
+.taskboard-todolist-two-title-art {
+  width: 9px;
+  height: 9px;
+  background-color: #628a61;
+  border-radius: 50%;
+  box-shadow: 0 0px 4px rgba(98, 138, 97, 0.5);
+}
+.taskboard-todolist-three-title-art {
+  width: 9px;
+  height: 9px;
+  background-color: #344f42;
+  border-radius: 50%;
+  box-shadow: 0 0px 4px rgba(52, 79, 66, 0.5);
+}
+.taskboard-todolist-count {
+  width: 24px;
+  height: 24px;
+  background-color: #eaede6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 13px;
+}
+.task-card {
+  width: 100%;
+  height: 100%;
+  background-color: var(--white);
+  border: 1px solid #e5e7e0;
+  border-radius: 8px;
+  padding: 16px;
+  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.task-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.priority-badge--high {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background-color: var(--badge-high-background);
+  border-radius: 20px;
+}
+.priority-badge--high::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: var(--badge-high);
+  border-radius: 50%;
+}
+.priority-badge--medium {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background-color: var(--badge-medium-background);
+  border-radius: 20px;
+}
+.priority-badge--medium::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: var(--badge-medium);
+  border-radius: 50%;
+}
+.priority-badge--low {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background-color: var(--badge-low-background);
+  border-radius: 20px;
+}
+.priority-badge--low::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: var(--badge-low);
+  border-radius: 50%;
+}
+.task-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.task-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  align-items: flex-start;
+}
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid #eef0eb;
+}
+.due-date-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.category-badge {
+  padding: 4px 7px;
+  background-color: #edf0e9;
+  border-radius: 4px;
+}
+.status-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 6px;
+  background-color: #f5f6f2;
+  padding: 8px 10px;
+}
+/*taskboard text*/
+.taskboard-header-title p:first-child {
+  color: #628a61;
+  font-size: 10px;
+  font-weight: 800;
+}
+.taskboard-header-title h2 {
+  color: #1f3027;
+  font-size: 30px;
+  font-weight: 700;
+}
+.taskboard-header-title p:last-child {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 400;
+}
+.progress-label {
+  color: var(--text-color);
+  font-size: 9px;
+  font-weight: 400;
+}
+.taskboard-status-content div h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+.taskboard-status-content div p {
+  color: var(--text-color);
+  font-size: 8px;
+  font-weight: 400;
+}
+.taskboard-status-content span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+.taskboard-status-content-last h3 {
+  color: var(--text-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+.taskboard-status-content-last span {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+.taskboard-toolbar-search input::placeholder {
+  color: rgba(31, 48, 39, 0.5);
+  font-size: 13px;
+  font-weight: 400;
+}
+.taskboard-toolbar-button span {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+.taskboard-selected p {
+  color: var(--text-color);
+  font-size: 11px;
+  font-weight: 700;
+}
+.taskboard-selected-button span {
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+.taskboard-todolist-title p {
+  color: #909990;
+  font-size: 8px;
+  font-weight: 800;
+}
+.taskboard-todolist-title h4 {
+  color: #1f3027;
+  font-size: 15px;
+  font-weight: 700;
+}
+.taskboard-todolist-count {
+  color: #344f42;
+  font-size: 11px;
+  font-weight: 700;
+}
+.task-card-body h5 {
+  color: #1f3027;
+  font-size: 14px;
+  font-weight: 700;
+}
+.task-card-body p {
+  color: var(--text-color);
+  font-size: 11px;
+  font-weight: 400;
+}
+.category-badge {
+  color: #536059;
+  font-size: 9px;
+  font-weight: 700;
+}
+.due-date {
+  color: #8a918b;
+  font-size: 9px;
+  font-weight: 400;
+}
+.status-btn span {
+  color: #344f42;
+  font-size: 10px;
+  font-weight: 700;
+}
+/* 대쉬보드 하단 영역 시작 */
+.main-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin-left: 52.2px;
+}
+.journey,
+.calendar,
+.today-todo {
+  min-width: 0;
+  border: 20px;
+  overflow: hidden;
+}
+/* 오늘의 여정 */
+.journey {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.sunlit-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sole-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  display: none;
+}
+.starlit-img {
+  display: none;
+}
+.journey-info {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  color: white;
+}
+.journey-floor {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: white;
+  gap: 9px;
+}
+.priority-badge--high {
+  color: var(--badge-high);
+  font-size: 10px;
+  font-weight: 700;
+}
+.priority-badge--medium {
+  color: var(--badge-medium);
+  font-size: 10px;
+  font-weight: 700;
+}
+.priority-badge--low {
+  color: var(--badge-low);
+  font-size: 10px;
+  font-weight: 700;
+}
+/* 캘린더 */
+
+/* 지금 할 일 */
 
 /* ==================================================
    대시보드 상단 영역
