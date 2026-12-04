@@ -7,6 +7,7 @@
   --white: #fff;
   --green-button: #344f42;
   --text-color: #6e776f;
+  --deep-text-color: #1f3027;
   --badge-high: #9c4938;
   --badge-medium: #6f6c35;
   --badge-low: #446f55;
@@ -1047,6 +1048,107 @@ body.dark-mode .new-task svg path {
   gap: 8px;
   padding: 0 12px;
 }
+
+/* 태스크보드 필터 팝업 */
+.taskboard-toolbar-button-filter-container {
+  position: relative;
+}
+.taskboard-filter-popup {
+  padding: 18px;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 280px;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  border-radius: 13px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+.taskboard-filter-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.taskboard-filter-popup-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.taskboard-filter-priority-container,
+.taskboard-filter-category-container,
+.taskboard-filter-status-container {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.taskboard-filter-laber {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-box {
+  height: 37px;
+  width: 100%;
+  background-color: #fbfaf6;
+  border-radius: 7px;
+  padding-left: 14px;
+  border: 1px solid var(--border-outline);
+}
+.taskboard-filter-popup-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-outline);
+}
+.taskboard-filter-popup-footer > button {
+  padding: 7px 15px;
+  background-color: #9c6746;
+  border-radius: 6px;
+}
+.taskboard-filter-popup[hidden] {
+  display: none;
+}
+/* 태스크보드 필터 팝업 글꼴 */
+.taskboard-filter-popup-header > h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.taskboard-filter-popup-header > button {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(156, 103, 70, 0.4);
+}
+.taskboard-filter-laber > span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+.filter-box {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+.filter-box > option {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+.taskboard-filter-popup-footer > p {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-color);
+}
+.taskboard-filter-popup-footer > button {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+}
+/* 태스크보드 필터 팝업 마무리 */
+
 .taskboard-toolbar-button-check {
   width: 17px;
   height: 17px;
