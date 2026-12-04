@@ -207,6 +207,72 @@
           </button>
         </div>
 
+        <!-- 위젯 편집 모달 -->
+<dialog class="widget-modal" id="widget-modal" aria-labelledby="widget-modal-title" open>
+  <div class="widget-modal-info">
+    <h3 class="widget-modal-title" id="widget-modal-title">대시보드 구성</h3>
+    <p class="widget-modal-desc">표시할 위젯과 순서를 선택하세요.</p>
+  </div>
+
+  <ul class="widget-chip-list">
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        오늘의 인사
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="오늘의 인사 위로 이동" disabled>↑</button>
+        <button type="button" class="widget-chip-move" aria-label="오늘의 인사 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        할 일 통계
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="할 일 통계 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="할 일 통계 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        오늘의 여정
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="오늘의 여정 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="오늘의 여정 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        월간 캘린더
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="월간 캘린더 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="월간 캘린더 아래로 이동">↓</button>
+      </div>
+    </li>
+    <li class="widget-chip">
+      <label class="widget-chip-label">
+        <input type="checkbox" class="widget-chip-check" checked />
+        지금 할 일
+      </label>
+      <div class="widget-chip-moves">
+        <button type="button" class="widget-chip-move" aria-label="지금 할 일 위로 이동">↑</button>
+        <button type="button" class="widget-chip-move" aria-label="지금 할 일 아래로 이동" disabled>↓</button>
+      </div>
+    </li>
+  </ul>
+
+  <div class="widget-modal-actions">
+    <button type="button" class="widget-reset-btn" id="widget-reset-btn">기본 구성으로 초기화</button>
+    <button type="button" class="widget-close-btn" id="widget-close-btn" aria-label="위젯 편집 닫기">×</button>
+  </div>
+</dialog>
+
         <div class="dashboard-widgets">
           <!-- 응원 메시지 카드 -->
           <article class="cheer-card" aria-labelledby="cheer-card-title">
