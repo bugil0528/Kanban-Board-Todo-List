@@ -396,6 +396,169 @@ body.task-view .header-menu-task svg path {
   font-variant-numeric: tabular-nums;
 }
 /* ==================================================
+   새 할일 팝업창
+   ================================================== */
+.add-task-popup-backdrop {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+}
+.add-task-popup {
+  width: 590px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 23px 26px;
+  background-color: #fbfaf6;
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+}
+.add-task-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dfe3d8;
+}
+.new-task-close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+}
+.task-popup-main-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+.task-popup-title-group,
+.task-popup-content-group,
+.task-popup-progress-group {
+  grid-column: 1/-1;
+}
+.task-popup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.task-popup-footer {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.task-title-footer,
+.task-content-footer {
+  display: flex;
+  justify-content: space-between;
+}
+#task-title {
+  height: 43px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 11px;
+}
+#task-content {
+  height: 121px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 11px;
+}
+#task-category,
+#task-priority {
+  height: 43px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 0 11px;
+  box-sizing: border-box;
+}
+#task-progress {
+  height: 41px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 0 11px;
+}
+.task-popup-footer > button {
+  padding: 0 18px;
+  border-radius: 8px;
+  min-height: 44px;
+}
+.task-popup-footer > button:first-child {
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+}
+.task-popup-footer > button:last-child {
+  background-color: var(--green-button);
+}
+.task-popup-on {
+  display: block;
+}
+/* 새 할 일 팝업창 글씨 */
+.add-task-popup-header span {
+  font-size: 10px;
+  font-weight: 800;
+  color: #628a61;
+}
+.add-task-popup-header h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+#task-category,
+#task-priority {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+#task-progress {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+.task-popup-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.task-popup-group input {
+  font-size: 13px;
+  font-weight: 400;
+}
+.task-popup-group p {
+  font-size: 9px;
+  font-weight: 400;
+  color: #909890;
+}
+.task-popup-group option {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+.task-popup-footer > button:first-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.task-popup-footer > button:last-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+/* ==================================================
    헤더 햇살모드 끝 / 별빛모드 시작
    ================================================== */
 
