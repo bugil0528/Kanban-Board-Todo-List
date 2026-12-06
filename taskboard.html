@@ -290,6 +290,103 @@
         </svg>
         새 할 일
       </button>
+      <!--새 할 일 팝업-->
+      <div class="add-task-popup-backdrop">
+        <article class="add-task-popup">
+          <div class="add-task-popup-header">
+            <div>
+              <span>TASK DETAILS</span>
+              <h2>새 할 일 만들기</h2>
+            </div>
+            <button class="new-task-close">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4.5 4.5L13.5 13.5"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+                <path
+                  d="M13.5 4.5L4.5 13.5"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+              </svg>
+            </button>
+          </div>
+          <form class="task-popup-main-container">
+            <div class="task-popup-title-group task-popup-group">
+              <label for="task-title">제목</label>
+              <input id="task-title" placeholder="어떤 일을 계획하고 있나요?" />
+              <div class="task-title-footer">
+                <p>할 일을 명확하게 적어보세요.</p>
+                <p>0/60</p>
+              </div>
+            </div>
+            <div class="task-popup-content-group task-popup-group">
+              <label for="task-content">상세 내용</label>
+              <input
+                id="task-content"
+                placeholder="필요한 메모나 세부 내용을 추가하세요."
+              />
+              <div class="task-content-footer">
+                <p>선택 입력</p>
+                <p>0/500</p>
+              </div>
+            </div>
+            <div class="task-popup-category-group task-popup-group">
+              <label for="task-category">카테고리</label>
+              <select id="task-category">
+                <option>개인</option>
+                <option>디자인</option>
+                <option>프로젝트</option>
+              </select>
+            </div>
+            <div class="task-popup-priority-group task-popup-group">
+              <label for="task-priority">우선순위</label>
+              <select id="task-priority">
+                <option>높음</option>
+                <option>보통</option>
+                <option>낮음</option>
+              </select>
+            </div>
+            <div class="task-popup-progress-group task-popup-group">
+              <label for="task-progress">진행상태</label>
+              <select id="task-progress">
+                <option>진행 예정</option>
+                <option>진행 중</option>
+                <option>완료</option>
+              </select>
+            </div>
+            <div class="task-popup-footer">
+              <button>취소</button>
+              <button type="submit">저장하기</button>
+            </div>
+          </form>
+        </article>
+      </div>
+      <script>
+        const modal = document.querySelector(".add-task-popup-backdrop");
+        const modalOpen = document.querySelector(".new-task");
+        const modalClose = document.querySelector(".new-task-close");
+
+        modalOpen.addEventListener("click", function () {
+          modal.classList.add("task-popup-on");
+        });
+
+        modalClose.addEventListener("click", function () {
+          modal.classList.remove("task-popup-on");
+        });
+      </script>
     </header>
     <main class="taskboard">
       <section class="taskboard-header">
