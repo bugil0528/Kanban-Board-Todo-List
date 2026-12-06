@@ -1133,7 +1133,11 @@ body.dark-mode .stats-card {
 /* 응원 메시지 카드 */
 body.dark-mode .cheer-card {
   background:
-    radial-gradient(circle at top right, rgba(156, 103, 70, 0.18), rgba(156, 103, 70, 0) 45%),
+    radial-gradient(
+      circle at top right,
+      rgba(156, 103, 70, 0.18),
+      rgba(156, 103, 70, 0) 45%
+    ),
     #1b2926;
 }
 body.dark-mode .cheer-card-title {
@@ -2104,6 +2108,7 @@ body.dark-mode .widget-close-btn {
   justify-content: space-between;
   align-items: flex-start;
   color: white;
+  font-weight: 800;
 }
 
 /* 제목 */
@@ -2111,12 +2116,16 @@ body.dark-mode .widget-close-btn {
   font-size: 10px;
   font-family: "Inter";
   color: #f2d6ad;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.82px;
 }
 
 .journey-info h3 {
   font-size: 18px;
   font-family: Georgia;
   margin: 0;
+  
 }
 
 /* 진행률 */
@@ -2124,16 +2133,20 @@ body.dark-mode .widget-close-btn {
   text-align: right;
 }
 
-.journey-rate p {
+.journey-rate p:first-child {
   font-size: 25px;
-  font-family: Georgia, serif;
+  font-family: Georgia;
   margin: 0;
+  font-weight: 700;
 }
 
 .journey-rate p:last-child {
-  font-size: 10px;
-  font-family: "Inter", sans-serif;
-  color: white;
+  font-size: 8px;
+  font-family: "Inter";
+  color: #FFfdf7;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.69px;
 }
 /* 오늘의 여정 하단 글씨 */
 
@@ -2172,11 +2185,50 @@ body.dark-mode .widget-close-btn {
   box-shadow: 0px 12px 35px rgba(52, 79, 66, 0.067);
   padding: 22px;
 }
-.calender-title {
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:2px;
+}
+.calendar-title {
   font-size: 18px;
   font-family: Georgia, serif;
   margin: 0;
 }
+.calendar-title p {
+  font-size: 10px;
+  font-family: "Inter";
+  color: #628a61;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.82px;
+}
+.calendar-title h3 {
+  font-size: 20px;
+  font-family: Georgia;
+  margin: 0;
+  font-weight: 700;
+}
+.calendar-today {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #6E776F;
+  font-size: 8px;
+  font-family: "Inter";
+  font-weight: 700;
+}
+.calendar-today button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  box-sizing: border-box;
+  width: 32px;
+}
+
 /* 지금 할 일 */
 .today-todo {
   position: relative;
@@ -2185,6 +2237,21 @@ body.dark-mode .widget-close-btn {
   box-sizing: border-box;
   box-shadow: 0px 12px 35px rgba(52, 79, 66, 0.067);
   padding: 22px;
+}
+.today-title p {
+  font-size: 10px;
+  font-family: "Inter";
+  color: #628a61;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.82px;
+}
+.today-title h3 {
+  font-size: 20px;
+  font-family: Georgia;
+  margin: 0;
+  font-weight: 700;
 }
 /* 대시보드 하단 영역 끝 */
 
