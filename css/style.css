@@ -685,7 +685,7 @@ body.dark-mode .new-task svg path {
 /* ==================================================
    대시보드 상단 영역
    ================================================== */
-/* ===== 임시 공통 레이아웃 (팀에서 정하면 그걸로 바꾸기) ===== */
+
 body {
   background-color: #f8f6f1;
 }
@@ -1102,6 +1102,136 @@ main {
 .widget-chip-check:focus-visible {
   outline: 2px solid #395f42;
   outline-offset: 2px;
+}
+/* ==================================================
+   대시보드 상단 별빛 모드
+   ================================================== */
+
+/* 제목 영역 */
+body.dark-mode .dashboard-subtitle {
+  color: #7e9d72;
+}
+body.dark-mode .dashboard-title {
+  color: #edf1e8;
+}
+body.dark-mode .widget-edit-btn {
+  background-color: #34443e;
+  border-color: #34443e;
+  color: #89978e;
+}
+body.dark-mode .widget-edit-btn:hover {
+  background-color: #3d4f48;
+}
+
+/* 두 카드 공통 */
+body.dark-mode .cheer-card,
+body.dark-mode .stats-card {
+  border-color: #34443e;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+/* 응원 메시지 카드 */
+body.dark-mode .cheer-card {
+  background:
+    radial-gradient(circle at top right, rgba(156, 103, 70, 0.18), rgba(156, 103, 70, 0) 45%),
+    #1b2926;
+}
+body.dark-mode .cheer-card-title {
+  color: #7e9d72;
+}
+body.dark-mode .cheer-refresh-btn {
+  background-color: #34443e;
+  border-color: #34443e;
+}
+body.dark-mode .cheer-refresh-btn:hover {
+  background-color: #3d4f48;
+}
+body.dark-mode .cheer-badge {
+  background-color: rgba(207, 164, 126, 0.22);
+  color: #e0b78d;
+}
+body.dark-mode .cheer-quote-text {
+  color: #edf1e8;
+}
+body.dark-mode .cheer-quote-author {
+  color: #89978e;
+}
+body.dark-mode .cheer-link-btn {
+  color: #bd8966;
+}
+
+/* 통계 카드 */
+body.dark-mode .stats-card {
+  background-color: rgba(27, 41, 38, 0.86);
+}
+body.dark-mode .stats-item {
+  border-color: #34443e;
+}
+body.dark-mode .stats-label {
+  color: #89978e;
+}
+body.dark-mode .stats-number {
+  color: #d9e5ce;
+}
+body.dark-mode .stats-desc {
+  color: #a9b3aa;
+}
+body.dark-mode .progress-bar {
+  background-color: #314039;
+}
+body.dark-mode .progress-fill {
+  background-color: #b0c59a;
+}
+
+body.dark-mode .widget-edit-btn:focus-visible,
+body.dark-mode .cheer-refresh-btn:focus-visible,
+body.dark-mode .cheer-link-btn:focus-visible {
+  outline-color: #7e9d72;
+}
+
+/* ==================================================
+   위젯 편집 모달 별빛 모드
+   ================================================== */
+body.dark-mode .widget-modal {
+  background-color: #1b2926;
+  border-color: #34443e;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+body.dark-mode .widget-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+body.dark-mode .widget-modal-title {
+  color: #edf1e8;
+}
+body.dark-mode .widget-modal-desc {
+  color: #89978e;
+}
+body.dark-mode .widget-chip {
+  background-color: #14201e;
+  border-color: #34443e;
+}
+body.dark-mode .widget-chip-label {
+  color: #edf1e8;
+}
+body.dark-mode .widget-chip-check {
+  accent-color: #7e9d72;
+}
+body.dark-mode .widget-chip-moves {
+  border-left-color: #34443e;
+}
+body.dark-mode .widget-chip-move {
+  color: #a9b3aa;
+}
+body.dark-mode .widget-chip-move:disabled {
+  color: #34443e;
+}
+body.dark-mode .widget-reset-btn {
+  color: #89978e;
+}
+body.dark-mode .widget-close-btn {
+  background-color: #34443e;
+  border-color: #34443e;
+  color: #a9b3aa;
 }
 
 /* ==================================================
