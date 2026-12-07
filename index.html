@@ -636,5 +636,44 @@
       </section>
       <!-- ========== 대시보드 하단 영역 끝 ========== -->
     </main>
+<<<<<<< HEAD
+=======
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+
+        // 시간 포맷 (24시간제, 두 자리 맞춤)
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
+
+        // 날짜 포맷 (예: 12월 2일 화요일)
+        const month = now.getMonth() + 1;
+        const date = now.getDate();
+        const days = [
+          "일요일",
+          "월요일",
+          "화요일",
+          "수요일",
+          "목요일",
+          "금요일",
+          "토요일",
+        ];
+        const dayName = days[now.getDay()];
+
+        // DOM 업데이트
+        document.getElementById("clock-time").textContent =
+          `${hours}:${minutes}:${seconds}`;
+        document.getElementById("clock-date").textContent =
+          `${month}월 ${date}일 ${dayName}`;
+      }
+
+      // 페이지 로드 즉시 실행 후 1초마다 갱신
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+    <script src="js/dashboard.js"></script>
+>>>>>>> ef064ed (대시보드상단 js연결)
   </body>
 </html>
