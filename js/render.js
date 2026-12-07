@@ -180,17 +180,17 @@ function render() {
     footerSelect.ariaLabel = "진행 상태 변경";
 
     // 셀렉트 옵션
-    const optionTodo = document.createElement("option");
-    optionTodo.textContent = "진행 예정";
-    optionTodo.value = "upcoming";
+    const optionUpcoming = document.createElement("option");
+    optionUpcoming.textContent = "진행 예정";
+    optionUpcoming.value = "upcoming";
     const optionProgress = document.createElement("option");
     optionProgress.textContent = "진행중";
     optionProgress.value = "in-progress";
-    const optionDone = document.createElement("option");
-    optionDone.textContent = "완료";
-    optionDone.value = "completed";
+    const optionCompleted = document.createElement("option");
+    optionCompleted.textContent = "완료";
+    optionCompleted.value = "completed";
 
-    footerSelect.append(optionTodo, optionProgress, optionDone);
+    footerSelect.append(optionUpcoming, optionProgress, optionCompleted);
     cardFooter.append(meta, footerSelect);
 
     footerSelect.value = todo.status;

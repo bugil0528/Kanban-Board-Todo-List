@@ -114,13 +114,15 @@ if (modalClose && modal) {
   });
 }
 // 4. 팝업창 바깥 클릭 시 닫기
-modal.addEventListener("click", function (e) {
-  // 클릭한 위치가 팝업 바깥 영역인지 확인
-  if (e.target === modal) {
-    modal.classList.remove("task-popup-on");
-    form.reset();
-  }
-});
+if (modal) {
+  modal.addEventListener("click", function (e) {
+    // 클릭한 위치가 팝업 바깥 영역인지 확인
+    if (e.target === modal) {
+      modal.classList.remove("task-popup-on");
+      form.reset();
+    }
+  });
+}
 // 취소 버튼 클릭 시 닫기
 if (cancelButton) {
   cancelButton.addEventListener("click", function () {
@@ -128,6 +130,3 @@ if (cancelButton) {
     form.reset();
   });
 }
-
-loadTodos();
-render();
