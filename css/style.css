@@ -1431,7 +1431,8 @@ body.dark-mode .widget-close-btn {
 }
 .taskboard-header-done-count {
   display: flex;
-  align-items: center;
+  justify-content: center;
+  align-items: flex-end;
   gap: 4px;
 }
 .taskboard-status {
@@ -1721,6 +1722,16 @@ body.dark-mode .taskboard-header-title h2 {
   font-size: 12px;
   font-weight: 400;
 }
+.progress-ratio {
+  color: #70472f;
+  font-size: 24px;
+  font-weight: 700;
+}
+.taskboard-header-done-count > span {
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 700;
+}
 .progress-label {
   color: var(--text-color);
   font-size: 9px;
@@ -1806,6 +1817,11 @@ body.dark-mode .taskboard-header-title h2 {
   font-size: 9px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
+}
+.active-date {
+  color: #395f42;
+  font-size: 9px;
+  font-weight: 700;
 }
 .status-select {
   color: #344f42;
@@ -2546,7 +2562,7 @@ body.dark-mode .taskboard-header-title h2 {
 }
 .todo-text {
   flex: 1;
-  min-width: 0; 
+  min-width: 0;
 }
 .todo-title {
   font-family: "Inter", sans-serif;

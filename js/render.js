@@ -1,7 +1,7 @@
-const todoLength = document.querySelector(".todo-length");
-const inProgressLength = document.querySelector(".in-progress-length");
-const completedLength = document.querySelector(".completed-length");
-const completedPercent = document.querySelector(".completed-percent");
+const todoLength = document.querySelectorAll(".todo-length");
+const inProgressLength = document.querySelectorAll(".in-progress-length");
+const completedLength = document.querySelectorAll(".completed-length");
+const completedPercent = document.querySelectorAll(".completed-percent");
 
 const editPopup = document.querySelector(".edit-popup-backdrop");
 const editClose = document.querySelector(".edit-close");
@@ -57,7 +57,7 @@ function render() {
     /*=카드 헤더 버튼부분 생성=*/
     const actions = document.createElement("div");
     actions.classList.add("task-actions");
-    // 수정 버튼
+    // 생성 버튼
     const btnEdit = document.createElement("button");
     btnEdit.classList.add("action-btn", "action-btn--edit");
     btnEdit.type = "button";
@@ -83,9 +83,10 @@ function render() {
                           stroke="#6E776F"
                         />
                       </svg>`;
-    //수정창 열기
+
+    //수정 버튼 클릭
     btnEdit.addEventListener("click", function () {
-      editPopup.classList.add("on");
+      openEditPopup(todo.id);
     });
 
     // 삭제 버튼
@@ -193,6 +194,11 @@ function render() {
     dateContainar.append(dueDate);
     meta.append(categoryBadge, dateContainar);
 
+    /*=생성,수정,완료 날짜=*/
+    const activeDate = document.createElement("p");
+    activeDate.classList.add("active-date");
+    activeDate.textContent = todo.activeDate;
+
     /*=푸터 셀렉트=*/
     const footerSelect = document.createElement("select");
     footerSelect.classList.add("status-select");
@@ -210,7 +216,7 @@ function render() {
     optionCompleted.value = "completed";
 
     footerSelect.append(optionUpcoming, optionProgress, optionCompleted);
-    cardFooter.append(meta, footerSelect);
+    cardFooter.append(meta, activeDate, footerSelect);
 
     footerSelect.value = todo.status;
 
@@ -219,6 +225,8 @@ function render() {
 
     footerSelect.addEventListener("change", () => {
       todo.status = footerSelect.value;
+      todo.activeDate = getActiveDateText(todo.status) + " " + todayText;
+      saveTodos();
       render();
     });
 
@@ -234,11 +242,22 @@ function render() {
   const totalLength = todos.length;
   const completedLeng = completedList.querySelectorAll("li").length;
 
-  todoLength.textContent = totalLength;
-  inProgressLength.textContent = inProgressList.querySelectorAll("li").length;
-  completedLength.textContent = completedLeng;
+  todoLength.forEach((element) => {
+    element.textContent = totalLength;
+  });
+
+  inProgressLength.forEach((element) => {
+    element.textContent = inProgressList.querySelectorAll("li").length;
+  });
+
+  completedLength.forEach((element) => {
+    element.textContent = completedLeng;
+  });
 
   const completedPercen =
     totalLength === 0 ? 0 : (completedLeng / totalLength) * 100;
-  completedPercent.textContent = `${Math.round(completedPercen)}%`;
+
+  completedPercent.forEach((element) => {
+    element.textContent = `${Math.round(completedPercen)}%`;
+  });
 }
