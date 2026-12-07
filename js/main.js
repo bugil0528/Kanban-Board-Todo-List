@@ -129,4 +129,5 @@ if (cancelButton) {
   });
 }
 
+loadTodos();
 render();
