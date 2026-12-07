@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="./js/main.js" defer></script>
+    <script src="./js/render.js" defer></script>
+    <script src="./js/state.js" defer></script>
+    <script src="./js/dashboard.js" defer></script>
+    <script src="./js/dragAndDrop.js" defer></script>
   </head>
   <body class="task-view">
     <!--====header-start====-->
@@ -229,7 +234,6 @@
       </div>
       <!--header-clock-and-date-end-->
     </header>
-    <script src="./js/main.js"></script>
 
     <!--새 할 일 팝업-->
     <div class="add-task-popup-backdrop">
@@ -264,7 +268,7 @@
             </svg>
           </button>
         </div>
-        <form class="task-popup-main-container">
+        <form class="task-popup-main-container" id="task-form">
           <div class="task-popup-title-group task-popup-group">
             <label for="task-title">제목</label>
             <input id="task-title" placeholder="어떤 일을 계획하고 있나요?" />
@@ -287,29 +291,29 @@
           <div class="task-popup-category-group task-popup-group">
             <label for="task-category">카테고리</label>
             <select id="task-category">
-              <option>개인</option>
-              <option>디자인</option>
-              <option>프로젝트</option>
+              <option value="personal">개인</option>
+              <option value="design">디자인</option>
+              <option value="project">프로젝트</option>
             </select>
           </div>
           <div class="task-popup-priority-group task-popup-group">
             <label for="task-priority">우선순위</label>
             <select id="task-priority">
-              <option>높음</option>
-              <option>보통</option>
-              <option>낮음</option>
+              <option value="high">높음</option>
+              <option value="medium">보통</option>
+              <option value="low">낮음</option>
             </select>
           </div>
           <div class="task-popup-progress-group task-popup-group">
             <label for="task-progress">진행상태</label>
             <select id="task-progress">
-              <option>진행 예정</option>
-              <option>진행 중</option>
-              <option>완료</option>
+              <option value="upcoming">진행 예정</option>
+              <option value="in-progress">진행 중</option>
+              <option value="completed">완료</option>
             </select>
           </div>
           <div class="task-popup-footer">
-            <button>취소</button>
+            <button type="button">취소</button>
             <button type="submit">저장하기</button>
           </div>
         </form>
@@ -724,7 +728,7 @@
             </div>
             <span class="taskboard-todolist-count">1<!--진행 예정 숫자--></span>
           </div>
-          <ul class="task-list" id="todos">
+          <ul class="task-list" id="upcoming-list">
             <li class="task-item">
               <article class="task-card">
                 <div class="task-card-header">
@@ -822,9 +826,9 @@
                     </div>
                   </div>
                   <select class="status-select" aria-label="진행 상태 변경">
-                    <option value="todo">진행 예정</option>
+                    <option value="upcoming">진행 예정</option>
                     <option value="in-progress">진행중</option>
-                    <option value="done">완료</option>
+                    <option value="completed">완료</option>
                   </select>
                 </footer>
               </article>
@@ -842,7 +846,7 @@
             </div>
             <span class="taskboard-todolist-count">1<!--진행 중 숫자--></span>
           </div>
-          <ul class="task-list">
+          <ul class="task-list" id="in-progress-list">
             <li class="task-item">
               <article class="task-card">
                 <div class="task-card-header">
@@ -941,8 +945,8 @@
                   </div>
                   <select class="status-select" aria-label="진행 상태 변경">
                     <option value="in-progress">진행중</option>
-                    <option value="todo">진행 예정</option>
-                    <option value="done">완료</option>
+                    <option value="upcoming">진행 예정</option>
+                    <option value="completed">완료</option>
                   </select>
                 </div>
               </article>
@@ -960,7 +964,7 @@
             </div>
             <span class="taskboard-todolist-count">1<!--완료 숫자--></span>
           </div>
-          <ul class="task-list">
+          <ul class="task-list" id="completed-list">
             <li class="task-item">
               <article class="task-card task-card--done">
                 <div class="task-card-header">
@@ -1058,8 +1062,8 @@
                     </div>
                   </div>
                   <select class="status-select" aria-label="진행 상태 변경">
-                    <option value="done">완료</option>
-                    <option value="todo">진행 예정</option>
+                    <option value="completed">완료</option>
+                    <option value="upcoming">진행 예정</option>
                     <option value="in-progress">진행중</option>
                   </select>
                 </footer>
