@@ -1,7 +1,12 @@
+const todoLength = document.querySelector(".todo-length");
+const inProgressLength = document.querySelector(".in-progress-length");
+const completedLength = document.querySelector(".completed-length");
+const completedPercent = document.querySelector(".completed-percent");
+
 function render() {
   // 전체 Todo 데이터 가져오기
   const todos = state.todos;
-  // 기존 목록 비우기
+  // 할일 목록 비우기
   upcomingList.replaceChildren();
   inProgressList.replaceChildren();
   completedList.replaceChildren();
@@ -206,4 +211,15 @@ function render() {
     const todo = todos[index];
     statusLists[todo.status].append(item);
   });
+  // li 갯수에 따른 ui 변경
+  const totalLength = todos.length;
+  const completedLeng = completedList.querySelectorAll("li").length;
+
+  todoLength.textContent = totalLength;
+  inProgressLength.textContent = inProgressList.querySelectorAll("li").length;
+  completedLength.textContent = completedLeng;
+
+  const completedPercen =
+    totalLength === 0 ? 0 : (completedLeng / totalLength) * 100;
+  completedPercent.textContent = `${Math.round(completedPercen)}%`;
 }
