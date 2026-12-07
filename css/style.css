@@ -706,9 +706,10 @@ body {
 }
 
 main {
-  max-width: 960px;
+  max-width: 1024px;
   margin: 0 auto;
   padding: 40px 20px;
+  box-sizing: border-box;
 }
 /* 대시보드 전체 */
 .dashboard {
