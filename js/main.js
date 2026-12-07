@@ -128,3 +128,5 @@ if (cancelButton) {
     form.reset();
   });
 }
+
+render();
