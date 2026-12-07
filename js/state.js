@@ -7,6 +7,10 @@ function loadTodos() {
   if (savedTodos) {
     state.todos = JSON.parse(savedTodos);
   }
+  nextId =
+    state.todos.length > 0
+      ? Math.max(...state.todos.map((todo) => todo.id)) + 1
+      : 1;
 }
 
 /*DOM 요소 선택*/
@@ -71,10 +75,7 @@ function createTodo(title, content, priority, category, status) {
     status,
   };
 
-  nextId =
-    state.todos.length > 0
-      ? Math.max(...state.todos.map((todo) => todo.id)) + 1
-      : 1;
+  nextId += 1;
 
   return todo;
 }
