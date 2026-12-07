@@ -33,6 +33,74 @@ widgetCloseBtn.addEventListener("click", () => {
   widgetModal.close();
 });
 
+/* ---------- 위젯 숨기기 / 보이기 ---------- */
+
+// Local Storage에 저장할 때 쓰는 이름(키)
+const WIDGET_STORAGE_KEY = "groveboard-widgets";
+
+// 위젯 클래스 목록
+// (오늘의 인사 > 할 일 통계 > 오늘의 여정 > 월간 캘린더 > 지금 할 일)
+const widgetSelectors = [
+  ".cheer-card",
+  ".stats-card",
+  ".journey",
+  ".calendar",
+  ".today-todo",
+];
+
+// 모달 안의 체크박스 5개, 초기화 버튼
+const widgetChecks = document.querySelectorAll(".widget-chip-check");
+const widgetResetBtn = document.querySelector("#widget-reset-btn");
+
+// 기본 구성: 5개 모두 보이기
+const defaultWidgets = [true, true, true, true, true];
+
+// 저장된 설정 불러오기
+function loadWidgets() {
+  const saved = localStorage.getItem(WIDGET_STORAGE_KEY);
+
+  if (saved) {
+    return JSON.parse(saved);
+  }
+  return [...defaultWidgets]; // 원본이 바뀌지 않게 복사해서 사용
+}
+
+// 설정 저장하기
+function saveWidgets(widgets) {
+  localStorage.setItem(WIDGET_STORAGE_KEY, JSON.stringify(widgets));
+}
+
+//체크박스 체크 상태 맞추기
+function renderWidgets(widgets) {
+  widgetSelectors.forEach((selector, index) => {
+    const widget = document.querySelector(selector);
+    const isVisible = widgets[index];
+
+    // "" = CSS에 적힌 원래 display로 되돌리기, "none" = 숨기기
+    widget.style.display = isVisible ? "" : "none";
+    widgetChecks[index].checked = isVisible;
+  });
+}
+
+// 현재 위젯 설정
+let widgetSettings = loadWidgets();
+renderWidgets(widgetSettings);
+
+// 체크박스를 누르면 설정 바꿈 저장
+widgetChecks.forEach((check, index) => {
+  check.addEventListener("change", () => {
+    widgetSettings[index] = check.checked;
+    saveWidgets(widgetSettings);
+    renderWidgets(widgetSettings);
+  });
+});
+
+// 기본 구성으로 초기화 버튼
+widgetResetBtn.addEventListener("click", () => {
+  widgetSettings = [...defaultWidgets];
+  saveWidgets(widgetSettings);
+  renderWidgets(widgetSettings);
+});
 
 /* ---------- 응원 메시지 ---------- */
 // 명언과 출처
@@ -79,7 +147,7 @@ function renderStats() {
   statRate.textContent = `${rate}%`;
   progressFill.style.width = `${rate}%`;
 }
-
+loadTodos(); 
 renderStats();
 /* ==================================================
    대시보드 상단 영역 끝
