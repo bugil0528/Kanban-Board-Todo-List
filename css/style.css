@@ -425,7 +425,8 @@ body.task-view .header-menu-task svg path {
   z-index: 998;
 }
 .add-task-popup {
-  width: 590px;
+  width: 95%;
+  max-width: 590px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -588,7 +589,8 @@ body.task-view .header-menu-task svg path {
   z-index: 998;
 }
 .edit-popup {
-  width: 590px;
+  width: 95%;
+  max-width: 590px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1503,6 +1505,9 @@ body.dark-mode .widget-close-btn {
   padding: 0 12px;
   transition: color 0.3s ease;
 }
+.taskboard-toolbar-button:last-child {
+  width: 40px;
+}
 .taskboard-toolbar-button:hover {
   border: 1px solid #9c6746;
 }
@@ -1736,6 +1741,7 @@ body.dark-mode .taskboard-header-title h2 {
   color: var(--text-color);
   font-size: 9px;
   font-weight: 400;
+  white-space: nowrap;
 }
 .taskboard-status-content div h3 {
   color: var(--text-color);
@@ -1873,11 +1879,13 @@ body.dark-mode .taskboard-header-title h2 {
   width: 100%;
   justify-content: space-between;
   gap: 16px;
+  overflow-x: auto;
 }
 .taskboard-todolist-one,
 .taskboard-todolist-two,
 .taskboard-todolist-three {
   width: 100%;
+  min-width: 297px;
   border: 1px solid var(--border-outline);
   border-radius: 14px;
   display: flex;
@@ -2835,5 +2843,57 @@ body.dark-mode .calendar-day.selected {
   .cheer-quote-text {
     font-size: 26.62px;
     line-height: 35.94px;
+  }
+}
+/* ==================================================
+   태스크보드 반응형
+   ================================================== */
+@media (max-width: 767px) {
+  .taskboard-status {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .taskboard-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .taskboard-toolbar-search {
+    width: 100%;
+  }
+  .task-popup,
+  .edit-popup {
+    padding: 23px 19px;
+  }
+  .task-popup-main-container,
+  .edit-popup-main-container {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+  }
+  .taskboard-filter-popup {
+    left: 0;
+  }
+}
+@media (max-width: 440px) {
+  .taskboard-toolbar-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .taskboard-filter-popup {
+    left: -110%;
+  }
+}
+@media (max-width: 359px) {
+  .taskboard {
+    padding: 22px 16px;
+  }
+  .taskboard-header {
+    gap: 30px;
+  }
+  .taskboard-header-done {
+    align-items: flex-end;
+    padding-left: 12px;
+    border-left: 1px solid var(--border-outline);
   }
 }
