@@ -208,13 +208,13 @@
           <!--Theme-change-end-->
         </div>
 
-        <button type="button" class="new-task">
+        <a href="taskboard.html?modal=open" class="new-task">
           <svg
             width="17"
             height="17"
             viewBox="0 0 17 17"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+            xmlns="http://w3.org"
           >
             <path
               d="M8.49996 3.54169V13.4584M3.54163 8.50002H13.4583"
@@ -225,7 +225,7 @@
             />
           </svg>
           새 할 일
-        </button>
+        </a>
       </div>
       <!--header-clock-and-date-end-->
     </header>
@@ -320,13 +320,32 @@
       const modalOpen = document.querySelector(".new-task");
       const modalClose = document.querySelector(".new-task-close");
 
-      modalOpen.addEventListener("click", function () {
+      // 1. index.html에서 넘어왔을 때(?modal=open) 페이지 이동과 동시에 팝업 띄우기
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("modal") === "open" && modal) {
         modal.classList.add("task-popup-on");
-      });
+        // 새로고침 시 팝업이 다시 뜨지 않도록 URL에서 '?modal=open' 정리
+        window.history.replaceState(
+          {},
+          document.title,
+          window.location.pathname,
+        );
+      }
 
-      modalClose.addEventListener("click", function () {
-        modal.classList.remove("task-popup-on");
-      });
+      // 2. 이미 taskboard.html 안에 있을 때 버튼을 누르면 이동 없이 바로 팝업 열기
+      if (modalOpen && modal) {
+        modalOpen.addEventListener("click", function (e) {
+          e.preventDefault();
+          modal.classList.add("task-popup-on");
+        });
+      }
+
+      // 3. 닫기 버튼 클릭 시 팝업 닫기
+      if (modalClose && modal) {
+        modalClose.addEventListener("click", function () {
+          modal.classList.remove("task-popup-on");
+        });
+      }
     </script>
     <main class="taskboard">
       <section class="taskboard-header">
