@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="./js/main.js" defer></script>
+    <script src="./js/render.js" defer></script>
+    <script src="./js/state.js" defer></script>
+    <script src="./js/dashboard.js" defer></script>
+    <script src="./js/dragAndDrop.js" defer></script>
   </head>
   <body>
     <!--====header-start====-->
@@ -228,7 +233,6 @@
       </div>
       <!--header-clock-and-date-end-->
     </header>
-    <script src="./js/main.js"></script>
     <!--====header-end====-->
 
     <main>
@@ -430,25 +434,28 @@
             <ul class="stats-list">
               <li class="stats-item">
                 <p class="stats-label">전체</p>
-                <p class="stats-number" id="stat-total">3</p>
+                <p class="stats-number todo-length" id="stat-total"></p>
                 <p class="stats-desc">개의 할 일</p>
               </li>
 
               <li class="stats-item">
                 <p class="stats-label">진행 중</p>
-                <p class="stats-number" id="stat-progress">1</p>
+                <p
+                  class="stats-number in-progress-length"
+                  id="stat-progress"
+                ></p>
                 <p class="stats-desc">집중하고 있어요</p>
               </li>
 
               <li class="stats-item">
                 <p class="stats-label">완료</p>
-                <p class="stats-number" id="stat-done">1</p>
+                <p class="stats-number completed-length" id="stat-done"></p>
                 <p class="stats-desc">해냈어요</p>
               </li>
 
               <li class="stats-item">
                 <p class="stats-label">달성률</p>
-                <p class="stats-number" id="stat-rate">33%</p>
+                <p class="stats-number completed-percent" id="stat-rate"></p>
 
                 <!-- 프로그레스바 -->
                 <div class="progress-bar" aria-hidden="true">
@@ -623,7 +630,5 @@
       </section>
       <!-- ========== 대시보드 하단 영역 끝 ========== -->
     </main>
-    <script src="js/state.js"></script>
-    <script src="js/dashboard.js"></script>
   </body>
 </html>

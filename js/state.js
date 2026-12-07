@@ -71,37 +71,40 @@ function createTodo(title, content, priority, category, status) {
     status,
   };
 
-  nextId += 1;
+  nextId =
+    state.todos.length > 0
+      ? Math.max(...state.todos.map((todo) => todo.id)) + 1
+      : 1;
 
   return todo;
 }
 /*할일 추가*/
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+    const title = titleInput.value.trim();
 
-  const title = titleInput.value.trim();
+    if (!title) return;
 
-  if (!title) return;
+    const content = contentInput.value.trim();
 
-  const content = contentInput.value.trim();
+    state.todos.push(
+      createTodo(
+        title,
+        content,
+        prioritySelect.value,
+        categorySelect.value,
+        progressSelect.value,
+      ),
+    );
+    modal.classList.remove("task-popup-on");
+    form.reset();
 
-  state.todos.push(
-    createTodo(
-      title,
-      content,
-      prioritySelect.value,
-      categorySelect.value,
-      progressSelect.value,
-    ),
-  );
-  modal.classList.remove("task-popup-on");
-  form.reset();
-
-  saveTodos();
-  render();
-});
-
+    saveTodos();
+    render();
+  });
+}
 // 상태별 목록 연결
 const statusLists = {
   upcoming: upcomingList,
