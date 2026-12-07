@@ -1518,11 +1518,20 @@ body.dark-mode .widget-close-btn {
   color: #628a61;
   font-size: 10px;
   font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 1.82px;
 }
 .taskboard-header-title h2 {
   color: #1f3027;
   font-size: 30px;
   font-weight: 700;
+}
+/* 별빛 모드: 할 일 목록 제목 */
+body.dark-mode .taskboard-header-title p:first-child {
+  color: #7e9d72;
+}
+body.dark-mode .taskboard-header-title h2 {
+  color: #edf1e8;
 }
 .taskboard-header-title p:last-child {
   color: var(--text-color);
