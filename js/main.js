@@ -84,3 +84,80 @@ if (menuOverview && menuTask) {
     document.body.classList.add("task-view");
   });
 }
+
+/* 새 할 일 팝업창 열기/닫기 */
+const modal = document.querySelector(".add-task-popup-backdrop");
+const modalOpen = document.querySelector(".new-task");
+const modalClose = document.querySelector(".new-task-close");
+const cancelButton = document.querySelector(".new-task-cancel");
+
+// 1. index.html에서 넘어왔을 때(?modal=open) 페이지 이동과 동시에 팝업 띄우기
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("modal") === "open" && modal) {
+  modal.classList.add("task-popup-on");
+  // 새로고침 시 팝업이 다시 뜨지 않도록 URL에서 '?modal=open' 정리
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+// 2. 이미 taskboard.html 안에 있을 때 버튼을 누르면 이동 없이 바로 팝업 열기
+if (modalOpen && modal) {
+  modalOpen.addEventListener("click", function (e) {
+    e.preventDefault();
+    modal.classList.add("task-popup-on");
+  });
+}
+// 3. 닫기 버튼 클릭 시 팝업 닫기
+if (modalClose && modal) {
+  modalClose.addEventListener("click", function () {
+    modal.classList.remove("task-popup-on");
+    form.reset();
+  });
+}
+// 4. 팝업창 바깥 클릭 시 닫기
+if (modal) {
+  modal.addEventListener("click", function (e) {
+    // 클릭한 위치가 팝업 바깥 영역인지 확인
+    if (e.target === modal) {
+      modal.classList.remove("task-popup-on");
+      form.reset();
+    }
+  });
+}
+// 5. 취소 버튼 클릭 시 닫기
+if (cancelButton) {
+  cancelButton.addEventListener("click", function () {
+    modal.classList.remove("task-popup-on");
+    form.reset();
+  });
+}
+/* todo 삭제 버튼 */
+function deleteTodo(todoId) {
+  console.log("삭제할 Todo ID:", todoId);
+  state.todos = state.todos.filter((todo) => todo.id !== todoId);
+
+  saveTodos();
+  render();
+}
+// 닫기 버튼 클릭 시 팝업 닫기
+if (editClose && editPopup) {
+  editClose.addEventListener("click", function () {
+    editPopup.classList.remove("on");
+    form.reset();
+  });
+}
+// 팝업창 바깥 클릭 시 닫기
+if (modal) {
+  editPopup.addEventListener("click", function (e) {
+    // 클릭한 위치가 팝업 바깥 영역인지 확인
+    if (e.target === editPopup) {
+      editPopup.classList.remove("on");
+      form.reset();
+    }
+  });
+}
+// 취소 버튼 클릭 시 닫기
+if (editCancel) {
+  editCancel.addEventListener("click", function () {
+    editPopup.classList.remove("on");
+    form.reset();
+  });
+}

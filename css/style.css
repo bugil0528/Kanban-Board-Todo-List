@@ -31,7 +31,7 @@ body main {
 main {
   max-width: 1024px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 52px 40px;
   box-sizing: border-box;
 }
 
@@ -574,6 +574,185 @@ body.task-view .header-menu-task svg path {
   color: var(--white);
 }
 /* ==================================================
+   할 일 수정 팝업창
+   ================================================== */
+.edit-popup-backdrop {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+}
+.edit-popup {
+  width: 590px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 23px 26px;
+  background-color: #fbfaf6;
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+}
+.edit-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dfe3d8;
+}
+.edit-close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+}
+.edit-popup-main-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+.edit-popup-title-group,
+.edit-popup-content-group,
+.edit-popup-progress-group {
+  grid-column: 1/-1;
+}
+.edit-popup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.edit-popup-footer {
+  grid-column: 1/-1;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.edit-title-footer,
+.edit-content-footer {
+  display: flex;
+  justify-content: space-between;
+}
+#edit-title {
+  height: 43px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 11px;
+}
+#edit-content {
+  height: 121px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 11px;
+}
+#edit-category,
+#edit-priority {
+  height: 43px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 0 11px;
+  box-sizing: border-box;
+}
+#edit-progress {
+  height: 41px;
+  border-radius: 7px;
+  border: 1px solid var(--border-outline);
+  padding: 0 11px;
+}
+.edit-popup-footer > div > button {
+  padding: 0 18px;
+  border-radius: 8px;
+  min-height: 44px;
+}
+.edit-popup-footer > button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  background-color: #fff5f2;
+  border: 1px solid #edcbc0;
+  padding: 0 18px;
+  border-radius: 8px;
+  min-height: 44px;
+}
+.edit-popup-footer > div > button:first-child {
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+}
+.edit-popup-footer > div > button:last-child {
+  background-color: var(--green-button);
+}
+.edit-popup-backdrop.on {
+  display: block;
+}
+/* 할 일 수정 팝업창 글씨 */
+.edit-task-popup-header span {
+  font-size: 10px;
+  font-weight: 800;
+  color: #628a61;
+}
+.edit-task-popup-header h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+#edit-category,
+#edit-priority {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+#edit-progress {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+.edit-popup-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.edit-popup-group input {
+  font-size: 13px;
+  font-weight: 400;
+}
+.edit-popup-group p {
+  font-size: 9px;
+  font-weight: 400;
+  color: #909890;
+}
+.edit-popup-group option {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+.edit-popup-footer > button {
+  font-size: 14px;
+  font-weight: 700;
+  color: #9a4735;
+}
+.edit-popup-footer > div > button:first-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.edit-popup-footer > div > button:last-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+/* ==================================================
    헤더 햇살모드 끝 / 별빛모드 시작
    ================================================== */
 
@@ -701,15 +880,6 @@ body.dark-mode .new-task svg path {
    대시보드 상단 영역
    ================================================== */
 
-body {
-  background-color: #f8f6f1;
-}
-
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
 /* 대시보드 전체 */
 .dashboard {
   margin-bottom: 16px;
@@ -724,7 +894,6 @@ main {
 }
 
 .dashboard-subtitle {
-  font-family: "Inter", sans-serif;
   font-size: 10px;
   font-weight: 800;
   line-height: 15px;
@@ -733,12 +902,8 @@ main {
 }
 
 .dashboard-title {
-  margin-top: 4px;
-  font-family: Georgia, serif;
-  font-size: 30.72px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 33.79px;
-  letter-spacing: -1.23px;
   color: #1f3027;
 }
 
@@ -1097,6 +1262,21 @@ main {
    대시보드 상단 별빛 모드
    ================================================== */
 
+/* 별빛 모드: 모아 보기 안쪽 배경 */
+body.dark-mode main {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(126, 157, 114, 0.1),
+      transparent 50%
+    ),
+    #14201e;
+}
+
+/* 별빛 모드: 할 일 목록 안쪽 배경 (더 어두운 색) */
+body.dark-mode.task-view main {
+  background: #0d1716;
+}
 /* 제목 영역 */
 body.dark-mode .dashboard-subtitle {
   color: #7e9d72;
@@ -1521,11 +1701,20 @@ body.dark-mode .widget-close-btn {
   color: #628a61;
   font-size: 10px;
   font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 1.82px;
 }
 .taskboard-header-title h2 {
   color: #1f3027;
   font-size: 30px;
   font-weight: 700;
+}
+/* 별빛 모드: 할 일 목록 제목 */
+body.dark-mode .taskboard-header-title p:first-child {
+  color: #7e9d72;
+}
+body.dark-mode .taskboard-header-title h2 {
+  color: #edf1e8;
 }
 .taskboard-header-title p:last-child {
   color: var(--text-color);
@@ -1618,7 +1807,12 @@ body.dark-mode .widget-close-btn {
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
-.status-btn span {
+.status-select {
+  color: #344f42;
+  font-size: 10px;
+  font-weight: 700;
+}
+.status-select option {
   color: #344f42;
   font-size: 10px;
   font-weight: 700;
@@ -1690,19 +1884,6 @@ body.dark-mode .widget-close-btn {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
-}
-.taskboard-todolist-one > div:first-child > div::before,
-.taskboard-todolist-two > div:first-child > div::before,
-.taskboard-todolist-three > div:first-child > div::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #9cb383;
 }
 .taskboard-todolist-one > div:first-child p,
 .taskboard-todolist-two > div:first-child p,
@@ -1998,7 +2179,7 @@ body.dark-mode .widget-close-btn {
   gap: 6px;
 }
 
-.status-btn {
+.status-select {
   padding: 8px 10px;
   width: 100%;
   display: flex;
@@ -2012,11 +2193,11 @@ body.dark-mode .widget-close-btn {
     background-color 0.15s ease,
     border-color 0.15s ease;
   color: #3a3f38;
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 700;
 }
 
-.status-btn:hover {
+.status-select:hover {
   background-color: #eef0e7;
   border-color: #dfe3d5;
 }
@@ -2286,6 +2467,175 @@ body.dark-mode .widget-close-btn {
   font-family: Georgia;
   margin: 0;
   font-weight: 700;
+}
+
+/* 지금 할 일 */
+.today-todo {
+  border: 1px solid #dfe3d8;
+}
+
+/* 제목 + 현재 시각 */
+.today-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.today-now {
+  text-align: right;
+}
+.today-now-time {
+  font-family: Menlo, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #70472f;
+}
+.today-now-date {
+  margin-top: 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  color: #6e776f;
+}
+
+/* 할 일 목록 */
+.todo-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.todo-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #dfe3d8;
+  border-radius: 9px;
+  background-color: #ffffff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+.todo-item a:hover {
+  border-color: #9c6746;
+}
+.todo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.todo-dot--progress {
+  background-color: #9c6746;
+}
+.todo-dot--todo {
+  background-color: #a6b68f;
+}
+.todo-text {
+  flex: 1;
+  min-width: 0; 
+}
+.todo-title {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1f3027;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.todo-meta {
+  margin-top: 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  color: #6e776f;
+}
+.todo-arrow {
+  flex-shrink: 0;
+}
+
+/* 전체 할 일 보기 */
+.todo-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #9c6746;
+  text-decoration: none;
+}
+
+/* 별빛 모드 */
+body.dark-mode .today-todo {
+  background: #1b2926;
+  border-color: #34443e;
+}
+body.dark-mode .today-title h3 {
+  color: #edf1e8;
+}
+body.dark-mode .today-now-time {
+  color: #e0b78d;
+}
+body.dark-mode .todo-item a {
+  background-color: transparent;
+  border-color: #34443e;
+}
+body.dark-mode .todo-title {
+  color: #edf1e8;
+}
+body.dark-mode .todo-meta,
+body.dark-mode .today-now-date {
+  color: #89978e;
+}
+
+/* 월간 캘린더 별빛 모드 */
+body.dark-mode .calendar {
+  background: #1b2926;
+  border: 1px solid #34443e;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+body.dark-mode .calendar-title p {
+  color: #7e9d72;
+}
+body.dark-mode .calendar-title h3 {
+  color: #edf1e8;
+}
+
+/* 오늘 버튼 / 이전·다음 화살표 */
+body.dark-mode .calendar-today,
+body.dark-mode .calendar-today button {
+  color: #a9b3aa;
+}
+body.dark-mode .calendar-today svg path {
+  stroke: #a9b3aa;
+}
+
+/* 12월 2026 */
+body.dark-mode .calendar-date h4 {
+  color: #e0b78d;
+}
+body.dark-mode .calendar-date div {
+  color: #89978e;
+}
+
+/* 요일 / 날짜 */
+body.dark-mode .calendar-weekdays {
+  color: #a9b3aa;
+}
+body.dark-mode .calendar-day {
+  color: #edf1e8;
+}
+body.dark-mode .calendar-day.other-month {
+  color: #3d4f48;
+}
+body.dark-mode .calendar-day.selected {
+  background-color: #c4896a;
+  color: #ffffff;
 }
 /* 대시보드 하단 영역 끝 */
 
