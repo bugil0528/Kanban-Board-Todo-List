@@ -105,6 +105,16 @@ function render() {
                           stroke="#6E776F"
                         />
                       </svg>`;
+    btnDelete.dataset.action = "delete";
+    btnDelete.addEventListener("click", () => {
+      if (btnDelete.dataset.action === "delete") {
+        const isDelete = confirm("정말 삭제하시겠습니까?");
+
+        if (!isDelete) return;
+        deleteTodo(todo.id);
+      }
+    });
+
     actions.append(btnEdit, btnDelete);
     cardHeader.append(select, actions);
 

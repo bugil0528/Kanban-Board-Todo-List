@@ -84,7 +84,8 @@ if (menuOverview && menuTask) {
     document.body.classList.add("task-view");
   });
 }
-/* 팝업창 열기/닫기 */
+
+/* 새 할 일 팝업창 열기/닫기 */
 const modal = document.querySelector(".add-task-popup-backdrop");
 const modalOpen = document.querySelector(".new-task");
 const modalClose = document.querySelector(".new-task-close");
@@ -97,7 +98,6 @@ if (urlParams.get("modal") === "open" && modal) {
   // 새로고침 시 팝업이 다시 뜨지 않도록 URL에서 '?modal=open' 정리
   window.history.replaceState({}, document.title, window.location.pathname);
 }
-
 // 2. 이미 taskboard.html 안에 있을 때 버튼을 누르면 이동 없이 바로 팝업 열기
 if (modalOpen && modal) {
   modalOpen.addEventListener("click", function (e) {
@@ -105,7 +105,6 @@ if (modalOpen && modal) {
     modal.classList.add("task-popup-on");
   });
 }
-
 // 3. 닫기 버튼 클릭 시 팝업 닫기
 if (modalClose && modal) {
   modalClose.addEventListener("click", function () {
@@ -123,10 +122,18 @@ if (modal) {
     }
   });
 }
-// 취소 버튼 클릭 시 닫기
+// 5. 취소 버튼 클릭 시 닫기
 if (cancelButton) {
   cancelButton.addEventListener("click", function () {
     modal.classList.remove("task-popup-on");
     form.reset();
   });
+}
+/* todo 삭제 버튼 */
+function deleteTodo(todoId) {
+  console.log("삭제할 Todo ID:", todoId);
+  state.todos = state.todos.filter((todo) => todo.id !== todoId);
+
+  saveTodos();
+  render();
 }
