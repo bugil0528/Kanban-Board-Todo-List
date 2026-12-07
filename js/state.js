@@ -41,6 +41,13 @@ function getLocalDateText(date) {
 
 const todayText = getLocalDateText(new Date());
 
+function createActiveDateText(status) {
+  if (status === "completed") {
+    return "완료";
+  } else {
+    return "생성";
+  }
+}
 /*스테이터 관리*/
 
 const state = {
@@ -52,6 +59,7 @@ const state = {
       priority: "medium",
       category: "프로젝트",
       createdAt: "2026년 12월 05일",
+      activeDate: "수정 2026년 12월 05일",
       status: "upcoming",
     },
   ],
@@ -72,6 +80,7 @@ function createTodo(title, content, priority, category, status) {
     priority,
     category,
     createdAt: todayText,
+    activeDate: createActiveDateText(status) + " " + todayText,
     status,
   };
 
@@ -114,4 +123,6 @@ const statusLists = {
 };
 
 loadTodos();
-render();
+if (upcomingList && inProgressList && completedList) {
+  render();
+}
