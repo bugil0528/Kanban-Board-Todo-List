@@ -3,6 +3,7 @@
    ================================================== */
 
    /* ---------- 할 일 상태 값 ---------- */
+const STATUS_UPCOMING = "upcoming";   
 const STATUS_IN_PROGRESS = "in-progress";
 const STATUS_DONE = "completed";
 
