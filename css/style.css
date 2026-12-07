@@ -45,7 +45,7 @@ header {
   align-items: center;
   padding: 0 24px;
   margin: 0 auto;
-  max-width: 1120px;
+  max-width: 1024px;
   box-sizing: border-box;
   background-color: transparent;
   border-bottom: 1px solid #dfe3d8;
@@ -55,7 +55,7 @@ header {
   font-size: 20px;
   font-weight: 700;
   font-family: Georgia;
-  padding: 10px;
+  padding: 10px 10px 10px 0;
   width: 161;
   height: 29;
   opacity: 1;
