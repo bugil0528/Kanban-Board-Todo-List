@@ -3,8 +3,8 @@
    ================================================== */
 
    /* ---------- 할 일 상태 값 ---------- */
-const STATUS_IN_PROGRESS = "inProgress";
-const STATUS_DONE = "done";
+const STATUS_IN_PROGRESS = "in-progress";
+const STATUS_DONE = "completed";
 
 /* ---------- 요소 찾기 ---------- */
 const widgetEditBtn = document.querySelector("#widget-edit-btn");
