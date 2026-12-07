@@ -32,11 +32,19 @@ const cheerMessages = [
   { text: "오늘도 여기까지 온 당신을 응원해요.", author: "greenroom" },
 ];
 
-// 랜덤으로 메시지 하나 골라서 화면에 넣기
-function showRandomCheer() {
-  const randomIndex = Math.floor(Math.random() * cheerMessages.length);
-  const message = cheerMessages[randomIndex];
+let currentCheerIndex = 0;
 
+// 랜덤으로 메시지 뽑기
+function showRandomCheer() {
+  let newIndex = currentCheerIndex;
+
+  while (newIndex === currentCheerIndex) {
+    newIndex = Math.floor(Math.random() * cheerMessages.length);
+  }
+
+  currentCheerIndex = newIndex;
+
+  const message = cheerMessages[newIndex];
   cheerQuoteText.textContent = `“${message.text}”`;
   cheerQuoteAuthor.textContent = `— ${message.author}`;
 }
