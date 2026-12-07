@@ -31,7 +31,7 @@ body main {
 main {
   max-width: 1024px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 52px 40px;
   box-sizing: border-box;
 }
 
@@ -701,16 +701,6 @@ body.dark-mode .new-task svg path {
    대시보드 상단 영역
    ================================================== */
 
-body {
-  background-color: #f8f6f1;
-}
-
-main {
-  max-width: 1024px;
-  margin: 0 auto;
-  padding: 40px 20px;
-  box-sizing: border-box;
-}
 /* 대시보드 전체 */
 .dashboard {
   margin-bottom: 16px;
@@ -725,7 +715,6 @@ main {
 }
 
 .dashboard-subtitle {
-  font-family: "Inter", sans-serif;
   font-size: 10px;
   font-weight: 800;
   line-height: 15px;
@@ -734,12 +723,8 @@ main {
 }
 
 .dashboard-title {
-  margin-top: 4px;
-  font-family: Georgia, serif;
-  font-size: 30.72px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 33.79px;
-  letter-spacing: -1.23px;
   color: #1f3027;
 }
 
@@ -1098,6 +1083,17 @@ main {
    대시보드 상단 별빛 모드
    ================================================== */
 
+/* 별빛 모드: 모아 보기 안쪽 배경 */
+body.dark-mode main {
+  background:
+    radial-gradient(circle at top right, rgba(126, 157, 114, 0.1), transparent 50%),
+    #14201e;
+}
+
+/* 별빛 모드: 할 일 목록 안쪽 배경 (더 어두운 색) */
+body.dark-mode.task-view main {
+  background: #0d1716;
+}
 /* 제목 영역 */
 body.dark-mode .dashboard-subtitle {
   color: #7e9d72;
