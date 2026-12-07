@@ -1,4 +1,5 @@
 const todoLength = document.querySelectorAll(".todo-length");
+const upcomingLength = document.querySelector(".upcoming-length");
 const inProgressLength = document.querySelectorAll(".in-progress-length");
 const completedLength = document.querySelectorAll(".completed-length");
 const completedPercent = document.querySelectorAll(".completed-percent");
@@ -241,6 +242,8 @@ function render() {
   // li 갯수에 따른 ui 변경
   const totalLength = todos.length;
   const completedLeng = completedList.querySelectorAll("li").length;
+
+  upcomingLength.textContent = upcomingList.querySelectorAll("li").length;
 
   todoLength.forEach((element) => {
     element.textContent = totalLength;
