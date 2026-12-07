@@ -1,3 +1,14 @@
+function saveTodos() {
+  localStorage.setItem("todos", JSON.stringify(state.todos));
+}
+function loadTodos() {
+  const savedTodos = localStorage.getItem("todos");
+
+  if (savedTodos) {
+    state.todos = JSON.parse(savedTodos);
+  }
+}
+
 /*DOM 요소 선택*/
 // 등록 DOM 요소
 const form = document.querySelector("#task-form");
@@ -87,6 +98,7 @@ form.addEventListener("submit", (event) => {
   modal.classList.remove("task-popup-on");
   form.reset();
 
+  saveTodos();
   render();
 });
 
@@ -97,4 +109,5 @@ const statusLists = {
   completed: completedList,
 };
 
+loadTodos();
 render();
