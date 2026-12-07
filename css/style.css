@@ -2285,6 +2285,175 @@ body.dark-mode .taskboard-header-title h2 {
   margin: 0;
   font-weight: 700;
 }
+
+/* 지금 할 일 */
+.today-todo {
+  border: 1px solid #dfe3d8;
+}
+
+/* 제목 + 현재 시각 */
+.today-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.today-now {
+  text-align: right;
+}
+.today-now-time {
+  font-family: Menlo, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #70472f;
+}
+.today-now-date {
+  margin-top: 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  color: #6e776f;
+}
+
+/* 할 일 목록 */
+.todo-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.todo-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #dfe3d8;
+  border-radius: 9px;
+  background-color: #ffffff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+.todo-item a:hover {
+  border-color: #9c6746;
+}
+.todo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.todo-dot--progress {
+  background-color: #9c6746;
+}
+.todo-dot--todo {
+  background-color: #a6b68f;
+}
+.todo-text {
+  flex: 1;
+  min-width: 0; 
+}
+.todo-title {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1f3027;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.todo-meta {
+  margin-top: 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  color: #6e776f;
+}
+.todo-arrow {
+  flex-shrink: 0;
+}
+
+/* 전체 할 일 보기 */
+.todo-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #9c6746;
+  text-decoration: none;
+}
+
+/* 별빛 모드 */
+body.dark-mode .today-todo {
+  background: #1b2926;
+  border-color: #34443e;
+}
+body.dark-mode .today-title h3 {
+  color: #edf1e8;
+}
+body.dark-mode .today-now-time {
+  color: #e0b78d;
+}
+body.dark-mode .todo-item a {
+  background-color: transparent;
+  border-color: #34443e;
+}
+body.dark-mode .todo-title {
+  color: #edf1e8;
+}
+body.dark-mode .todo-meta,
+body.dark-mode .today-now-date {
+  color: #89978e;
+}
+
+/* 월간 캘린더 별빛 모드 */
+body.dark-mode .calendar {
+  background: #1b2926;
+  border: 1px solid #34443e;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+body.dark-mode .calendar-title p {
+  color: #7e9d72;
+}
+body.dark-mode .calendar-title h3 {
+  color: #edf1e8;
+}
+
+/* 오늘 버튼 / 이전·다음 화살표 */
+body.dark-mode .calendar-today,
+body.dark-mode .calendar-today button {
+  color: #a9b3aa;
+}
+body.dark-mode .calendar-today svg path {
+  stroke: #a9b3aa;
+}
+
+/* 12월 2026 */
+body.dark-mode .calendar-date h4 {
+  color: #e0b78d;
+}
+body.dark-mode .calendar-date div {
+  color: #89978e;
+}
+
+/* 요일 / 날짜 */
+body.dark-mode .calendar-weekdays {
+  color: #a9b3aa;
+}
+body.dark-mode .calendar-day {
+  color: #edf1e8;
+}
+body.dark-mode .calendar-day.other-month {
+  color: #3d4f48;
+}
+body.dark-mode .calendar-day.selected {
+  background-color: #c4896a;
+  color: #ffffff;
+}
 /* 대시보드 하단 영역 끝 */
 
 /* ==================================================
