@@ -313,44 +313,12 @@
             </select>
           </div>
           <div class="task-popup-footer">
-            <button type="button">취소</button>
+            <button type="button" class="new-task-cancel">취소</button>
             <button type="submit">저장하기</button>
           </div>
         </form>
       </article>
     </div>
-    <script>
-      const modal = document.querySelector(".add-task-popup-backdrop");
-      const modalOpen = document.querySelector(".new-task");
-      const modalClose = document.querySelector(".new-task-close");
-
-      // 1. index.html에서 넘어왔을 때(?modal=open) 페이지 이동과 동시에 팝업 띄우기
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get("modal") === "open" && modal) {
-        modal.classList.add("task-popup-on");
-        // 새로고침 시 팝업이 다시 뜨지 않도록 URL에서 '?modal=open' 정리
-        window.history.replaceState(
-          {},
-          document.title,
-          window.location.pathname,
-        );
-      }
-
-      // 2. 이미 taskboard.html 안에 있을 때 버튼을 누르면 이동 없이 바로 팝업 열기
-      if (modalOpen && modal) {
-        modalOpen.addEventListener("click", function (e) {
-          e.preventDefault();
-          modal.classList.add("task-popup-on");
-        });
-      }
-
-      // 3. 닫기 버튼 클릭 시 팝업 닫기
-      if (modalClose && modal) {
-        modalClose.addEventListener("click", function () {
-          modal.classList.remove("task-popup-on");
-        });
-      }
-    </script>
     <main class="taskboard">
       <section class="taskboard-header">
         <div class="taskboard-header-title">
