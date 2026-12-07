@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="./js/main.js" defer></script>
     <script src="./js/render.js" defer></script>
     <script src="./js/state.js" defer></script>
+    <script src="./js/main.js" defer></script>
     <script src="./js/dashboard.js" defer></script>
     <script src="./js/dragAndDrop.js" defer></script>
   </head>
@@ -315,6 +315,117 @@
           <div class="task-popup-footer">
             <button type="button" class="new-task-cancel">취소</button>
             <button type="submit">저장하기</button>
+          </div>
+        </form>
+      </article>
+    </div>
+    <!--할 일 수정 팝업-->
+    <div class="edit-popup-backdrop">
+      <article class="edit-popup">
+        <div class="edit-popup-header">
+          <div>
+            <span>TASK DETAILS</span>
+            <h2>할 일 수정하기</h2>
+          </div>
+          <button type="button" class="edit-close">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4.5 4.5L13.5 13.5"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+              <path
+                d="M13.5 4.5L4.5 13.5"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#6E776F"
+              />
+            </svg>
+          </button>
+        </div>
+        <form class="edit-popup-main-container" id="edit-form">
+          <div class="edit-popup-title-group edit-popup-group">
+            <label for="edit-title">제목</label>
+            <input id="edit-title" placeholder="어떤 일을 계획하고 있나요?" />
+            <div class="edit-title-footer">
+              <p>할 일을 명확하게 적어보세요.</p>
+              <p>0/60</p>
+            </div>
+          </div>
+          <div class="edit-popup-content-group edit-popup-group">
+            <label for="edit-content">상세 내용</label>
+            <input
+              id="edit-content"
+              placeholder="필요한 메모나 세부 내용을 추가하세요."
+            />
+            <div class="edit-content-footer">
+              <p>선택 입력</p>
+              <p>0/500</p>
+            </div>
+          </div>
+          <div class="edit-popup-category-group edit-popup-group">
+            <label for="edit-category">카테고리</label>
+            <select id="edit-category">
+              <option value="personal">개인</option>
+              <option value="design">디자인</option>
+              <option value="project">프로젝트</option>
+            </select>
+          </div>
+          <div class="edit-popup-priority-group edit-popup-group">
+            <label for="edit-priority">우선순위</label>
+            <select id="edit-priority">
+              <option value="high">높음</option>
+              <option value="medium">보통</option>
+              <option value="low">낮음</option>
+            </select>
+          </div>
+          <div class="edit-popup-progress-group edit-popup-group">
+            <label for="edit-progress">진행상태</label>
+            <select id="edit-progress">
+              <option value="upcoming">진행 예정</option>
+              <option value="in-progress">진행 중</option>
+              <option value="completed">완료</option>
+            </select>
+          </div>
+          <div class="edit-popup-footer">
+            <button type="button" class="edit-task-delete">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3 5.25H15M6.75 5.25V3H11.25V5.25M13.5 5.25L12.75 15H5.25L4.5 5.25"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#9A4735"
+                />
+                <path
+                  d="M7.5 8.25V12M10.5 8.25V12"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#9A4735"
+                />
+              </svg>
+              삭제
+            </button>
+            <div>
+              <button type="button" class="edit-task-cancel">취소</button>
+              <button type="submit" class="edit-task-save">저장하기</button>
+            </div>
           </div>
         </form>
       </article>

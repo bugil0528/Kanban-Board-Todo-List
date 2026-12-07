@@ -3,6 +3,10 @@ const inProgressLength = document.querySelector(".in-progress-length");
 const completedLength = document.querySelector(".completed-length");
 const completedPercent = document.querySelector(".completed-percent");
 
+const editPopup = document.querySelector(".edit-popup-backdrop");
+const editClose = document.querySelector(".edit-close");
+const editCancel = document.querySelector(".edit-task-cancel");
+
 function render() {
   // 전체 Todo 데이터 가져오기
   const todos = state.todos;
@@ -53,7 +57,7 @@ function render() {
     /*=카드 헤더 버튼부분 생성=*/
     const actions = document.createElement("div");
     actions.classList.add("task-actions");
-    // 생성 버튼
+    // 수정 버튼
     const btnEdit = document.createElement("button");
     btnEdit.classList.add("action-btn", "action-btn--edit");
     btnEdit.type = "button";
@@ -79,6 +83,11 @@ function render() {
                           stroke="#6E776F"
                         />
                       </svg>`;
+    //수정창 열기
+    btnEdit.addEventListener("click", function () {
+      editPopup.classList.add("on");
+    });
+
     // 삭제 버튼
     const btnDelete = document.createElement("button");
     btnDelete.classList.add("action-btn", "action-btn--delete");

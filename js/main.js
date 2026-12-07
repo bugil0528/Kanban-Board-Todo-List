@@ -137,3 +137,27 @@ function deleteTodo(todoId) {
   saveTodos();
   render();
 }
+// 닫기 버튼 클릭 시 팝업 닫기
+if (editClose && editPopup) {
+  editClose.addEventListener("click", function () {
+    editPopup.classList.remove("on");
+    form.reset();
+  });
+}
+// 팝업창 바깥 클릭 시 닫기
+if (modal) {
+  editPopup.addEventListener("click", function (e) {
+    // 클릭한 위치가 팝업 바깥 영역인지 확인
+    if (e.target === editPopup) {
+      editPopup.classList.remove("on");
+      form.reset();
+    }
+  });
+}
+// 취소 버튼 클릭 시 닫기
+if (editCancel) {
+  editCancel.addEventListener("click", function () {
+    editPopup.classList.remove("on");
+    form.reset();
+  });
+}
