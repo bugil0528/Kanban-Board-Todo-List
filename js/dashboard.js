@@ -2,6 +2,10 @@
    대시보드 상단 영역 시작
    ================================================== */
 
+   /* ---------- 할 일 상태 값 ---------- */
+const STATUS_IN_PROGRESS = "inProgress";
+const STATUS_DONE = "done";
+
 /* ---------- 요소 찾기 ---------- */
 const widgetEditBtn = document.querySelector("#widget-edit-btn");
 const widgetModal = document.querySelector("#widget-modal");
@@ -11,14 +15,19 @@ const cheerRefreshBtn = document.querySelector("#cheer-refresh-btn");
 const cheerQuoteText = document.querySelector("#cheer-quote-text");
 const cheerQuoteAuthor = document.querySelector("#cheer-quote-author");
 
+const statTotal = document.querySelector("#stat-total");
+const statProgress = document.querySelector("#stat-progress");
+const statDone = document.querySelector("#stat-done");
+const statRate = document.querySelector("#stat-rate");
+const progressFill = document.querySelector("#progress-fill");
 
 /* ---------- 위젯 편집 모달 ---------- */
-// 위젯 편집 버튼 누르면 모달 열기
+// 위젯 편집 버튼 
 widgetEditBtn.addEventListener("click", () => {
   widgetModal.showModal();
 });
 
-// × 버튼 누르면 모달 닫기
+// 모달 닫기
 widgetCloseBtn.addEventListener("click", () => {
   widgetModal.close();
 });
@@ -52,6 +61,25 @@ function showRandomCheer() {
 // 새로고침 버튼 누르면 메시지 바꾸기
 cheerRefreshBtn.addEventListener("click", showRandomCheer);
 
+/* ---------- 할 일 통계 ---------- */
+// 전체 할 일 기준으로 통계 4칸과 프로그레스바 표시
+function renderStats() {
+  const todos = state.todos;
+
+  const total = todos.length;
+  const progressCount = todos.filter((todo) => todo.status === STATUS_IN_PROGRESS).length;
+  const doneCount = todos.filter((todo) => todo.status === STATUS_DONE).length;
+
+  const rate = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+  statTotal.textContent = total;
+  statProgress.textContent = progressCount;
+  statDone.textContent = doneCount;
+  statRate.textContent = `${rate}%`;
+  progressFill.style.width = `${rate}%`;
+}
+
+renderStats();
 /* ==================================================
    대시보드 상단 영역 끝
    ================================================== */
