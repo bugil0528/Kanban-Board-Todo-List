@@ -2257,13 +2257,24 @@ body.dark-mode .taskboard-header-title h2 {
   transform: translate(-50%, -50%);
   width: 100px;
   height: 100px;
-  display: none;
+  display: block; /*none;*/
 }
 
 .journey-image .starlit-img {
   display: none;
 }
-
+/* 진행률 발자국 */
+.footprint-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.footprint-track img {
+  position: absolute;
+  width: 30px;
+  height: 27px;
+  object-fit: contain;
+}
 /* 오늘의 여정 상단 글씨 */
 .journey-top {
   position: absolute;
@@ -2401,7 +2412,7 @@ body.dark-mode .taskboard-header-title h2 {
   align-items: baseline;
   color: #6e776f;
 }
-.calendar-days h4 {
+.calendar-date h4 {
   font-size: 20px;
   font-family: Georgia;
   font-weight: 700;
