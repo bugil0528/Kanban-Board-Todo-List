@@ -84,7 +84,7 @@ form.addEventListener("submit", (event) => {
       progressSelect.value,
     ),
   );
-
+  modal.classList.remove("task-popup-on");
   form.reset();
 
   render();
