@@ -1,7 +1,8 @@
-const todoLength = document.querySelector(".todo-length");
-const inProgressLength = document.querySelector(".in-progress-length");
-const completedLength = document.querySelector(".completed-length");
-const completedPercent = document.querySelector(".completed-percent");
+const todoLength = document.querySelectorAll(".todo-length");
+const upcomingLength = document.querySelector(".upcoming-length");
+const inProgressLength = document.querySelectorAll(".in-progress-length");
+const completedLength = document.querySelectorAll(".completed-length");
+const completedPercent = document.querySelectorAll(".completed-percent");
 
 const editPopup = document.querySelector(".edit-popup-backdrop");
 const editClose = document.querySelector(".edit-close");
@@ -82,10 +83,51 @@ function renderJourney() {
   floorCompletedCount.textContent = completedCount;
   floorTotalCount.textContent = totalCount;
 }
+// 필터 요소
+const filterButton = document.querySelector("#filter-button");
+const filterPopup = document.querySelector("#taskboard-filter-popup");
+const filterForm = document.querySelector(".taskboard-filter-popup");
+const filterPriority = document.querySelector("#filter-priority");
+const filterCategory = document.querySelector("#filter-category");
+const filterStatus = document.querySelector("#filter-status");
+const filterCount = document.querySelector(".taskboard-filter-popup-footer p");
+// 필터 조건이 없을때 요소
+const filterNone = document.querySelector(".taskboard-filter-none");
 
 function render() {
   // 전체 Todo 데이터 가져오기
-  const todos = state.todos;
+  let todos = state.todos;
+  // 검색어나 필터가 있을때 Todo 데이터 가져오기
+  todos = todos.filter((todo) => {
+    // 검색어 조건
+    const searchCondition =
+      !state.search ||
+      todo.title.toLowerCase().includes(state.search.toLowerCase()) ||
+      todo.content.toLowerCase().includes(state.search.toLowerCase());
+
+    // 우선순위 조건
+    const priorityCondition =
+      state.filters.priority === "all" ||
+      todo.priority === state.filters.priority;
+
+    // 카테고리 조건
+    const categoryCondition =
+      state.filters.category === "all" ||
+      todo.category === state.filters.category;
+
+    // 상태 조건
+    const statusCondition =
+      state.filters.status === "all" || todo.status === state.filters.status;
+
+    // 모든 조건을 만족하는 Todo만 반환
+    return (
+      searchCondition &&
+      priorityCondition &&
+      categoryCondition &&
+      statusCondition
+    );
+  });
+
   // Todo 목록이 없는 페이지에서는 오늘의 여정만 업데이트
   if (!upcomingList || !inProgressList || !completedList) {
     renderJourney();
@@ -95,6 +137,18 @@ function render() {
   upcomingList.replaceChildren();
   inProgressList.replaceChildren();
   completedList.replaceChildren();
+  // 검색 및 필터 결과가 없을 때
+  const hasCondition =
+    state.search ||
+    state.filters.priority !== "all" ||
+    state.filters.category !== "all" ||
+    state.filters.status !== "all";
+
+  filterNone.style.display =
+    todos.length === 0 && hasCondition ? "flex" : "none";
+
+  // 필터 팝업에 검색 결과 개수 표시
+  filterCount.textContent = `${todos.length}개의 할 일`;
   // Todo 배열을 HTML 요소 배열로 변환
   const items = todos.map((todo) => {
     // li 생성
@@ -138,7 +192,7 @@ function render() {
     /*=카드 헤더 버튼부분 생성=*/
     const actions = document.createElement("div");
     actions.classList.add("task-actions");
-    // 수정 버튼
+    // 생성 버튼
     const btnEdit = document.createElement("button");
     btnEdit.classList.add("action-btn", "action-btn--edit");
     btnEdit.type = "button";
@@ -164,9 +218,10 @@ function render() {
                           stroke="#6E776F"
                         />
                       </svg>`;
-    //수정창 열기
+
+    //수정 버튼 클릭
     btnEdit.addEventListener("click", function () {
-      editPopup.classList.add("on");
+      openEditPopup(todo.id);
     });
 
     // 삭제 버튼
@@ -274,6 +329,11 @@ function render() {
     dateContainar.append(dueDate);
     meta.append(categoryBadge, dateContainar);
 
+    /*=생성,수정,완료 날짜=*/
+    const activeDate = document.createElement("p");
+    activeDate.classList.add("active-date");
+    activeDate.textContent = todo.activeDate;
+
     /*=푸터 셀렉트=*/
     const footerSelect = document.createElement("select");
     footerSelect.classList.add("status-select");
@@ -291,7 +351,7 @@ function render() {
     optionCompleted.value = "completed";
 
     footerSelect.append(optionUpcoming, optionProgress, optionCompleted);
-    cardFooter.append(meta, footerSelect);
+    cardFooter.append(meta, activeDate, footerSelect);
 
     footerSelect.value = todo.status;
 
@@ -300,6 +360,8 @@ function render() {
 
     footerSelect.addEventListener("change", () => {
       todo.status = footerSelect.value;
+      todo.activeDate = getActiveDateText(todo.status) + " " + todayText;
+      saveTodos();
       render();
     });
 
@@ -315,13 +377,26 @@ function render() {
   const totalLength = todos.length;
   const completedLeng = completedList.querySelectorAll("li").length;
 
-  todoLength.textContent = totalLength;
-  inProgressLength.textContent = inProgressList.querySelectorAll("li").length;
-  completedLength.textContent = completedLeng;
+  upcomingLength.textContent = upcomingList.querySelectorAll("li").length;
+
+  todoLength.forEach((element) => {
+    element.textContent = totalLength;
+  });
+
+  inProgressLength.forEach((element) => {
+    element.textContent = inProgressList.querySelectorAll("li").length;
+  });
+
+  completedLength.forEach((element) => {
+    element.textContent = completedLeng;
+  });
 
   const completedPercen =
     totalLength === 0 ? 0 : (completedLeng / totalLength) * 100;
-  completedPercent.textContent = `${Math.round(completedPercen)}%`;
+
+  completedPercent.forEach((element) => {
+    element.textContent = `${Math.round(completedPercen)}%`;
   
  renderJourney();
+  });
 }

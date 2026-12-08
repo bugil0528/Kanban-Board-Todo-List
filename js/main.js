@@ -138,26 +138,147 @@ function deleteTodo(todoId) {
   render();
 }
 // 닫기 버튼 클릭 시 팝업 닫기
-if (editClose && editPopup) {
-  editClose.addEventListener("click", function () {
-    editPopup.classList.remove("on");
-    form.reset();
-  });
+function closeEditPopup() {
+  editPopup.classList.remove("on");
+  editForm.reset();
+  editTodoId = null;
 }
-// 팝업창 바깥 클릭 시 닫기
-if (modal) {
-  editPopup.addEventListener("click", function (e) {
-    // 클릭한 위치가 팝업 바깥 영역인지 확인
-    if (e.target === editPopup) {
-      editPopup.classList.remove("on");
-      form.reset();
+// 닫기 버튼
+if (editClose && editPopup) {
+  editClose.addEventListener("click", closeEditPopup);
+}
+
+// 바깥 영역 클릭
+if (editPopup) {
+  editPopup.addEventListener("click", (event) => {
+    if (event.target === editPopup) {
+      closeEditPopup();
     }
   });
 }
-// 취소 버튼 클릭 시 닫기
-if (editCancel) {
-  editCancel.addEventListener("click", function () {
+
+// 취소 버튼
+if (editCancel && editPopup) {
+  editCancel.addEventListener("click", closeEditPopup);
+}
+// 수정 폼 요소 선택
+const editForm = document.querySelector("#edit-form");
+const editTitle = document.querySelector("#edit-title");
+const editContent = document.querySelector("#edit-content");
+const editCategory = document.querySelector("#edit-category");
+const editPriority = document.querySelector("#edit-priority");
+const editProgress = document.querySelector("#edit-progress");
+
+let editTodoId = null;
+
+// 수정 팝업 열기
+function openEditPopup(todoId) {
+  const todo = state.todos.find((todo) => todo.id === todoId);
+
+  if (!todo) return;
+
+  editTodoId = todoId;
+
+  editTitle.value = todo.title;
+  editContent.value = todo.content;
+  editCategory.value = todo.category;
+  editPriority.value = todo.priority;
+  editProgress.value = todo.status;
+
+  editPopup.classList.add("on");
+}
+if (editForm) {
+  editForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const title = editTitle.value.trim();
+
+    if (!title) return;
+
+    const index = state.todos.findIndex((todo) => todo.id === editTodoId);
+
+    if (index === -1) return;
+
+    // map으로 Todo 수정
+    state.todos = state.todos.map((todo) => {
+      if (todo.id === editTodoId) {
+        return {
+          ...todo,
+          title: title,
+          content: editContent.value.trim(),
+          category: editCategory.value,
+          priority: editPriority.value,
+          updatedAt: todayText,
+          activeDate: getActiveDateText(editProgress.value) + " " + todayText,
+          status: editProgress.value,
+        };
+      }
+
+      return todo;
+    });
+
+    saveTodos();
+    render();
+
+    // 팝업 닫기
     editPopup.classList.remove("on");
-    form.reset();
+    editTodoId = null;
   });
 }
+function getActiveDateText(status) {
+  if (status === "completed") {
+    return "완료";
+  } else {
+    return "수정";
+  }
+}
+/* 검색 */
+const searchForm = document.querySelector(".taskboard-toolbar-search");
+const searchInput = document.querySelector(".taskboard-toolbar-search-input");
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  state.search = searchInput.value.trim();
+
+  render();
+});
+// 검색 조건 초기화
+const filterReset = document.querySelector(".filter-none-reset-brt");
+
+filterReset.addEventListener("click", () => {
+  state.filters = {
+    priority: "all",
+    category: "all",
+    status: "all",
+  };
+
+  state.search = "";
+  searchInput.value = "";
+
+  filterPriority.value = "all";
+  filterCategory.value = "all";
+  filterStatus.value = "all";
+
+  render();
+});
+// 필터 팝업창 띄우기
+filterButton.addEventListener("click", () => {
+  filterPopup.hidden = !filterPopup.hidden;
+
+  filterButton.classList.toggle("active", !filterPopup.hidden);
+});
+// 필터 적용 버튼
+filterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  state.filters.priority = filterPriority.value;
+  state.filters.category = filterCategory.value;
+  state.filters.status = filterStatus.value;
+
+  render();
+
+  // 필터 적용 후 팝업 닫기
+  filterPopup.hidden = true;
+  filterButton.classList.remove("active");
+});
