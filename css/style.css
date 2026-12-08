@@ -1163,6 +1163,12 @@ body.dark-mode .new-task svg path {
 
 .widget-chip {
   display: flex;
+  align-items: center;
+  height: 34px;
+  border: 1px solid #dfe3d8;
+  border-radius: 7px;
+  background-color: #ffffff;
+  flex-shrink: 0;
 }
 
 .widget-chip-label {
@@ -1176,6 +1182,7 @@ body.dark-mode .new-task svg path {
   font-weight: 700;
   color: #1f3027;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .widget-chip-check {
