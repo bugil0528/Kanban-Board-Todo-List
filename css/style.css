@@ -2320,6 +2320,13 @@ body.dark-mode .taskboard-header-title h2 {
 .journey-image .starlit-img {
   display: none;
 }
+/* 별빛일때 오늘의 여정 배경변경 */
+body.dark-mode .journey-image .sunlit-img{
+  display: none;
+}
+body.dark-mode .journey-image .starlit-img {
+  display: block
+}
 /* 진행률 발자국 */
 .footprint-track {
   position: absolute;
