@@ -355,3 +355,171 @@ if (sortSelect) {
 }
 
 sortTodos();
+/* 상세보기 팝업 요소 선택 */
+const viewDetailsPopup = document.querySelector(".view-details-popup-backdrop");
+const viewDetailsClose = document.querySelector(".view-details-close");
+const detailPriority = document.querySelector(
+  ".view-details-popup-status p:nth-child(1)",
+);
+const detailCategory = document.querySelector(
+  ".view-details-popup-status p:nth-child(2)",
+);
+const detailStatus = document.querySelector(
+  ".view-details-popup-status p:nth-child(3)",
+);
+const detailTitle = document.querySelector(".view-details-popup-title p");
+const detailContent = document.querySelector(".view-details-popup-content p");
+// 현재 상세보기 중인 Todo ID
+let selectedDetailTodoId = null;
+/* 상세보기 팝업 열기 */
+function openViewDetails(todoId) {
+  const todo = state.todos.find((todo) => todo.id === todoId);
+
+  if (!todo) return;
+
+  selectedDetailTodoId = todoId;
+
+  // 중요도 표시 연결
+  const priorityText = {
+    high: "높음",
+    medium: "보통",
+    low: "낮음",
+  };
+
+  detailPriority.classList.add(`priority-badge--${todo.priority}`);
+  detailPriority.textContent = priorityText[todo.priority] || todo.priority;
+
+  // 카테고리 표시 연결
+  const categoryText = {
+    personal: "개인",
+    design: "디자인",
+    project: "프로젝트",
+  };
+
+  detailCategory.textContent = categoryText[todo.category] || todo.category;
+
+  // 진행 상태 표시 연결
+  const statusText = {
+    upcoming: "진행 예정",
+    "in-progress": "진행중",
+    completed: "완료",
+  };
+
+  detailStatus.textContent = statusText[todo.status] || todo.status;
+
+  // 제목과 상세 내용 연결
+  detailTitle.textContent = todo.title;
+  detailContent.textContent = todo.content;
+
+  // 팝업 열기 클래스 부여
+  viewDetailsPopup.classList.add("on");
+}
+/* Todo 카드 클릭 시 상세보기 */
+const todoBoard = document.querySelector(".taskboard-todolists");
+
+if (todoBoard) {
+  todoBoard.addEventListener("click", (event) => {
+    // 수정, 삭제, 체크박스, 셀렉트 클릭은 제외하고 선택 되게
+    if (event.target.closest(".task-actions, .task-select, .status-select")) {
+      return;
+    }
+
+    // 클릭한 카드 찾기
+    const card = event.target.closest(".task-card");
+
+    if (!card) return;
+
+    // 카드가 속한 li 찾기
+    const item = card.closest(".task-item");
+
+    if (!item) return;
+
+    // li의 데이터 id 가져오기
+    const todoId = Number(item.dataset.id);
+
+    // 상세보기 팝업 열기
+    openViewDetails(todoId);
+  });
+}
+/* 상세보기 팝업 닫기 */
+function closeViewDetails() {
+  viewDetailsPopup.classList.remove("on");
+  selectedDetailTodoId = null;
+}
+
+// 닫기 버튼
+viewDetailsClose.addEventListener("click", closeViewDetails);
+
+// 팝업 바깥 클릭
+viewDetailsPopup.addEventListener("click", (event) => {
+  if (event.target === viewDetailsPopup) {
+    closeViewDetails();
+  }
+});
+// 상세보기 팝업 버튼
+const detailDeleteBtn = document.querySelector(".view-details-btn-delete");
+const detailEditBtn = document.querySelector(".view-details-btn-edit");
+const detailCompletedBtn = document.querySelector(
+  ".view-details-btn-completed",
+);
+/* 상세보기에서 Todo 삭제 */
+if (detailDeleteBtn) {
+  detailDeleteBtn.addEventListener("click", () => {
+    if (selectedDetailTodoId === null) return;
+
+    const isDelete = confirm("정말 삭제하시겠습니까?");
+
+    if (!isDelete) return;
+
+    // 기존 삭제 함수 실행
+    deleteTodo(selectedDetailTodoId);
+
+    // 상세보기 팝업 닫기
+    closeViewDetails();
+  });
+}
+/* 상세보기에서 Todo 수정 */
+if (detailEditBtn) {
+  detailEditBtn.addEventListener("click", () => {
+    if (selectedDetailTodoId === null) return;
+
+    // 현재 Todo ID 임시 저장
+    const todoId = selectedDetailTodoId;
+
+    // 상세보기 팝업 닫기
+    closeViewDetails();
+
+    // 기존 수정 팝업 열기
+    openEditPopup(todoId);
+  });
+}
+/* 상세보기에서 Todo 완료 */
+if (detailCompletedBtn) {
+  detailCompletedBtn.addEventListener("click", () => {
+    if (selectedDetailTodoId === null) return;
+
+    // 해당 Todo 찾기
+    const todo = state.todos.find((todo) => todo.id === selectedDetailTodoId);
+
+    if (!todo) return;
+
+    // 이미 완료된 Todo인지 확인
+    if (todo.status === "completed") {
+      alert("이미 완료된 할 일입니다.");
+      return;
+    }
+
+    // 상태 변경
+    todo.status = "completed";
+
+    // 완료 날짜 업데이트
+    todo.activeDate = getActiveDateText(todo.status) + " " + todayText;
+
+    // 저장 및 화면 갱신
+    saveTodos();
+    render();
+
+    // 상세보기 팝업 닫기
+    closeViewDetails();
+  });
+}
