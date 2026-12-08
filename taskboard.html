@@ -515,12 +515,16 @@
           />
         </form>
         <div class="taskboard-toolbar-buttons">
-          <button class="taskboard-toolbar-button">
+          <button class="taskboard-toolbar-button" type="button">
             <div class="taskboard-toolbar-button-check"></div>
             <span>전체 선택</span>
           </button>
           <div class="taskboard-toolbar-button-filter-container">
-            <button class="taskboard-toolbar-button" id="filter-button">
+            <button
+              class="taskboard-toolbar-button"
+              id="filter-button"
+              type="button"
+            >
               <svg
                 width="17"
                 height="17"
@@ -699,19 +703,7 @@
               </div>
             </form>
           </div>
-          <script>
-            const filterButton = document.querySelector("#filter-button");
-            const filterPopup = document.querySelector(
-              "#taskboard-filter-popup",
-            );
-
-            filterButton.addEventListener("click", () => {
-              filterPopup.hidden = !filterPopup.hidden;
-
-              filterButton.classList.toggle("active", !filterPopup.hidden);
-            });
-          </script>
-          <button class="taskboard-toolbar-button">
+          <button class="taskboard-toolbar-button" type="button">
             <svg
               width="18"
               height="18"
@@ -751,7 +743,7 @@
               />
             </svg>
           </button>
-          <button class="taskboard-toolbar-button">
+          <button class="taskboard-toolbar-button" type="button">
             <svg
               width="12"
               height="13"

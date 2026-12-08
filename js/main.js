@@ -141,7 +141,7 @@ function deleteTodo(todoId) {
 function closeEditPopup() {
   editPopup.classList.remove("on");
   editForm.reset();
-  editingTodoId = null;
+  editTodoId = null;
 }
 // 닫기 버튼
 if (editClose && editPopup) {
@@ -222,7 +222,7 @@ if (editForm) {
 
     // 팝업 닫기
     editPopup.classList.remove("on");
-    editingTodoId = null;
+    editTodoId = null;
   });
 }
 function getActiveDateText(status) {
@@ -247,8 +247,38 @@ searchForm.addEventListener("submit", (event) => {
 const filterReset = document.querySelector(".filter-none-reset-brt");
 
 filterReset.addEventListener("click", () => {
+  state.filters = {
+    priority: "all",
+    category: "all",
+    status: "all",
+  };
+
   state.search = "";
   searchInput.value = "";
 
+  filterPriority.value = "all";
+  filterCategory.value = "all";
+  filterStatus.value = "all";
+
   render();
+});
+// 필터 팝업창 띄우기
+filterButton.addEventListener("click", () => {
+  filterPopup.hidden = !filterPopup.hidden;
+
+  filterButton.classList.toggle("active", !filterPopup.hidden);
+});
+// 필터 적용 버튼
+filterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  state.filters.priority = filterPriority.value;
+  state.filters.category = filterCategory.value;
+  state.filters.status = filterStatus.value;
+
+  render();
+
+  // 필터 적용 후 팝업 닫기
+  filterPopup.hidden = true;
+  filterButton.classList.remove("active");
 });
