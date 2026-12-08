@@ -2317,16 +2317,6 @@ body.dark-mode .taskboard-header-title h2 {
   border-radius: 18px;
 }
 
-.journey-image .sole-img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100px;
-  height: 100px;
-  display: block; /*none;*/
-}
-
 .journey-image .starlit-img {
   display: none;
 }
@@ -2334,18 +2324,26 @@ body.dark-mode .taskboard-header-title h2 {
 .footprint-track {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
 }
+
 .footprint-track img {
   position: absolute;
   width: 30px;
   height: 27px;
   object-fit: contain;
+
+  /* 크림색으로 변경 */
+  filter: brightness(0) saturate(100%)
+    invert(89%) sepia(13%) saturate(650%)
+    hue-rotate(345deg) brightness(101%) contrast(92%);
+  /*-=-=-=-=-=-=-=-  */
 }
 /* 오늘의 여정 상단 글씨 */
 .journey-top {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 18px;
   left: 18px;
   right: 18px;
@@ -2396,6 +2394,7 @@ body.dark-mode .taskboard-header-title h2 {
 
 .journey-floor {
   position: absolute;
+  z-index: 2;
   bottom: 18px;
   left: 0;
   right: 0;
