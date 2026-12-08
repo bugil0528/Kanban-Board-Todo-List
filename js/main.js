@@ -55,6 +55,9 @@ document.addEventListener("DOMContentLoaded", () => {
       body.style.backgroundColor = "#fbfaf6";
     }
     localStorage.setItem("theme", theme);
+    if (typeof renderJourney === "function") {
+  renderJourney();
+}
   }
 
   // 버튼 클릭 이벤트
