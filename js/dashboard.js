@@ -34,7 +34,6 @@ widgetCloseBtn.addEventListener("click", () => {
 });
 
 /* ---------- 위젯 숨기기 / 보이기 ---------- */
-
 // Local Storage에 저장할 때 쓰는 키
 const WIDGET_STORAGE_KEY = "groveboard-widgets";
 
@@ -68,7 +67,7 @@ function saveWidgets(widgets) {
   localStorage.setItem(WIDGET_STORAGE_KEY, JSON.stringify(widgets));
 }
 
-//체크박스 체크 상태 맞추기
+//체크박스와 위젯 표시 맞추기
 function renderWidgets(widgets) {
   widgetSelectors.forEach((selector, index) => {
     const widget = document.querySelector(selector);
@@ -210,7 +209,7 @@ function showRandomCheer() {
 cheerRefreshBtn.addEventListener("click", showRandomCheer);
 
 /* ---------- 할 일 통계 ---------- */
-// 전체 할 일 기준으로 통계와 프로그레스바 표시
+// 통계와 프로그레스바 표시
 function renderStats() {
   const todos = state.todos;
 
