@@ -15,7 +15,7 @@ const floorTotalCount = document.querySelector(".floor-total-count");
 // 발자국 영역 선택
 const footprintTrack = document.querySelector(".footprint-track");
 const journeyPercentText = document.querySelector(
-  ".journey .completed-percent"
+  ".journey .completed-percent",
 );
 
 // 진행률에 따른 발자국 추가
@@ -78,13 +78,11 @@ function renderJourney() {
   const totalCount = state.todos.length;
 
   const completedCount = state.todos.filter(
-    (todo) => todo.status === "completed"
+    (todo) => todo.status === "completed",
   ).length;
 
   const completedPercent =
-    totalCount === 0
-      ? 0
-      : Math.round((completedCount / totalCount) * 100);
+    totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
 
   const footprintCount = Math.floor(completedPercent / 10);
 
