@@ -1874,6 +1874,49 @@ body.dark-mode .taskboard-header-title h2 {
   gap: 7px;
   padding: 0 15px;
 }
+/*검색이나 필터 조건이 존재하지 않을때 화면*/
+.taskboard-filter-none {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--border-outline);
+  border-radius: 12px;
+  padding: 36px 0;
+  gap: 17px;
+}
+.taskboard-filter-none > article {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.taskboard-filter-none > button {
+  background-color: var(--white);
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-outline);
+}
+/*검색이나 필터 조건이 존재하지 않을때 글씨*/
+.filter-none-title {
+  color: var(--deep-text-color);
+  font-size: 15px;
+  font-weight: 700;
+}
+.filter-none-text {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 400;
+}
+.taskboard-filter-none > button {
+  color: var(--deep-text-color);
+  font-size: 14px;
+  font-weight: 700;
+}
+/*투두리스트*/
 .taskboard-todolists {
   display: flex;
   width: 100%;

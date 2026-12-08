@@ -485,7 +485,7 @@
         </article>
       </section>
       <div class="taskboard-toolbar">
-        <div class="taskboard-toolbar-search">
+        <form class="taskboard-toolbar-search">
           <svg
             width="18"
             height="18"
@@ -513,7 +513,7 @@
             placeholder="제목 또는 상세 내용 검색"
             class="taskboard-toolbar-search-input"
           />
-        </div>
+        </form>
         <div class="taskboard-toolbar-buttons">
           <button class="taskboard-toolbar-button">
             <div class="taskboard-toolbar-button-check"></div>
@@ -794,6 +794,25 @@
           </svg>
           <span>선택 항목 완료</span>
         </button>
+      </div>
+      <div class="taskboard-filter-none">
+        <svg
+          width="24"
+          height="22"
+          viewBox="0 0 24 22"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M16.32 15.394L2.69799 15.3443L0.963497 12.8671L11.8467 12.8863L7.29362 6.38384L20.8675 6.36475L22.602 8.84187L11.7188 8.82273L16.32 15.394Z"
+            fill="#628A61"
+          />
+        </svg>
+        <article>
+          <p class="filter-none-title">조건에 맞는 할 일이 없어요.</p>
+          <p class="filter-none-text">검색어나 필터 조건을 바꿔보세요.</p>
+        </article>
+        <button type="button" class="filter-none-reset-brt">조건 초기화</button>
       </div>
       <div class="taskboard-todolists">
         <article class="taskboard-todolist-one">

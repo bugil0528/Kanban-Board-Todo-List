@@ -8,13 +8,28 @@ const editPopup = document.querySelector(".edit-popup-backdrop");
 const editClose = document.querySelector(".edit-close");
 const editCancel = document.querySelector(".edit-task-cancel");
 
+const filterNone = document.querySelector(".taskboard-filter-none");
+
 function render() {
   // 전체 Todo 데이터 가져오기
-  const todos = state.todos;
+  let todos = state.todos;
+  // 검색어가 있을때 Todo 데이터 가져오기
+  if (state.search) {
+    todos = todos.filter((todo) =>
+      todo.title.toLowerCase().includes(state.search.toLowerCase()),
+    );
+  }
   // 할일 목록 비우기
   upcomingList.replaceChildren();
   inProgressList.replaceChildren();
   completedList.replaceChildren();
+  // 검색 결과가 없을 때
+  if (todos.length === 0 && state.search) {
+    filterNone.style.display = "flex";
+    return;
+  } else {
+    filterNone.style.display = "none";
+  }
   // Todo 배열을 HTML 요소 배열로 변환
   const items = todos.map((todo) => {
     // li 생성
