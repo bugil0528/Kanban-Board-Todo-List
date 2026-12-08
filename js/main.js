@@ -232,3 +232,23 @@ function getActiveDateText(status) {
     return "수정";
   }
 }
+/* 검색 */
+const searchForm = document.querySelector(".taskboard-toolbar-search");
+const searchInput = document.querySelector(".taskboard-toolbar-search-input");
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  state.search = searchInput.value.trim();
+
+  render();
+});
+// 검색 조건 초기화
+const filterReset = document.querySelector(".filter-none-reset-brt");
+
+filterReset.addEventListener("click", () => {
+  state.search = "";
+  searchInput.value = "";
+
+  render();
+});
