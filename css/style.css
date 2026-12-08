@@ -2452,8 +2452,6 @@ body.dark-mode .taskboard-header-title h2 {
 /* 오늘의 여정 */
 .journey {
   position: relative;
-  width: 296.5px;
-  height: 350px;
 }
 
 /* 배경이미지 */
@@ -3118,4 +3116,55 @@ body.dark-mode .calendar-day.selected {
     padding-left: 12px;
     border-left: 1px solid var(--border-outline);
   }
+}
+/* -=-=-=-=-=-=-=-=- 대시보드 하단 반응형 -=-=-=-=-=-=-=-=-= */
+/* 모바일 */
+@media (max-width: 767px) {
+  .main-content {
+    grid-template-columns: minmax(0,1fr);
+    gap: 17px;
+  }
+  
+  .journey {
+    width: 100%;
+    height: 350px;
+  }
+
+  .calendar{
+    width: 100%;
+    min-height: 350px;
+  }
+
+  .today-todo {
+    grid-column: auto;
+    width: 100%;
+    min-height: 350px;
+  }
+
+}
+
+/* 태블릿 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main-content {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 17px;
+  }
+
+  .journey {
+    width: 100%;
+    height: 350px;
+  }
+
+  .calendar {
+    width: 100%;
+    height: 350px;
+  }
+
+  .today-todo {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 350px;
+  }
+
+
 }
