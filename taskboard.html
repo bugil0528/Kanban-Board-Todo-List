@@ -1161,6 +1161,125 @@
           </ul>
         </article>
       </div>
+      <!--상세보기 팝업-->
+      <div class="view-details-popup-backdrop">
+        <article class="view-details-popup">
+          <div class="view-details-popup-header">
+            <div class="view-details-popup-header-text">
+              <span>TASK DETAILS</span>
+              <h3>할 일 상세</h3>
+            </div>
+            <button class="view-details-close">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4.5 4.5L13.5 13.5"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+                <path
+                  d="M13.5 4.5L4.5 13.5"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#6E776F"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="view-details-popup-status">
+            <p class="priority-badge--medium">보통</p>
+            <p class="category-badge">디자인</p>
+            <p class="status-badge">진행중</p>
+          </div>
+          <div class="view-details-popup-title"><p>타이틀</p></div>
+          <div class="view-details-popup-content"><p>상세 내용</p></div>
+          <div class="view-details-popup-footer">
+            <button type="button" class="view-details-btn-delete">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3 5.25H15M6.75 5.25V3H11.25V5.25M13.5 5.25L12.75 15H5.25L4.5 5.25"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#9A4735"
+                />
+                <path
+                  d="M7.5 8.25V12M10.5 8.25V12"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#9A4735"
+                />
+              </svg>
+              <span>삭제하기</span>
+            </button>
+            <button type="button" class="view-details-btn-edit">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 15H15.75"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#1F3027"
+                />
+                <path
+                  d="M12.375 2.625L15.375 5.625L6.75 14.25L3 15L3.75 11.25L12.375 2.625Z"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="#1F3027"
+                />
+              </svg>
+              <span>수정</span>
+            </button>
+            <button type="button" class="view-details-btn-completed">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3.75 15.75V3"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="white"
+                />
+                <path
+                  d="M3.75 3.75H12L10.5 6.75L12 9.75H3.75"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke="white"
+                />
+              </svg>
+              <span>완료하기</span>
+            </button>
+          </div>
+        </article>
+      </div>
     </main>
   </body>
 </html>
