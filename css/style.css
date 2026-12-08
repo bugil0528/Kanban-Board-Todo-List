@@ -2671,7 +2671,7 @@ body.dark-mode .journey-image .starlit-img {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 32px;
+  height: 34px;
   font-family: "Inter";
   font-size: 8px;
   color: #1f3027;
@@ -2682,7 +2682,7 @@ body.dark-mode .journey-image .starlit-img {
 .calendar-day.selected {
   background-color: #9c6746;
   color: #ffffff;
-  border-radius: 50%;
+  border-radius: 20%;
 }
 /* 지금 할 일 */
 .today-todo {
