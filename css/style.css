@@ -2679,10 +2679,12 @@ body.dark-mode .journey-image .starlit-img {
 .calendar-day.other-month {
   color: #c5ccc5;
 }
-.calendar-day.selected {
+
+.calendar-day.today {
   background-color: #9c6746;
-  color: #ffffff;
+  color: #FFFFFF;
   border-radius: 20%;
+  font-weight: 700;
 }
 /* 지금 할 일 */
 .today-todo {
