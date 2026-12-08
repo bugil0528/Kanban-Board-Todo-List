@@ -703,7 +703,7 @@
               </div>
             </form>
           </div>
-          <button class="taskboard-toolbar-button" type="button">
+          <label for="todo-sort" class="taskboard-toolbar-button">
             <svg
               width="18"
               height="18"
@@ -726,24 +726,16 @@
                 stroke="#6E776F"
               />
             </svg>
-            <span>정렬</span>
-            <svg
-              width="8"
-              height="5"
-              viewBox="0 0 8 5"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.48706 0.487549L3.73706 3.73755L6.98706 0.487549"
-                stroke-width="0.975"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke="#6E776F"
-              />
-            </svg>
-          </button>
-          <button class="taskboard-toolbar-button" type="button">
+            <select id="todo-sort">
+              <option value="due">등록일</option>
+              <option value="title">제목</option>
+              <option value="priority">우선순위</option>
+            </select>
+          </label>
+          <button
+            class="taskboard-toolbar-button sort-direction-button"
+            type="button"
+          >
             <svg
               width="12"
               height="13"
