@@ -231,3 +231,127 @@ renderStats();
    대시보드 상단 영역 끝
    ================================================== */
 /* 대시보드 하단영역 시작 */
+/* ---------- 지금 할 일 ---------- */
+// 목록에 넣을ul 
+const todayTodoList = document.querySelector(".today-todo .todo-list");
+
+const todayStatusText = {
+  "in-progress": "진행 중",
+  upcoming: "진행 예정",
+};
+const todayPriorityText = {
+  high: "높음",
+  medium: "보통",
+  low: "낮음",
+};
+const todayCategoryText = {
+  personal: "개인",
+  design: "디자인",
+  project: "프로젝트",
+};
+
+// 진행 중 → 진행 예정 순서로 3개 고르기
+function getTodayTodos() {
+  const inProgress = state.todos.filter((todo) => todo.status === STATUS_IN_PROGRESS);
+  const upcoming = state.todos.filter((todo) => todo.status === STATUS_UPCOMING);
+
+  return [...inProgress, ...upcoming].slice(0, 3);
+}
+
+// 할 일 하나로 li 한 줄 만들기
+function createTodayItem(todo) {
+  const li = document.createElement("li");
+  li.classList.add("todo-item");
+
+  // 누르면 할 일 목록 페이지로 이동
+  const link = document.createElement("a");
+  link.href = "taskboard.html";
+
+  // 상태 점 (진행 중 = 갈색, 진행 예정 = 연두)
+  const dot = document.createElement("span");
+  dot.classList.add("todo-dot");
+  dot.classList.add(
+    todo.status === STATUS_IN_PROGRESS ? "todo-dot--progress" : "todo-dot--todo",
+  );
+  dot.ariaHidden = "true"; // 꾸밈용이라 스크린리더는 건너뜀
+
+  // 제목 + 보조 정보
+  const text = document.createElement("div");
+  text.classList.add("todo-text");
+
+  const title = document.createElement("p");
+  title.classList.add("todo-title");
+  title.textContent = todo.title;
+
+  const meta = document.createElement("p");
+  meta.classList.add("todo-meta");
+  const status = todayStatusText[todo.status];
+  const category = todayCategoryText[todo.category] || todo.category;
+  const priority = todayPriorityText[todo.priority] || todo.priority;
+  meta.textContent = `${status} · ${category} · ${priority}`;
+
+  text.append(title, meta);
+
+  // 오른쪽 화살표 아이콘
+  const arrow = document.createElement("span");
+  arrow.classList.add("todo-arrow");
+  arrow.ariaHidden = "true";
+  arrow.innerHTML = `<svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+      <path d="M5.625 11.25L9.375 7.5L5.625 3.75" stroke-width="1.125"
+        stroke-linecap="round" stroke-linejoin="round" stroke="#6E776F" />
+    </svg>`;
+
+  link.append(dot, text, arrow);
+  li.append(link);
+
+  return li;
+}
+
+// 지금 할 일 목록 렌더링
+function renderTodayTodo() {
+  // HTML에 있던 예시 li까지 전부 비우기
+  todayTodoList.replaceChildren();
+
+  const todos = getTodayTodos();
+
+  // 보여줄 할 일이 없을 때
+  if (todos.length === 0) {
+    const empty = document.createElement("li");
+    empty.classList.add("todo-empty");
+    empty.textContent = "지금 할 일이 없어요. 새 할 일을 추가해 보세요!";
+    todayTodoList.append(empty);
+    return;
+  }
+
+  todos.forEach((todo) => {
+    todayTodoList.append(createTodayItem(todo));
+  });
+}
+
+renderTodayTodo();
+
+/* ---------- 지금 할 일: 현재 시각 ---------- */
+const todayNowTime = document.querySelector(".today-now-time");
+const todayNowDate = document.querySelector(".today-now-date");
+
+// 지금 시각과 날짜
+function updateTodayNow() {
+  const now = new Date();
+
+  // 시:분 (한 자리면 앞에 0 붙이기 )
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+
+  // 월 일 (요일)
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  const month = now.getMonth() + 1; // getMonth()는 0부터 시작해서 +1
+  const date = now.getDate();
+  const day = days[now.getDay()]; // getDay()는 0(일)~6(토)
+
+  todayNowTime.textContent = `${hours}:${minutes}`;
+  todayNowDate.textContent = `${month}월 ${date}일 (${day})`;
+}
+
+// 1초마다 다시 표시
+updateTodayNow();
+setInterval(updateTodayNow, 1000);

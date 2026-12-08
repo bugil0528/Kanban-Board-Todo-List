@@ -2687,6 +2687,21 @@ body.dark-mode .today-now-date {
   color: #89978e;
 }
 
+/* 지금 할 일 - 빈 상태 */
+.todo-empty {
+  padding: 20px 12px;
+  border: 1px dashed #dfe3d8;
+  border-radius: 9px;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  color: #6e776f;
+  text-align: center;
+}
+body.dark-mode .todo-empty {
+  border-color: #34443e;
+  color: #89978e;
+}
+
 /* 월간 캘린더 별빛 모드 */
 body.dark-mode .calendar {
   background: #1b2926;
