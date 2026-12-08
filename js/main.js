@@ -282,3 +282,76 @@ filterForm.addEventListener("submit", (event) => {
   filterPopup.hidden = true;
   filterButton.classList.remove("active");
 });
+/* 정렬 */
+//정렬 요소
+const sortSelect = document.querySelector("#todo-sort");
+const sortDirectionButton = document.querySelector(".sort-direction-button");
+// 날짜 변환 함수
+function getDateValue(dateText) {
+  const [year, month, day] = dateText.match(/\d+/g).map(Number);
+
+  return new Date(year, month - 1, day).getTime();
+}
+function sortTodos() {
+  const direction = state.sortDirection === "asc" ? 1 : -1;
+  // 등록일순 정렬
+  if (state.sortBy === "due") {
+    state.todos.sort((a, b) => {
+      return (
+        (getDateValue(a.createdAt) - getDateValue(b.createdAt)) * direction
+      );
+    });
+  }
+  // 제목순 정렬
+  if (state.sortBy === "title") {
+    state.todos.sort((a, b) => {
+      return a.title.localeCompare(b.title, "ko") * direction;
+    });
+  }
+  // 우선순위순 정렬
+  if (state.sortBy === "priority") {
+    const priorityOrder = {
+      high: 1,
+      medium: 2,
+      low: 3,
+    };
+
+    state.todos.sort((a, b) => {
+      return (
+        (priorityOrder[a.priority] - priorityOrder[b.priority]) * direction
+      );
+    });
+  }
+  // 정렬 결과 저장
+  saveTodos();
+
+  // 화면 갱신
+  render();
+
+  // 아이콘 방향 변경
+  sortDirectionButton?.classList.toggle("desc", state.sortDirection === "desc");
+}
+// 정렬 기준 변경 이벤트
+if (sortSelect) {
+  sortSelect.addEventListener("change", () => {
+    state.sortBy = sortSelect.value;
+
+    sortTodos();
+  });
+}
+
+// 정렬 방향 변경 이벤트
+if (sortDirectionButton) {
+  sortDirectionButton.addEventListener("click", () => {
+    state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+
+    sortTodos();
+  });
+}
+
+// 초기 정렬 상태 적용
+if (sortSelect) {
+  sortSelect.value = state.sortBy;
+}
+
+sortTodos();

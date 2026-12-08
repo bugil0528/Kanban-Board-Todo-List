@@ -7,6 +7,9 @@ function loadTodos() {
   if (savedTodos) {
     state.todos = JSON.parse(savedTodos);
   }
+  state.sortBy = localStorage.getItem("sortBy") || "due";
+  state.sortDirection = localStorage.getItem("sortDirection") || "asc";
+
   nextId =
     state.todos.length > 0
       ? Math.max(...state.todos.map((todo) => todo.id)) + 1
@@ -71,6 +74,7 @@ const state = {
   },
   search: "",
   sortBy: "due",
+  sortDirection: "asc",
 };
 
 let nextId = 2;
