@@ -2002,7 +2002,146 @@ body.dark-mode .taskboard-header-title h2 {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-
+/* ==================================================
+   상세보기 팝업창
+   ================================================== */
+.view-details-popup-backdrop {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+}
+.view-details-popup {
+  width: 95%;
+  max-width: 590px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 23px 26px;
+  background-color: #fbfaf6;
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+}
+.view-details-popup-header {
+  padding-bottom: 18px;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-outline);
+}
+.view-details-close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+}
+.view-details-popup-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green-button);
+}
+.status-badge {
+  padding: 4px 8px;
+  background-color: #dce7d9;
+  border-radius: 20px;
+}
+.view-details-popup-content {
+  padding: 17px;
+  height: 100px;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+  border-radius: 8px;
+}
+.view-details-popup-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.view-details-btn-delete {
+  padding: 0 18px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  background-color: #fff5f2;
+  border: 1px solid #edcbc0;
+}
+.view-details-btn-edit {
+  padding: 0 18px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  background-color: var(--white);
+  border: 1px solid var(--border-outline);
+}
+.view-details-btn-completed {
+  padding: 0 18px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  background-color: var(--green-button);
+}
+/* 상세보기 팝업창 글씨 */
+.view-details-popup-header-text > span {
+  font-size: 10px;
+  font-weight: 800;
+  color: #628a61;
+}
+.view-details-popup-header-text > h3 {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.view-details-popup-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.view-details-popup-content {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--deep-text-color);
+}
+.view-details-btn-delete > span {
+  font-size: 14px;
+  font-weight: 700;
+  color: #9a4735;
+}
+.view-details-btn-edit > span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--deep-text-color);
+}
+.view-details-btn-completed > span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
 /* ==================================================
    태스크 카드 목록
    ================================================== */
@@ -2352,8 +2491,7 @@ body.dark-mode .taskboard-header-title h2 {
   object-fit: contain;
 
   /* 크림색으로 변경 */
-  filter: brightness(0) saturate(100%)
-    invert(89%) sepia(13%) saturate(650%)
+  filter: brightness(0) saturate(100%) invert(89%) sepia(13%) saturate(650%)
     hue-rotate(345deg) brightness(101%) contrast(92%);
   /*-=-=-=-=-=-=-=-  */
 }
