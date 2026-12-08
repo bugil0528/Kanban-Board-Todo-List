@@ -19,33 +19,45 @@ const journeyPercentText = document.querySelector(
 );
 
 // 진행률에 따른 발자국 추가
-// 발자국 위치 설정
+// 별빛 발자국 위치 설정
 const footprintPositions = [
-  { left: 20, top: 80, rotate: -25 },
-  { left: 30, top: 73, rotate: 20 },
-  { left: 39, top: 66, rotate: -20 },
-  { left: 47, top: 59, rotate: 25 },
-  { left: 41, top: 51, rotate: -25 },
-  { left: 49, top: 43, rotate: 20 },
-  { left: 57, top: 35, rotate: -20 },
-  { left: 51, top: 27, rotate: 25 },
-  { left: 59, top: 19, rotate: -20 },
-  { left: 67, top: 11, rotate: 20 },
+  { left: 50, top: 80, rotate: 0 },
+  { left: 47, top: 72, rotate: 0 },
+  { left: 49, top: 65, rotate: 10 },
+  { left: 52, top: 59, rotate: 8 },
+  { left: 53, top: 52, rotate: -25 },
+  { left: 49, top: 46, rotate: -50 },
+  { left: 40, top: 43, rotate: -55 },
+  { left: 37, top: 37, rotate: -20 },
+  { left: 47, top: 36, rotate: 20 },
+  { left: 52, top: 30, rotate: 0 },
 ];
-// 발자국 추가 함수
-function renderFootprints(count) {
+// 햇살 배경 발자국 위치
+const sunlitPositions = [
+  { left: 50, top: 78, rotate: -25 },
+  { left: 50, top: 72, rotate: -20 },
+  { left: 43, top: 65, rotate: -20 },
+  { left: 35, top: 60, rotate: -50 },
+  { left: 26, top: 55, rotate: -20 },
+  { left: 19, top: 49, rotate: 0 },
+  { left: 23, top: 43, rotate: 20 },
+  { left: 30, top: 40, rotate: 20 },
+  { left: 38, top: 39, rotate: 20 },
+  { left: 44, top: 36, rotate: 10 },
+];
+ // 발자국 추가 함수
+ function renderFootprints(count, positions) {
   if (!footprintTrack) return;
-
+  
   footprintTrack.replaceChildren();
-
+  
   for (let i = 0; i < count; i++) {
     const footprint = document.createElement("img");
-
     footprint.classList.add("sole-img");
     footprint.src = "./image/sole.png";
     footprint.alt = `발자국 ${i + 1}`;
 
-    const position = footprintPositions[i];
+    const position = positions[i];
 
     footprint.style.left = `${position.left}%`;
     footprint.style.top = `${position.top}%`;
@@ -74,7 +86,13 @@ function renderJourney() {
 
   const footprintCount = Math.floor(completedPercent / 10);
 
-  renderFootprints(footprintCount);
+const isDarkMode = document.body.classList.contains("dark-mode");
+
+const positions = isDarkMode
+  ? footprintPositions
+  : sunlitPositions;
+
+renderFootprints(footprintCount, positions);
 
   journeyPercentText.textContent = `${completedPercent}%`;
   footprintCountText.textContent = footprintCount;
@@ -394,7 +412,11 @@ function render() {
 
   completedPercent.forEach((element) => {
     element.textContent = `${Math.round(completedPercen)}%`;
-
-    renderJourney();
   });
+  renderJourney();
+  
 }
+// 페이지 로드 후 오늘의 여정 업데이트
+document.addEventListener("DOMContentLoaded", () => {
+  renderJourney();
+});
