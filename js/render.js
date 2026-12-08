@@ -7,29 +7,67 @@ const completedPercent = document.querySelectorAll(".completed-percent");
 const editPopup = document.querySelector(".edit-popup-backdrop");
 const editClose = document.querySelector(".edit-close");
 const editCancel = document.querySelector(".edit-task-cancel");
-
+// 필터 요소
+const filterButton = document.querySelector("#filter-button");
+const filterPopup = document.querySelector("#taskboard-filter-popup");
+const filterForm = document.querySelector(".taskboard-filter-popup");
+const filterPriority = document.querySelector("#filter-priority");
+const filterCategory = document.querySelector("#filter-category");
+const filterStatus = document.querySelector("#filter-status");
+const filterCount = document.querySelector(".taskboard-filter-popup-footer p");
+// 필터 조건이 없을때 요소
 const filterNone = document.querySelector(".taskboard-filter-none");
 
 function render() {
   // 전체 Todo 데이터 가져오기
   let todos = state.todos;
-  // 검색어가 있을때 Todo 데이터 가져오기
-  if (state.search) {
-    todos = todos.filter((todo) =>
-      todo.title.toLowerCase().includes(state.search.toLowerCase()),
+  // 검색어나 필터가 있을때 Todo 데이터 가져오기
+  todos = todos.filter((todo) => {
+    // 검색어 조건
+    const searchCondition =
+      !state.search ||
+      todo.title.toLowerCase().includes(state.search.toLowerCase()) ||
+      todo.content.toLowerCase().includes(state.search.toLowerCase());
+
+    // 우선순위 조건
+    const priorityCondition =
+      state.filters.priority === "all" ||
+      todo.priority === state.filters.priority;
+
+    // 카테고리 조건
+    const categoryCondition =
+      state.filters.category === "all" ||
+      todo.category === state.filters.category;
+
+    // 상태 조건
+    const statusCondition =
+      state.filters.status === "all" || todo.status === state.filters.status;
+
+    // 모든 조건을 만족하는 Todo만 반환
+    return (
+      searchCondition &&
+      priorityCondition &&
+      categoryCondition &&
+      statusCondition
     );
-  }
+  });
+
   // 할일 목록 비우기
   upcomingList.replaceChildren();
   inProgressList.replaceChildren();
   completedList.replaceChildren();
-  // 검색 결과가 없을 때
-  if (todos.length === 0 && state.search) {
-    filterNone.style.display = "flex";
-    return;
-  } else {
-    filterNone.style.display = "none";
-  }
+  // 검색 및 필터 결과가 없을 때
+  const hasCondition =
+    state.search ||
+    state.filters.priority !== "all" ||
+    state.filters.category !== "all" ||
+    state.filters.status !== "all";
+
+  filterNone.style.display =
+    todos.length === 0 && hasCondition ? "flex" : "none";
+
+  // 필터 팝업에 검색 결과 개수 표시
+  filterCount.textContent = `${todos.length}개의 할 일`;
   // Todo 배열을 HTML 요소 배열로 변환
   const items = todos.map((todo) => {
     // li 생성

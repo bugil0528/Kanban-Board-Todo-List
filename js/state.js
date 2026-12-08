@@ -57,14 +57,18 @@ const state = {
       title: "신규 프로젝트 기획",
       content: "신규 프로젝트 주제와 내용을 선정합니다.",
       priority: "medium",
-      category: "프로젝트",
+      category: "project",
       createdAt: "2026년 12월 05일",
       activeDate: "수정 2026년 12월 05일",
       status: "upcoming",
     },
   ],
 
-  filter: "all",
+  filters: {
+    priority: "all",
+    category: "all",
+    status: "all",
+  },
   search: "",
   sortBy: "due",
 };
