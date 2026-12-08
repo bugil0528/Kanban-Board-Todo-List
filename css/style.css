@@ -2106,6 +2106,9 @@ body.dark-mode .taskboard-header-title h2 {
   border-radius: 8px;
   background-color: var(--green-button);
 }
+.view-details-popup-backdrop.on {
+  display: flex;
+}
 /* 상세보기 팝업창 글씨 */
 .view-details-popup-header-text > span {
   font-size: 10px;

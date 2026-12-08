@@ -15,24 +15,24 @@ const floorTotalCount = document.querySelector(".floor-total-count");
 // 발자국 영역 선택
 const footprintTrack = document.querySelector(".footprint-track");
 const journeyPercentText = document.querySelector(
-  ".journey .completed-percent"
+  ".journey .completed-percent",
 );
 
 // 진행률에 따른 발자국 추가
- // 발자국 위치 설정
-  const footprintPositions = [
-    { left: 20, top: 80, rotate: -25 },
-    { left: 30, top: 73, rotate: 20 },
-    { left: 39, top: 66, rotate: -20 },
-    { left: 47, top: 59, rotate: 25 },
-    { left: 41, top: 51, rotate: -25 },
-    { left: 49, top: 43, rotate: 20 },
-    { left: 57, top: 35, rotate: -20 },
-    { left: 51, top: 27, rotate: 25 },
-    { left: 59, top: 19, rotate: -20 },
-    { left: 67, top: 11, rotate: 20 },
-  ];
- // 발자국 추가 함수
+// 발자국 위치 설정
+const footprintPositions = [
+  { left: 20, top: 80, rotate: -25 },
+  { left: 30, top: 73, rotate: 20 },
+  { left: 39, top: 66, rotate: -20 },
+  { left: 47, top: 59, rotate: 25 },
+  { left: 41, top: 51, rotate: -25 },
+  { left: 49, top: 43, rotate: 20 },
+  { left: 57, top: 35, rotate: -20 },
+  { left: 51, top: 27, rotate: 25 },
+  { left: 59, top: 19, rotate: -20 },
+  { left: 67, top: 11, rotate: 20 },
+];
+// 발자국 추가 함수
 function renderFootprints(count) {
   if (!footprintTrack) return;
 
@@ -66,13 +66,11 @@ function renderJourney() {
   const totalCount = state.todos.length;
 
   const completedCount = state.todos.filter(
-    (todo) => todo.status === "completed"
+    (todo) => todo.status === "completed",
   ).length;
 
   const completedPercent =
-    totalCount === 0
-      ? 0
-      : Math.round((completedCount / totalCount) * 100);
+    totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
 
   const footprintCount = Math.floor(completedPercent / 10);
 
@@ -396,7 +394,7 @@ function render() {
 
   completedPercent.forEach((element) => {
     element.textContent = `${Math.round(completedPercen)}%`;
-  
- renderJourney();
+
+    renderJourney();
   });
 }
