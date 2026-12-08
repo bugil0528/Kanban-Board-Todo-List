@@ -12,6 +12,7 @@
     <script src="./js/main.js" defer></script>
     <script src="./js/dashboard.js" defer></script>
     <script src="./js/dragAndDrop.js" defer></script>
+    <script src="./js/calendar.js" defer></script>
   </head>
   <body>
     <!--====header-start====-->
@@ -510,7 +511,7 @@
               <h3>월간 캘린더</h3>
             </div>
             <div class="calendar-today">
-              <button type="button" aria-label="이전 달">
+              <button id="prev-month" type="button" aria-label="이전 달">
                 <svg
                   width="15"
                   height="15"
@@ -527,8 +528,8 @@
                   />
                 </svg>
               </button>
-              <button type="button" aria-label="오늘">오늘</button>
-              <button type="button" aria-label="다음 달">
+              <button id="today-month" type="button" aria-label="오늘">오늘</button>
+              <button id="next-month" type="button" aria-label="다음 달">
                 <svg
                   width="15"
                   height="15"
@@ -548,8 +549,8 @@
             </div>
           </div>
           <div class="calendar-date">
-            <h4>12월</h4>
-            <div>2026</div>
+            <h4 id="calendar-month">12월</h4>
+            <div id="calendar-year">2026</div>
           </div>
           <!-- 캘린더 요일 -->
           <div class="calendar-weekdays">
@@ -561,54 +562,8 @@
             <div>금</div>
             <div>토</div>
           </div>
-          <div class="calendar-days">
-            <div class="calendar-day other-month">29</div>
-            <div class="calendar-day other-month">30</div>
-            <div class="calendar-day">1</div>
-            <div class="calendar-day">2</div>
-            <div class="calendar-day">3</div>
-            <div class="calendar-day">4</div>
-            <div class="calendar-day">5</div>
-
-            <div class="calendar-day">6</div>
-            <div class="calendar-day selected">7</div>
-            <div class="calendar-day">8</div>
-            <div class="calendar-day">9</div>
-            <div class="calendar-day">10</div>
-            <div class="calendar-day">11</div>
-            <div class="calendar-day">12</div>
-
-            <div class="calendar-day">13</div>
-            <div class="calendar-day">14</div>
-            <div class="calendar-day">15</div>
-            <div class="calendar-day">16</div>
-            <div class="calendar-day">17</div>
-            <div class="calendar-day">18</div>
-            <div class="calendar-day">19</div>
-
-            <div class="calendar-day">20</div>
-            <div class="calendar-day">21</div>
-            <div class="calendar-day">22</div>
-            <div class="calendar-day">23</div>
-            <div class="calendar-day">24</div>
-            <div class="calendar-day">25</div>
-            <div class="calendar-day">26</div>
-
-            <div class="calendar-day">27</div>
-            <div class="calendar-day">28</div>
-            <div class="calendar-day">29</div>
-            <div class="calendar-day">30</div>
-            <div class="calendar-day">31</div>
-            <div class="calendar-day other-month">1</div>
-            <div class="calendar-day other-month">2</div>
-
-            <div class="calendar-day other-month">3</div>
-            <div class="calendar-day other-month">4</div>
-            <div class="calendar-day other-month">5</div>
-            <div class="calendar-day other-month">6</div>
-            <div class="calendar-day other-month">7</div>
-            <div class="calendar-day other-month">8</div>
-            <div class="calendar-day other-month">9</div>
+          <div class="calendar-days" id="calendar-days">
+            <!-- 요일 -->
           </div>
         </section>
         <!--지금 할 일-->
