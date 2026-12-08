@@ -1517,6 +1517,22 @@ body.dark-mode .widget-close-btn {
 .taskboard-toolbar-button:hover svg path {
   stroke: #9c6746;
 }
+.taskboard-toolbar-buttons > label {
+  gap: 5px;
+}
+#todo-sort {
+  border: none;
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+#todo-sort:hover {
+  color: #9c6746;
+}
+#todo-sort:focus {
+  outline: none;
+  box-shadow: none;
+}
 
 /* 태스크보드 필터 팝업 */
 .taskboard-toolbar-button-filter-container {
@@ -1863,6 +1879,7 @@ body.dark-mode .taskboard-header-title h2 {
   align-items: center;
   gap: 12px;
   padding: 11px 13px;
+  display: none;
 }
 .taskboard-selected-button {
   height: 38px;
