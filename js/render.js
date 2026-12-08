@@ -7,6 +7,41 @@ const editPopup = document.querySelector(".edit-popup-backdrop");
 const editClose = document.querySelector(".edit-close");
 const editCancel = document.querySelector(".edit-task-cancel");
 
+// 발자국 영역 선택
+const footprintTrack = document.querySelector(".footprint-track");
+// 진행률에 따른 발자국 추가
+ // 발자국 위치 설정
+  const footprintPositions = [
+    { left: 20, top: 80, rotate: -25 },
+    { left: 30, top: 73, rotate: 20 },
+    { left: 39, top: 66, rotate: -20 },
+    { left: 47, top: 59, rotate: 25 },
+    { left: 41, top: 51, rotate: -25 },
+    { left: 49, top: 43, rotate: 20 },
+    { left: 57, top: 35, rotate: -20 },
+    { left: 51, top: 27, rotate: 25 },
+    { left: 59, top: 19, rotate: -20 },
+    { left: 67, top: 11, rotate: 20 },
+  ];
+ function renderFootprints(count) {
+  footprintTrack.replaceChildren();
+
+  for (let i = 0; i < count; i++) {
+    const footprint = document.createElement("img");
+
+    footprint.src = "./image/sole.png";
+    footprint.alt = `발자국 ${i + 1}`;
+
+    const position = footprintPositions[i];
+
+    footprint.style.left = `${position.left}%`;
+    footprint.style.top = `${position.top}%`;
+    footprint.style.transform = `rotate(${position.rotate}deg)`;
+
+    footprintTrack.append(footprint);
+  }
+  }
+
 function render() {
   // 전체 Todo 데이터 가져오기
   const todos = state.todos;
@@ -241,4 +276,9 @@ function render() {
   const completedPercen =
     totalLength === 0 ? 0 : (completedLeng / totalLength) * 100;
   completedPercent.textContent = `${Math.round(completedPercen)}%`;
+  
+  // 진행률에 따른 발자국 갯수 계산
+  const footprintCount = Math.floor(completedPercen / 10);
+ 
+  renderFootprints(footprintCount);
 }
