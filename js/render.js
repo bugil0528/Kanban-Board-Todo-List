@@ -396,7 +396,10 @@ function render() {
 
   completedPercent.forEach((element) => {
     element.textContent = `${Math.round(completedPercen)}%`;
-  
- renderJourney();
   });
+  
 }
+// 페이지 로드 후 오늘의 여정 업데이트
+document.addEventListener("DOMContentLoaded", () => {
+  renderJourney();
+});
