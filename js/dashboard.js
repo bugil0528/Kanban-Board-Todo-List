@@ -2,8 +2,8 @@
    대시보드 상단 영역 시작
    ================================================== */
 
-   /* ---------- 할 일 상태 값 ---------- */
-const STATUS_UPCOMING = "upcoming";   
+/* ---------- 할 일 상태 값 ---------- */
+const STATUS_UPCOMING = "upcoming";
 const STATUS_IN_PROGRESS = "in-progress";
 const STATUS_DONE = "completed";
 
@@ -35,11 +35,10 @@ widgetCloseBtn.addEventListener("click", () => {
 
 /* ---------- 위젯 숨기기 / 보이기 ---------- */
 
-// Local Storage에 저장할 때 쓰는 이름(키)
+// Local Storage에 저장할 때 쓰는 키
 const WIDGET_STORAGE_KEY = "groveboard-widgets";
 
 // 위젯 클래스 목록
-// (오늘의 인사 > 할 일 통계 > 오늘의 여정 > 월간 캘린더 > 지금 할 일)
 const widgetSelectors = [
   ".cheer-card",
   ".stats-card",
@@ -48,11 +47,11 @@ const widgetSelectors = [
   ".today-todo",
 ];
 
-// 모달 안의 체크박스 5개, 초기화 버튼
+// 모달 체크박스 5개와 초기화 버튼
 const widgetChecks = document.querySelectorAll(".widget-chip-check");
 const widgetResetBtn = document.querySelector("#widget-reset-btn");
 
-// 기본 구성: 5개 모두 보이기
+// 기본 구성
 const defaultWidgets = [true, true, true, true, true];
 
 // 저장된 설정 불러오기
@@ -62,10 +61,9 @@ function loadWidgets() {
   if (saved) {
     return JSON.parse(saved);
   }
-  return [...defaultWidgets]; // 원본이 바뀌지 않게 복사해서 사용
+  return [...defaultWidgets];
 }
 
-// 설정 저장하기
 function saveWidgets(widgets) {
   localStorage.setItem(WIDGET_STORAGE_KEY, JSON.stringify(widgets));
 }
@@ -76,7 +74,6 @@ function renderWidgets(widgets) {
     const widget = document.querySelector(selector);
     const isVisible = widgets[index];
 
-    // "" = CSS에 적힌 원래 display로 되돌리기, "none" = 숨기기
     widget.style.display = isVisible ? "" : "none";
     widgetChecks[index].checked = isVisible;
   });
@@ -86,7 +83,7 @@ function renderWidgets(widgets) {
 let widgetSettings = loadWidgets();
 renderWidgets(widgetSettings);
 
-// 체크박스를 누르면 설정 바꿈 저장
+// 체크박스를 누르면 설정 바꿈
 widgetChecks.forEach((check, index) => {
   check.addEventListener("change", () => {
     widgetSettings[index] = check.checked;
@@ -164,7 +161,6 @@ widgetChips.forEach((chip, widgetIndex) => {
 
   upBtn.addEventListener("click", () => {
     moveWidget(widgetIndex, -1);
-    // 칩이 이동하면서 포커스가 풀리니까 다시 잡아주기 (키보드 사용자용)
     upBtn.disabled ? downBtn.focus() : upBtn.focus();
   });
 
@@ -173,6 +169,7 @@ widgetChips.forEach((chip, widgetIndex) => {
     downBtn.disabled ? upBtn.focus() : downBtn.focus();
   });
 });
+
 // 기본 구성으로 초기화 버튼 
 widgetResetBtn.addEventListener("click", () => {
   widgetSettings = [...defaultWidgets];
@@ -213,7 +210,7 @@ function showRandomCheer() {
 cheerRefreshBtn.addEventListener("click", showRandomCheer);
 
 /* ---------- 할 일 통계 ---------- */
-// 전체 할 일 기준으로 통계 4칸과 프로그레스바 표시
+// 전체 할 일 기준으로 통계와 프로그레스바 표시
 function renderStats() {
   const todos = state.todos;
 
@@ -229,7 +226,7 @@ function renderStats() {
   statRate.textContent = `${rate}%`;
   progressFill.style.width = `${rate}%`;
 }
-loadTodos(); 
+loadTodos();
 renderStats();
 /* ==================================================
    대시보드 상단 영역 끝
