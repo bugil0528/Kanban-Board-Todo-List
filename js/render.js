@@ -7,8 +7,16 @@ const editPopup = document.querySelector(".edit-popup-backdrop");
 const editClose = document.querySelector(".edit-close");
 const editCancel = document.querySelector(".edit-task-cancel");
 
+// 오늘의 여정 하단 숫자
+const footprintCountText = document.querySelector(".footprint-count");
+const floorCompletedCount = document.querySelector(".floor-completed-count");
+const floorTotalCount = document.querySelector(".floor-total-count");
 // 발자국 영역 선택
 const footprintTrack = document.querySelector(".footprint-track");
+const journeyPercentText = document.querySelector(
+  ".journey .completed-percent"
+);
+
 // 진행률에 따른 발자국 추가
  // 발자국 위치 설정
   const footprintPositions = [
@@ -23,12 +31,16 @@ const footprintTrack = document.querySelector(".footprint-track");
     { left: 59, top: 19, rotate: -20 },
     { left: 67, top: 11, rotate: 20 },
   ];
- function renderFootprints(count) {
+ // 발자국 추가 함수
+function renderFootprints(count) {
+  if (!footprintTrack) return;
+
   footprintTrack.replaceChildren();
 
   for (let i = 0; i < count; i++) {
     const footprint = document.createElement("img");
 
+    footprint.classList.add("sole-img");
     footprint.src = "./image/sole.png";
     footprint.alt = `발자국 ${i + 1}`;
 
@@ -40,11 +52,45 @@ const footprintTrack = document.querySelector(".footprint-track");
 
     footprintTrack.append(footprint);
   }
+}
+
+// 오늘의 여정 업데이트 함수
+function renderJourney() {
+  if (!footprintTrack) return;
+
+  if (typeof state === "undefined" || !Array.isArray(state.todos)) {
+    return;
   }
+
+  const totalCount = state.todos.length;
+
+  const completedCount = state.todos.filter(
+    (todo) => todo.status === "completed"
+  ).length;
+
+  const completedPercent =
+    totalCount === 0
+      ? 0
+      : Math.round((completedCount / totalCount) * 100);
+
+  const footprintCount = Math.floor(completedPercent / 10);
+
+  renderFootprints(footprintCount);
+
+  journeyPercentText.textContent = `${completedPercent}%`;
+  footprintCountText.textContent = footprintCount;
+  floorCompletedCount.textContent = completedCount;
+  floorTotalCount.textContent = totalCount;
+}
 
 function render() {
   // 전체 Todo 데이터 가져오기
   const todos = state.todos;
+  // Todo 목록이 없는 페이지에서는 오늘의 여정만 업데이트
+  if (!upcomingList || !inProgressList || !completedList) {
+    renderJourney();
+    return;
+  }
   // 할일 목록 비우기
   upcomingList.replaceChildren();
   inProgressList.replaceChildren();
@@ -277,8 +323,5 @@ function render() {
     totalLength === 0 ? 0 : (completedLeng / totalLength) * 100;
   completedPercent.textContent = `${Math.round(completedPercen)}%`;
   
-  // 진행률에 따른 발자국 갯수 계산
-  const footprintCount = Math.floor(completedPercen / 10);
- 
-  renderFootprints(footprintCount);
+ renderJourney();
 }
